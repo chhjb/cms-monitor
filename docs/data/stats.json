@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-09 04:04:01",
+  "overview": {
+    "total": 114,
+    "alive": 92,
+    "offline": 22,
+    "onlineRate": 80.7,
+    "apiAlive": 88,
+    "apiOffline": 26,
+    "apiOnlineRate": 77.2
+  },
+  "responseTime": {
+    "avg": 516.8,
+    "min": 62.58,
+    "max": 2551.73,
+    "median": 446.64
+  },
+  "apiResponseTime": {
+    "avg": 450.2,
+    "min": 33.58,
+    "max": 8309.62,
+    "median": 269.83
+  },
+  "ratingDistribution": {
+    "4.5-5.0": 0,
+    "4.0-4.5": 0,
+    "3.5-4.0": 0,
+    "3.0-3.5": 0,
+    "below-3.0": 114
+  },
+  "speedDistribution": {
+    "unknown": 114
+  },
+  "playerCompatibility": {
+    "maccms": 107,
+    "libretv": 107,
+    "moontvplus": 107,
+    "unknown": 7
+  }
+}

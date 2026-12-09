@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-09 04:04:01",
+  "total": 88,
+  "clean": 60,
+  "adult": 28,
+  "feeds": {
+    "libretv": "data/libretv-sources.json",
+    "libretv_clean": "data/libretv-sources-clean.json",
+    "tvbox": "data/tvbox-sites.json",
+    "tvbox_clean": "data/tvbox-sites-clean.json",
+    "array": "data/sources-array.json"
+  }
+}
