@@ -1,0 +1,1300 @@
+#!/usr/bin/env python3
+"""采集站可用性监测 + LibreTV/TVBox 订阅生成（自用）。"""
+
+
+import html as html_lib
+import json
+import os
+import re
+import time
+from datetime import datetime
+from urllib.parse import urljoin
+
+import requests
+
+try:
+    from pypinyin import lazy_pinyin
+    HAS_PINYIN = True
+except ImportError:
+    HAS_PINYIN = False
+
+
+def generate_slug(name: str) -> str:
+    """将资源站名称转换为 URL slug（拼音）"""
+    if not HAS_PINYIN:
+        return None
+    parts = []
+    for char in name:
+        if '\u4e00' <= char <= '\u9fff':
+            parts.extend(lazy_pinyin(char))
+        else:
+            parts.append(char)
+    return ''.join(parts).lower()
+
+
+# —— 项目标识（独立项目，非任何上游 fork 的延续产品名）——
+PROJECT_NAME = "cms-monitor"
+PROJECT_TITLE = "采集站监测"
+PROJECT_TAGLINE = "采集站监测 · 订阅生成"
+
+# 可选远程目录增强（默认关闭，彻底独立；需要时 export ENABLE_REMOTE_DIR=1）
+REMOTE_DIR_API = os.environ.get("REMOTE_DIR_API", "https://www.ziyuanzu.com/api/v1")
+REMOTE_DIR_SITE = os.environ.get("REMOTE_DIR_SITE", "https://www.ziyuanzu.com")
+ENABLE_REMOTE_DIR = os.environ.get("ENABLE_REMOTE_DIR", "0").strip() in ("1", "true", "True", "yes")
+
+TIMEOUT = 15
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Referer": "https://www.google.com/",
+}
+
+
+
+
+def as_number(value, default=0.0) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def safe_url(url) -> str:
+    if isinstance(url, str) and (url.startswith("https://") or url.startswith("http://")):
+        return html_lib.escape(url, quote=True)
+    return "#"
+
+
+def format_uptime(value) -> str:
+    if value is None or value == "":
+        return "-"
+    if isinstance(value, (int, float)):
+        return f"{value:g}%"
+    text = str(value).strip()
+    if not text or text == "-":
+        return "-"
+    return text if text.endswith("%") else f"{text}%"
+
+
+def classify_source(api, tags, api_type) -> tuple[str, list[str]]:
+    """识别采集接口，并标出能直接拿来用的播放器。
+
+    MacCMS 的 provide/vod JSON 是 LibreTV、MoonTVPlus、MacCMS 采集的同一类接口。
+    """
+    api_l = (api or "").strip().lower()
+    tag_l = " ".join(str(t) for t in (tags or [])).lower()
+    blob = f"{api_l} {tag_l} {(api_type or '').lower()}"
+    if "libretv" in blob or "libre-tv" in blob:
+        family = "libretv"
+    elif "moontv" in blob:
+        family = "moontvplus"
+    elif "provide/vod" in api_l or "api.php" in api_l:
+        family = "maccms"
+    elif api_l.endswith("json.php") or "/api/json" in api_l:
+        family = "json"
+    else:
+        family = "other"
+
+    if "provide/vod" in api_l or family == "maccms":
+        players = ["maccms", "libretv", "moontvplus"]
+    elif family == "libretv":
+        players = ["libretv"]
+    elif family == "moontvplus":
+        players = ["moontvplus"]
+    else:
+        players = []
+    return family, players
+
+
+def should_replace_sources(new_items, old_items) -> bool:
+    """拒绝明显残缺的 API 结果，避免一次故障把 sources.json 写成空名单。"""
+    if not new_items:
+        return False
+    if not old_items:
+        return True
+    return len(new_items) >= max(1, int(len(old_items) * 0.5))
+
+
+def page_is_repeat(batch, seen_ids: set) -> bool:
+    ids = [item.get("id") for item in batch if isinstance(item, dict) and item.get("id") is not None]
+    if not ids:
+        return False
+    return set(ids) <= seen_ids
+
+
+PLAYER_LABELS = {
+    "maccms": "MacCMS",
+    "libretv": "LibreTV",
+    "moontvplus": "MoonTV+",
+    "json": "JSON",
+    "other": "其他",
+}
+
+
+# 内置优质/备用采集接口种子（独立维护，不依赖外部目录站）
+# 仅接口探测成功的会进入订阅
+EXTRA_SOURCES = [
+    {"name": "量子资源", "api": "https://cj.lziapi.com/api.php/provide/vod", "link": "https://cj.lziapi.com"},
+    {"name": "量子资源备用", "api": "https://cj.lzcaiji.com/api.php/provide/vod", "link": "https://cj.lzcaiji.com"},
+    {"name": "非凡资源", "api": "https://cj.ffzyapi.com/api.php/provide/vod", "link": "https://cj.ffzyapi.com"},
+    {"name": "非凡资源备用", "api": "https://api.ffzyapi.com/api.php/provide/vod", "link": "https://api.ffzyapi.com"},
+    {"name": "非凡资源备用2", "api": "https://ffzy5.tv/api.php/provide/vod", "link": "https://ffzy5.tv"},
+    {"name": "电影天堂", "api": "https://caiji.dyttzyapi.com/api.php/provide/vod", "link": "https://caiji.dyttzyapi.com"},
+    {"name": "红牛资源", "api": "https://www.hongniuzy2.com/api.php/provide/vod", "link": "https://www.hongniuzy2.com"},
+    {"name": "光速资源", "api": "https://api.guangsuapi.com/api.php/provide/vod", "link": "https://api.guangsuapi.com"},
+    {"name": "百度资源", "api": "https://api.apibdzy.com/api.php/provide/vod", "link": "https://api.apibdzy.com"},
+    {"name": "无尽资源", "api": "https://api.wujinapi.com/api.php/provide/vod", "link": "https://api.wujinapi.com"},
+    {"name": "无尽资源备用", "api": "https://api.wujinapi.me/api.php/provide/vod", "link": "https://api.wujinapi.me"},
+    {"name": "最大资源", "api": "https://api.zuidapi.com/api.php/provide/vod", "link": "https://api.zuidapi.com"},
+    {"name": "最大资源备用", "api": "http://zuidazy.me/api.php/provide/vod", "link": "http://zuidazy.me"},
+    {"name": "魔都资源", "api": "https://www.mdzyapi.com/api.php/provide/vod", "link": "https://www.mdzyapi.com"},
+    {"name": "索尼资源", "api": "https://suoniapi.com/api.php/provide/vod", "link": "https://suoniapi.com"},
+    {"name": "茅台资源", "api": "https://caiji.maotaizy.cc/api.php/provide/vod", "link": "https://caiji.maotaizy.cc"},
+    {"name": "极速资源", "api": "https://jszyapi.com/api.php/provide/vod", "link": "https://jszyapi.com"},
+    {"name": "速播资源", "api": "https://subocaiji.com/api.php/provide/vod", "link": "https://subocaiji.com"},
+    {"name": "速播资源备用", "api": "https://subocj.com/api.php/provide/vod", "link": "https://subocj.com"},
+    {"name": "虎牙资源", "api": "https://www.huyaapi.com/api.php/provide/vod", "link": "https://www.huyaapi.com"},
+    {"name": "新浪资源", "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod", "link": "https://api.xinlangapi.com"},
+    {"name": "金鹰资源", "api": "https://jyzyapi.com/provide/vod", "link": "https://jyzyapi.com"},
+    {"name": "快车资源", "api": "https://caiji.kczyapi.com/api.php/provide/vod", "link": "https://caiji.kczyapi.com"},
+    {"name": "天空资源", "api": "https://api.tiankongapi.com/api.php/provide/vod", "link": "https://api.tiankongapi.com"},
+    {"name": "1080资源库", "api": "https://api.1080zyku.com/inc/apijson.php", "link": "https://api.1080zyku.com"},
+    {"name": "艾旦资源", "api": "https://lovedan.net/api.php/provide/vod", "link": "https://lovedan.net"},
+    {"name": "爱坤资源", "api": "https://ikunzyapi.com/api.php/provide/vod", "link": "https://ikunzyapi.com"},
+    {"name": "卧龙资源", "api": "https://wolongzyw.com/api.php/provide/vod", "link": "https://wolongzyw.com"},
+    {"name": "猫眼资源", "api": "https://api.maoyanapi.top/api.php/provide/vod", "link": "https://api.maoyanapi.top"},
+    {"name": "旺旺资源", "api": "https://api.wwzy.tv/api.php/provide/vod", "link": "https://api.wwzy.tv"},
+    {"name": "U酷资源", "api": "https://api.ukuapi.com/api.php/provide/vod", "link": "https://api.ukuapi.com"},
+    {"name": "U酷资源备用", "api": "https://api.ukuapi88.com/api.php/provide/vod", "link": "https://api.ukuapi88.com"},
+    {"name": "如意资源", "api": "https://cj.rycjapi.com/api.php/provide/vod", "link": "https://cj.rycjapi.com"},
+    {"name": "飘零资源", "api": "https://p2100.net/api.php/provide/vod", "link": "https://p2100.net"},
+    {"name": "豪华资源备用", "api": "https://hhzyapi.com/api.php/provide/vod", "link": "https://hhzyapi.com"},
+]
+
+
+
+
+
+# 社区公开订阅（自动发现：拉取后提取 provide/vod 接口，去重合并）
+COMMUNITY_FEEDS = [
+    "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json",
+    "https://raw.githubusercontent.com/ljfbin2/tv-sources/main/sources.json",
+    "https://gist.githubusercontent.com/GitHubLang/5f7978a2402f8ec95e10529f6c2ab9eb/raw/sources.json",
+]
+
+
+def normalize_api(url: str) -> str:
+    """统一采集接口 URL，便于去重。"""
+    if not url:
+        return ""
+    u = url.strip()
+    # 去掉末尾斜杠和常见无用后缀
+    u = u.rstrip("/")
+    for suffix in ("/at/json", "/at/xml", "/from/lzm3u8", "/from/ffm3u8", "/from/hnm3u8", "/from/gsm3u8"):
+        if u.lower().endswith(suffix):
+            u = u[: -len(suffix)]
+            break
+    return u.rstrip("/")
+
+
+def fetch_community_sources() -> list[dict]:
+    """从公开订阅中提取 MacCMS 风格接口，返回 [{name, api, link}]。"""
+    found = {}
+    for feed in COMMUNITY_FEEDS:
+        try:
+            resp = requests.get(feed, headers={**HEADERS, "Accept": "application/json"}, timeout=12)
+            resp.raise_for_status()
+            data = resp.json()
+            items = data if isinstance(data, list) else (data.get("sources") or data.get("sites") or [])
+            if not isinstance(items, list):
+                continue
+            for s in items:
+                if not isinstance(s, dict):
+                    continue
+                api = normalize_api(s.get("url") or s.get("api") or "")
+                if not api.startswith("http"):
+                    continue
+                # 只要像采集接口的
+                low = api.lower()
+                if not any(k in low for k in ("provide/vod", "api.php", "apijson", "/inc/api")):
+                    continue
+                name = (s.get("name") or api).strip()
+                # 去掉已有黄绿标注
+                name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", name).strip()
+                link = (s.get("detail") or s.get("link") or "").strip()
+                key = api.lower()
+                if key not in found:
+                    found[key] = {"name": name, "api": api, "link": link}
+            print(f"[INFO] 社区订阅 {feed.split('/')[-1]}: 解析到 {len(items)} 条")
+        except Exception as e:
+            print(f"[WARN] 社区订阅拉取失败 {feed}: {e}")
+    print(f"[INFO] 社区公开源去重后 {len(found)} 个接口")
+    return list(found.values())
+
+
+
+def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str = "docs/data"):
+    """根据在线/接口可用的资源站生成主流播放器订阅文件。
+
+    输出:
+      - libretv-sources.json        LibreTV / MoonTV+ 完整版（名称带【黄】/【绿】标注）
+      - libretv-sources-clean.json  净版（过滤成人）
+      - tvbox-sites.json            TVBox 风格 sites（名称同样带标注）
+      - sources-array.json          纯数组（部分壳兼容）
+    """
+    # 成人关键词：站名 / 标签 / 域名片段
+    adult_re = re.compile(
+        r"色|成人|黄[色片]?|黑料|奶香|辣椒|细胞|鲨鱼|桃花|玉兔|老色|大[xX]|jkun|精品[xX]|"
+        r"155|森林|百花|乐播|奥斯卡|色情|番号|麻豆|杏吧|湿乐园|搜av|白嫖|"
+        r"美少女|香[xX]|水机|爱看|午夜|伦理|里番|无码|有码|日韩无|国产精|"
+        r"新极品|极品资源|黄色仓库|jipin|mdzy|madou|avzy|91porn|sezy",
+        re.I,
+    )
+    # 已知偏成人站名（即使没关键词也标黄）
+    adult_name_hints = {
+        "新极品", "极品资源", "黄色仓库", "麻豆", "番号", "杏吧", "湿乐园",
+        "搜av", "白嫖", "美少女", "香x", "香X", "水机", "老色", "精品x",
+        "精品X", "细胞", "鲨鱼", "桃花", "玉兔", "森林", "百花", "乐播",
+        "奥斯卡", "奶香", "辣椒", "黑料", "色猫", "黄av", "大x", "jkun",
+    }
+
+    sources = []
+    seen = set()
+
+    for item in online_list:
+        api = (item.get("api") or "").strip().rstrip("/")
+        if not api or not api.startswith("http") or api in seen:
+            continue
+        # 优先用接口真正可用的
+        api_h = item.get("api_health") or {}
+        if api_h and not api_h.get("is_alive", False):
+            continue
+        seen.add(api)
+
+        raw_name = (item.get("name") or api).strip()
+        link = item.get("link") or ""
+        tags_blob = " ".join(str(t) for t in (item.get("tags") or []))
+        desc = str(item.get("description") or "")
+        blob = f"{raw_name} {tags_blob} {desc} {api}"
+
+        is_adult = bool(adult_re.search(blob))
+        if not is_adult:
+            is_adult = any(h.lower() in raw_name.lower() for h in adult_name_hints)
+
+        # 名称后自动标注：【黄】成人 / 【绿】综合
+        # 去掉已有标注避免重复
+        display = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", raw_name).strip()
+        if is_adult:
+            display = f"{display}【黄】"
+        else:
+            display = f"{display}【绿】"
+
+        # 延迟用于排序（越小越好）
+        latency = None
+        if isinstance(api_h.get("response_time_ms"), (int, float)):
+            latency = float(api_h["response_time_ms"])
+        rating = item.get("rating")
+        try:
+            rating_f = float(rating) if rating not in (None, "", "-") else 0.0
+        except (TypeError, ValueError):
+            rating_f = 0.0
+
+        success_rate = float(item.get("_success_rate") or 0.0)
+
+        sources.append({
+            "name": display,
+            "url": api,
+            "detail": link,
+            "isAdult": is_adult,
+            "_latency": latency if latency is not None else 99999.0,
+            "_rating": rating_f,
+            "_success_rate": success_rate,
+        })
+
+    # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
+    sources.sort(key=lambda s: (1 if s["isAdult"] else 0, -s["_success_rate"], s["_latency"], -s["_rating"]))
+
+    # 清理内部字段
+    for s in sources:
+        s.pop("_latency", None)
+        s.pop("_rating", None)
+        s.pop("_success_rate", None)
+
+    os.makedirs(data_dir, exist_ok=True)
+
+    def _write(filename, obj, count_key=None):
+        path = os.path.join(data_dir, filename)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        if isinstance(obj, list):
+            n = len(obj)
+        elif count_key and isinstance(obj, dict):
+            n = len(obj.get(count_key) or [])
+        elif isinstance(obj, dict):
+            n = len(obj.get("sources") or obj.get("sites") or [])
+        else:
+            n = 0
+        print(f"[INFO] 已生成订阅: {filename} ({n} 条)")
+
+    # LibreTV 完整
+    _write("libretv-sources.json", {
+        "name": "在线可用源",
+        "version": 2,
+        "updated": timestamp,
+        "sources": sources,
+    })
+
+    # 净版
+    clean = [s for s in sources if not s["isAdult"]]
+    _write("libretv-sources-clean.json", {
+        "name": "净版可用源",
+        "version": 2,
+        "updated": timestamp,
+        "sources": clean,
+    })
+
+    # TVBox 完整
+    def to_tvbox(src_list, prefix="zy"):
+        return [
+            {
+                "key": f"{prefix}_{i+1}",
+                "name": s["name"],
+                "type": 1,
+                "api": s["url"],
+                "searchable": 1,
+                "quickSearch": 1,
+                "filterable": 0,
+            }
+            for i, s in enumerate(src_list)
+        ]
+
+    _write("tvbox-sites.json", {
+        "sites": to_tvbox(sources),
+        "lives": [],
+        "parses": [],
+        "flags": [],
+        "ijk": [],
+        "ads": [],
+    }, count_key="sites")
+
+    # TVBox 净版
+    _write("tvbox-sites-clean.json", {
+        "sites": to_tvbox(clean, prefix="zyc"),
+        "lives": [],
+        "parses": [],
+        "flags": [],
+        "ijk": [],
+        "ads": [],
+    }, count_key="sites")
+
+    # 纯数组
+    _write("sources-array.json", [{"name": s["name"], "url": s["url"]} for s in sources])
+
+    # 订阅元信息（便于面板/Agent 展示）
+    _write("subscription-meta.json", {
+        "timestamp": timestamp,
+        "total": len(sources),
+        "clean": len(clean),
+        "adult": len(sources) - len(clean),
+        "feeds": {
+            "libretv": "data/libretv-sources.json",
+            "libretv_clean": "data/libretv-sources-clean.json",
+            "tvbox": "data/tvbox-sites.json",
+            "tvbox_clean": "data/tvbox-sites-clean.json",
+            "array": "data/sources-array.json",
+        },
+    })
+
+
+
+def sources_cache_path() -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "sources.json")
+
+
+def load_local_sources() -> list[dict]:
+    local_file = sources_cache_path()
+    if not os.path.exists(local_file):
+        return []
+    try:
+        with open(local_file, "r", encoding="utf-8") as f:
+            resources = json.load(f)
+        if isinstance(resources, list):
+            return resources
+    except Exception as e:
+        print(f"[ERROR] 读取本地 sources.json 失败: {e}")
+    return []
+
+
+def save_local_sources(resources: list[dict]) -> None:
+    local_file = sources_cache_path()
+    os.makedirs(os.path.dirname(local_file), exist_ok=True)
+    tmp = local_file + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(resources, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, local_file)
+
+
+
+def catalog_path() -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "catalog.json")
+
+
+def reputation_path() -> str:
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "reputation.json")
+
+
+def load_catalog() -> list[dict]:
+    """独立目录：只保留 name/api/link/source 字段的精简列表。"""
+    path = catalog_path()
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            data = data.get("sources") or []
+        if isinstance(data, list):
+            return [x for x in data if isinstance(x, dict) and (x.get("api") or "").startswith("http")]
+    except Exception as e:
+        print(f"[WARN] 读取 catalog.json 失败: {e}")
+    return []
+
+
+def save_catalog(entries: list[dict]) -> None:
+    """写入独立目录。entries 需已按 api 去重。"""
+    path = catalog_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    slim = []
+    seen = set()
+    for e in entries:
+        api = normalize_api(e.get("api") or "")
+        if not api or api.lower() in seen:
+            continue
+        seen.add(api.lower())
+        slim.append({
+            "name": (e.get("name") or api).strip(),
+            "api": api,
+            "link": (e.get("link") or e.get("source_url") or "").strip(),
+            "source": e.get("source") or "unknown",
+        })
+    payload = {
+        "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "total": len(slim),
+        "sources": slim,
+    }
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+    print(f"[INFO] 已更新独立目录 catalog.json ({len(slim)} 条)")
+
+
+def load_reputation() -> dict:
+    path = reputation_path()
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def update_reputation(resources: list[dict], rep: dict) -> dict:
+    """根据本次探测结果更新成功率。key = 规范化 api。"""
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    for r in resources:
+        api = normalize_api(r.get("api") or "")
+        if not api:
+            continue
+        key = api.lower()
+        entry = rep.get(key) or {
+            "api": api,
+            "name": r.get("name") or api,
+            "success": 0,
+            "fail": 0,
+            "last_ok": None,
+            "last_fail": None,
+            "last_latency_ms": None,
+        }
+        entry["name"] = r.get("name") or entry.get("name") or api
+        alive = (r.get("api_health") or {}).get("is_alive", False)
+        lat = (r.get("api_health") or {}).get("response_time_ms")
+        if alive:
+            entry["success"] = int(entry.get("success") or 0) + 1
+            entry["last_ok"] = now
+            if isinstance(lat, (int, float)):
+                entry["last_latency_ms"] = lat
+        else:
+            entry["fail"] = int(entry.get("fail") or 0) + 1
+            entry["last_fail"] = now
+        total = entry["success"] + entry["fail"]
+        entry["success_rate"] = round(entry["success"] / total, 4) if total else 0.0
+        rep[key] = entry
+    path = reputation_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(rep, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+    print(f"[INFO] 已更新声誉库 reputation.json ({len(rep)} 条)")
+    return rep
+
+
+def build_independent_pool() -> list[dict]:
+    """构建独立资源池：catalog + EXTRA + community +（可选远程目录）。"""
+    pool: dict[str, dict] = {}
+
+    def upsert(name, api, link="", source="unknown", **extra):
+        api = normalize_api(api)
+        if not api.startswith("http"):
+            return
+        key = api.lower()
+        if key in pool:
+            if name and (not pool[key].get("name") or pool[key]["name"] == pool[key].get("api")):
+                pool[key]["name"] = name
+            return
+        family, players = classify_source(api, extra.get("tags"), extra.get("apiType") or extra.get("api_type"))
+        pool[key] = {
+            "name": name or api,
+            "url": link or "",
+            "api": api,
+            "apiType": extra.get("apiType") or extra.get("api_type") or "provide/vod",
+            "tags": list(extra.get("tags") or []) + ([source] if source else []),
+            "description": extra.get("description") or source,
+            "status": extra.get("status") or "未知",
+            "uptime": extra.get("uptime") or "-",
+            "totalResources": extra.get("totalResources") or extra.get("resource_count") or "-",
+            "rating": extra.get("rating") or 0,
+            "speed": extra.get("speed") or "unknown",
+            "responseTime": extra.get("responseTime") or "-",
+            "todayUpdates": extra.get("todayUpdates") or 0,
+            "id": extra.get("id") or f"{source}_{len(pool)}",
+            "_source": source,
+        }
+
+    # 1) 本地独立目录
+    for e in load_catalog():
+        upsert(e.get("name"), e.get("api"), e.get("link") or "", source=e.get("source") or "catalog")
+
+    # 2) 内置优质种子
+    for e in EXTRA_SOURCES:
+        upsert(e.get("name"), e.get("api"), e.get("link") or "", source="extra")
+
+    # 3) 社区公开订阅自动发现
+    for e in fetch_community_sources():
+        upsert(e.get("name"), e.get("api"), e.get("link") or "", source="community")
+
+    # 4) 可选远程目录（默认关闭，保证完全独立）
+    if not ENABLE_REMOTE_DIR:
+        print("[INFO] 远程目录增强已关闭（ENABLE_REMOTE_DIR=0），本地目录+种子+社区")
+    else:
+        try:
+            remote = fetch_all_from_api()
+            print(f"[INFO] 远程目录增强 {len(remote)} 条")
+            for r in remote:
+                if not isinstance(r, dict):
+                    continue
+                upsert(
+                    r.get("name"),
+                    r.get("api"),
+                    r.get("url") or "",
+                    source="remote",
+                    apiType=r.get("apiType"),
+                    tags=r.get("tags") or [],
+                    description=r.get("description") or "",
+                    status=r.get("status") or "未知",
+                    uptime=r.get("uptime"),
+                    totalResources=r.get("totalResources"),
+                    rating=r.get("rating") or 0,
+                    speed=r.get("speed"),
+                    responseTime=r.get("responseTime"),
+                    todayUpdates=r.get("todayUpdates") or 0,
+                    id=r.get("id"),
+                )
+            try:
+                save_local_sources(remote)
+            except Exception:
+                pass
+        except Exception as e:
+            print(f"[WARN] 远程目录不可用，继续独立源: {e}")
+            for r in load_local_sources():
+                if isinstance(r, dict):
+                    upsert(
+                        r.get("name"),
+                        r.get("api"),
+                        r.get("url") or r.get("link") or "",
+                        source="cache",
+                        apiType=r.get("apiType"),
+                        tags=r.get("tags") or [],
+                        rating=r.get("rating") or 0,
+                    )
+
+    items = list(pool.values())
+    print(f"[INFO] 独立资源池合计 {len(items)} 个接口")
+    return items
+
+
+
+def fetch_all_from_api() -> list[dict]:
+    """分页拉全量资源站。limit=100 在目录变大后会截断，所以跟着 hasNext 翻页。"""
+    all_items = []
+    page = 1
+    limit = 100
+    seen_ids = set()
+    while page <= 20:
+        resp = requests.get(
+            f"{REMOTE_DIR_API}/sources",
+            params={"limit": limit, "page": page},
+            headers={**HEADERS, "Accept": "application/json"},
+            timeout=TIMEOUT,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        if not data.get("success"):
+            raise RuntimeError(f"API success=false page={page}")
+        batch = data.get("data") or []
+        if not isinstance(batch, list):
+            raise RuntimeError("API data 不是列表")
+        if not batch or page_is_repeat(batch, seen_ids):
+            break
+        all_items.extend(batch)
+        for item in batch:
+            if isinstance(item, dict) and item.get("id") is not None:
+                seen_ids.add(item.get("id"))
+        pagination = data.get("pagination") or {}
+        print(
+            f"[INFO] API 第 {page} 页: {len(batch)} 条, total={pagination.get('total')}"
+        )
+        if not pagination.get("hasNext"):
+            break
+        page += 1
+    return all_items
+
+
+
+
+
+
+def check_site_health(url: str) -> dict:
+    """检测单个资源站的健康状态"""
+    result = {
+        "url": url,
+        "status_code": None,
+        "response_time_ms": None,
+        "is_alive": False,
+        "error": None,
+    }
+    try:
+        start = time.time()
+        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+        elapsed = (time.time() - start) * 1000
+        result["status_code"] = resp.status_code
+        result["response_time_ms"] = round(elapsed, 2)
+        # 403/401 视为在线（服务器有响应，只是拒绝了请求，可能是 WAF/Cloudflare 拦截）
+        result["is_alive"] = resp.status_code < 400 or resp.status_code in (401, 403)
+        if resp.status_code in (401, 403):
+            result["error"] = f"HTTP {resp.status_code} (在线但受限)"
+    except requests.exceptions.Timeout:
+        result["error"] = "Timeout"
+    except requests.exceptions.ConnectionError:
+        result["error"] = "Connection Error"
+    except Exception as e:
+        result["error"] = str(e)
+
+    return result
+
+
+def api_probe_url(api: str) -> str:
+    api = (api or "").strip()
+    if not api:
+        return ""
+    if "provide/vod" in api.lower() and "ac=" not in api.lower():
+        sep = "&" if "?" in api else "?"
+        return f"{api}{sep}ac=list&pg=1"
+    return api
+
+
+def response_looks_like_catalog(text: str) -> bool:
+    sample = (text or "")[:2000].lower()
+    if not sample.strip():
+        return False
+    markers = ('"list"', "<rss", "<video", "<list", '"code"', "vod_id", "vodid")
+    return any(marker in sample for marker in markers)
+
+
+def probe_api(api: str) -> dict:
+    """探测采集接口本身，而不是站点首页。MacCMS 用 ac=list 拉一页试试。"""
+    result = {
+        "url": api or "",
+        "status_code": None,
+        "response_time_ms": None,
+        "is_alive": False,
+        "error": None,
+    }
+    target = api_probe_url(api)
+    if not target.startswith(("http://", "https://")):
+        result["error"] = "No API"
+        return result
+    resp = None
+    try:
+        start = time.time()
+        resp = requests.get(
+            target,
+            headers={**HEADERS, "Accept": "application/json, application/xml, text/xml, */*"},
+            timeout=8,
+            allow_redirects=True,
+            stream=True,
+        )
+        elapsed = (time.time() - start) * 1000
+        chunks = []
+        size = 0
+        for chunk in resp.iter_content(1024):
+            if not chunk:
+                continue
+            chunks.append(chunk)
+            size += len(chunk)
+            if size >= 2048:
+                break
+        text = b"".join(chunks).decode("utf-8", "replace")
+        result["status_code"] = resp.status_code
+        result["response_time_ms"] = round(elapsed, 2)
+        if resp.status_code in (401, 403):
+            result["is_alive"] = True
+            result["error"] = f"HTTP {resp.status_code} (接口有响应但受限)"
+        elif resp.status_code < 400 and response_looks_like_catalog(text):
+            result["is_alive"] = True
+        elif resp.status_code < 400:
+            result["error"] = f"HTTP {resp.status_code} 但不是采集接口"
+        else:
+            result["error"] = f"HTTP {resp.status_code}"
+    except requests.exceptions.Timeout:
+        result["error"] = "Timeout"
+    except requests.exceptions.ConnectionError:
+        result["error"] = "Connection Error"
+    except Exception as e:
+        result["error"] = str(e)[:180]
+    finally:
+        if resp is not None:
+            resp.close()
+    return result
+
+
+def _badge(alive: bool, online_text: str, offline_text: str, error) -> str:
+    if alive:
+        return f'<span class="badge badge-online">{online_text}</span>'
+    if error:
+        return f'<span class="badge badge-offline">{offline_text}</span>'
+    return '<span class="badge badge-unknown">未知</span>'
+
+
+def _latency_text(health: dict) -> str:
+    if not health:
+        return "-"
+    if health.get("is_alive") and isinstance(health.get("response_time_ms"), (int, float)):
+        return f"{health['response_time_ms']}ms"
+    if health.get("error"):
+        return str(health["error"])
+    code = health.get("status_code")
+    return str(code) if code else "-"
+
+
+def generate_html(data: dict, output_path: str):
+    """生成可筛选的静态监控页。站点首页和采集接口分开显示。"""
+    now = html_lib.escape(str(data.get("timestamp") or ""))
+    resources = data.get("resources") or []
+    total = len(resources)
+    site_alive = sum(1 for r in resources if (r.get("health") or {}).get("is_alive"))
+    api_alive = sum(1 for r in resources if (r.get("api_health") or {}).get("is_alive"))
+    rows = []
+    for idx, r in enumerate(resources, 1):
+        health = r.get("health") or {}
+        api_health = r.get("api_health") or {}
+        site_on = bool(health.get("is_alive"))
+        api_on = bool(api_health.get("is_alive"))
+        name = html_lib.escape(str(r.get("name") or "未知"))
+        desc = html_lib.escape(str(r.get("description") or ""))
+        site_href = safe_url(r.get("link"))
+        detail_href = safe_url(r.get("source_url"))
+        api_href = safe_url(r.get("api"))
+        players = [p for p in (r.get("players") or []) if isinstance(p, str)]
+        player_html = " ".join(
+            f'<span class="badge badge-player">{html_lib.escape(PLAYER_LABELS.get(p, p))}</span>'
+            for p in players
+        ) or '<span class="badge badge-unknown">未识别</span>'
+        family = PLAYER_LABELS.get(r.get("family") or "", r.get("family") or "其他")
+        blob = " ".join([
+            str(r.get("name") or ""),
+            str(r.get("description") or ""),
+            str(r.get("api") or ""),
+            str(r.get("link") or ""),
+            " ".join(str(t) for t in (r.get("tags") or [])),
+            " ".join(players),
+            str(r.get("family") or ""),
+        ]).lower()
+        detail = ""
+        if detail_href != "#":
+            detail = f' <a class="mini" href="{detail_href}" target="_blank" rel="noopener">详情</a>'
+        api_link = html_lib.escape(str(r.get("api") or "-"))
+        if api_href != "#":
+            api_link = f'<a class="mini" href="{api_href}" target="_blank" rel="noopener">{api_link}</a>'
+        rows.append(f"""
+    <tr data-site="{1 if site_on else 0}" data-api="{1 if api_on else 0}" data-players="{html_lib.escape(",".join(players), quote=True)}" data-blob="{html_lib.escape(blob, quote=True)}">
+      <td>{idx}</td>
+      <td><a class="resource-name" href="{site_href}" target="_blank" rel="noopener">{name}</a>{detail}<div class="resource-desc">{desc}</div></td>
+      <td>{player_html}<div class="resource-desc">{html_lib.escape(str(family))}</div></td>
+      <td class="resource-desc">{api_link}</td>
+      <td>{_badge(site_on, "在线", "离线", health.get("error"))}</td>
+      <td>{_badge(api_on, "可用", "不可用", api_health.get("error"))}</td>
+      <td>{html_lib.escape(_latency_text(api_health if api_health.get("response_time_ms") or api_health.get("error") else health))}</td>
+      <td>{html_lib.escape(str(r.get("rating", "-")))}</td>
+      <td>{html_lib.escape(str(r.get("resource_count", "-")))}</td>
+      <td>{html_lib.escape(format_uptime(r.get("uptime")))}</td>
+    </tr>""")
+
+    rate = round(api_alive / total * 100, 1) if total else 0
+    page = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>采集站监测 - 采集接口可用性</title>
+<meta name="description" content="监测 {total} 个影视资源站。站点在线 {site_alive}，采集接口可用 {api_alive}。更新时间：{now}">
+<style>
+  :root {{
+    --bg: #0f172a; --surface: #1e293b; --surface2: #334155;
+    --ink: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8;
+    --success: #4ade80; --danger: #f87171; --warning: #fbbf24;
+  }}
+  * {{ margin:0; padding:0; box-sizing:border-box; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; min-height: 100vh; }}
+  .container {{ max-width: 1280px; margin: 0 auto; padding: 2rem 1rem; }}
+  header {{ text-align: center; padding: 2rem 1rem; border-bottom: 1px solid var(--surface2); margin-bottom: 2rem; }}
+  header h1 {{ font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem; }}
+  header .subtitle, header .update-time {{ color: var(--muted); }}
+  header a {{ color: inherit; }}
+  .stats-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }}
+  .stat-card {{ background: var(--surface); border-radius: 12px; padding: 1.25rem; text-align: center; border: 1px solid var(--surface2); }}
+  .stat-card .number {{ font-size: 1.8rem; font-weight: 800; }}
+  .stat-card .label {{ color: var(--muted); font-size: 0.85rem; }}
+  .stat-card.total .number {{ color: var(--accent); }}
+  .stat-card.online .number {{ color: var(--success); }}
+  .stat-card.offline .number {{ color: var(--danger); }}
+  .stat-card.rate .number {{ color: var(--warning); }}
+  .toolbar {{ display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 1rem; }}
+  .toolbar input, .toolbar select {{ background: var(--surface); color: var(--ink); border: 1px solid var(--surface2); border-radius: 8px; padding: 0.55rem 0.7rem; font: inherit; }}
+  .toolbar input {{ flex: 1; min-width: 180px; }}
+  .shown {{ color: var(--muted); align-self: center; font-size: 0.85rem; }}
+  .section-title {{ font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.8rem; }}
+  .table-wrap {{ overflow-x: auto; border-radius: 12px; border: 1px solid var(--surface2); }}
+  .resource-table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); }}
+  .resource-table thead {{ background: var(--surface2); }}
+  .resource-table th, .resource-table td {{ padding: 0.75rem 0.7rem; text-align: left; vertical-align: top; }}
+  .resource-table th {{ font-weight: 600; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.04em; }}
+  .resource-table tbody tr {{ border-top: 1px solid var(--surface2); }}
+  .badge {{ display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; margin: 0 0.15rem 0.15rem 0; }}
+  .badge-online {{ background: rgba(74,222,128,0.15); color: var(--success); }}
+  .badge-offline {{ background: rgba(248,113,113,0.15); color: var(--danger); }}
+  .badge-unknown {{ background: rgba(251,191,36,0.15); color: var(--warning); }}
+  .badge-player {{ background: rgba(129,140,248,0.18); color: var(--accent2); }}
+  .resource-name {{ font-weight: 650; color: var(--accent); text-decoration: none; }}
+  .resource-desc, .mini {{ color: var(--muted); font-size: 0.75rem; word-break: break-all; }}
+  .footer {{ text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.85rem; }}
+  .footer a {{ color: var(--accent); text-decoration: none; }}
+  @media (max-width: 768px) {{
+    header h1 {{ font-size: 1.45rem; }}
+    .resource-table th:nth-child(4), .resource-table td:nth-child(4) {{ display: none; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>采集站监测</h1>
+  <p class="subtitle">采集接口可用性 · 兼容 MacCMS / LibreTV / MoonTV+</p>
+  <p class="update-time">更新时间：{now} · 多源融合（独立目录 · 社区订阅 · 公开 API）</p>
+</header>
+<div class="stats-grid">
+  <div class="stat-card total"><div class="number">{total}</div><div class="label">资源站</div></div>
+  <div class="stat-card online"><div class="number">{site_alive}</div><div class="label">站点在线</div></div>
+  <div class="stat-card offline"><div class="number">{total - site_alive}</div><div class="label">站点离线</div></div>
+  <div class="stat-card online"><div class="number">{api_alive}</div><div class="label">接口可用</div></div>
+  <div class="stat-card offline"><div class="number">{total - api_alive}</div><div class="label">接口不可用</div></div>
+  <div class="stat-card rate"><div class="number">{rate}%</div><div class="label">接口可用率</div></div>
+</div>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="搜索名称、接口、标签" aria-label="搜索">
+  <select id="st" aria-label="状态">
+    <option value="all">全部状态</option>
+    <option value="site-on">站点在线</option>
+    <option value="site-off">站点离线</option>
+    <option value="api-on">接口可用</option>
+    <option value="api-off">接口不可用</option>
+  </select>
+  <select id="fam" aria-label="播放器">
+    <option value="all">全部播放器</option>
+    <option value="maccms">MacCMS</option>
+    <option value="libretv">LibreTV</option>
+    <option value="moontvplus">MoonTV+</option>
+  </select>
+  <span class="shown" id="shown">显示 {total} 个</span>
+</div>
+<h2 class="section-title">资源站</h2>
+<div class="table-wrap">
+<table class="resource-table">
+  <thead><tr><th>#</th><th>资源站</th><th>兼容</th><th>采集接口</th><th>站点</th><th>接口</th><th>响应</th><th>评分</th><th>资源量</th><th>可用率</th></tr></thead>
+  <tbody id="rows">
+{"".join(rows)}
+  </tbody>
+</table>
+</div>
+<div class="footer">
+  <p>独立第三方监测，不隶属任何资源站。MacCMS provide/vod 接口可用于 LibreTV / MoonTV+ / TVBox。</p>
+  <p style="margin-top:0.4rem;"><a href="https://github.com/chhjb/ziyuanzhan">chhjb/ziyuanzhan</a></p>
+</div>
+</div>
+<script>
+(function() {{
+  var q = document.getElementById('q');
+  var st = document.getElementById('st');
+  var fam = document.getElementById('fam');
+  var rows = document.getElementById('rows');
+  var shown = document.getElementById('shown');
+  function apply() {{
+    var query = (q.value || '').trim().toLowerCase();
+    var status = st.value;
+    var family = fam.value;
+    var n = 0;
+    rows.querySelectorAll('tr').forEach(function(tr) {{
+      var ok = true;
+      if (query && (tr.getAttribute('data-blob') || '').indexOf(query) === -1) ok = false;
+      if (status === 'site-on' && tr.getAttribute('data-site') !== '1') ok = false;
+      if (status === 'site-off' && tr.getAttribute('data-site') !== '0') ok = false;
+      if (status === 'api-on' && tr.getAttribute('data-api') !== '1') ok = false;
+      if (status === 'api-off' && tr.getAttribute('data-api') !== '0') ok = false;
+      if (family !== 'all' && (tr.getAttribute('data-players') || '').split(',').indexOf(family) === -1) ok = false;
+      tr.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    }});
+    shown.textContent = '显示 ' + n + ' 个';
+  }}
+  q.addEventListener('input', apply);
+  st.addEventListener('change', apply);
+  fam.addEventListener('change', apply);
+}})();
+</script>
+</body>
+</html>
+"""
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"[INFO] HTML generated: {output_path}")
+
+
+
+def save_json(data: dict, output_path: str):
+    """保存 JSON 数据"""
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    print(f"[INFO] JSON saved: {output_path}")
+
+
+def main():
+    print("=" * 50)
+    print(f"{PROJECT_TITLE} · 多源监测")
+    print("=" * 50)
+
+    # 1. 构建独立资源池（catalog + EXTRA + 社区 + 可选远程）
+    print("\n[1/4] 构建独立资源池（catalog + 种子 + 社区）...")
+    api_resources = build_independent_pool()
+    print(f"[INFO] 池中 {len(api_resources)} 个资源站")
+
+    # 按 api 再去重；同 api 保留 rating/uptime 更好的
+    seen = {}
+    for r in api_resources:
+        api = normalize_api(r.get("api") or "")
+        if not api:
+            continue
+        key = api.lower()
+        r["api"] = api
+        if key not in seen:
+            seen[key] = r
+        else:
+            existing = seen[key]
+            if as_number(r.get("rating")) > as_number(existing.get("rating")):
+                seen[key] = r
+            elif r.get("status") == "ok" and existing.get("status") != "ok":
+                seen[key] = r
+    api_resources = list(seen.values())
+    print(f"[INFO] 按接口去重后 {len(api_resources)} 个")
+
+    # 2. 转换为统一格式
+    resources = []
+    for r in api_resources:
+        name = r.get("name", "未知")
+        slug = generate_slug(name)
+        source_url = r.get("url") or r.get("link") or ""
+        family, players = classify_source(r.get("api"), r.get("tags"), r.get("apiType"))
+        resources.append({
+            "name": name,
+            "link": r.get("url", ""),
+            "source_url": source_url,
+            "api": r.get("api", ""),
+            "api_type": r.get("apiType") or "",
+            "family": family,
+            "players": players,
+            "description": r.get("description", ""),
+            "status": r.get("status", "未知"),
+            "uptime": format_uptime(r.get("uptime")),
+            "resource_count": r.get("totalResources", "-"),
+            "rating": r.get("rating", "-"),
+            "tags": r.get("tags", []),
+            "speed": r.get("speed", "-"),
+            "responseTime": r.get("responseTime", "-"),
+            "todayUpdates": r.get("todayUpdates", 0),
+            "update_frequency": r.get("updateFrequency") or "",
+            "id": r.get("id"),
+            "_source_status": r.get("status", ""),
+            "_source_uptime": r.get("uptime", 0),
+        })
+
+    # 3. 并发检测每个资源站的健康状态
+    print("[2/4] 并发检测资源站健康状态...")
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    def check_one(idx_r):
+        idx, r = idx_r
+        link = r.get("link", "")
+        source_status = r.get("_source_status", "")
+        if link:
+            health = check_site_health(link)
+        else:
+            health = {"url": "", "status_code": None, "response_time_ms": None, "is_alive": False, "error": "No URL"}
+        r["health"] = health
+        # 采集接口探测（订阅可用性以此为准）
+        r["api_health"] = probe_api(r.get("api") or "")
+        return idx, r, health
+
+    with ThreadPoolExecutor(max_workers=20) as executor:
+        futures = {executor.submit(check_one, (i, r)): i for i, r in enumerate(resources)}
+        for future in as_completed(futures):
+            idx, r, health = future.result()
+            api_health = r.get("api_health") or {}
+            status = "站点在线" if health.get("is_alive") else "站点离线"
+            api_status = "接口可用" if api_health.get("is_alive") else "接口不可用"
+            print(
+                f"  [{idx+1}/{len(resources)}] {r.get('name', '未知')}: {status} / {api_status}"
+            )
+
+    # 4. 清理内部字段
+    for r in resources:
+        r.pop("_source_status", None)
+        r.pop("_source_uptime", None)
+
+    # 5. 生成数据
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    alive_count = sum(1 for r in resources if r.get("health", {}).get("is_alive", False))
+    api_alive_count = sum(1 for r in resources if (r.get("api_health") or {}).get("is_alive"))
+    resp_times = [r["health"]["response_time_ms"] for r in resources
+                  if r.get("health", {}).get("response_time_ms")]
+    api_times = [r["api_health"]["response_time_ms"] for r in resources
+                 if (r.get("api_health") or {}).get("response_time_ms")]
+    player_dist = {}
+    for r in resources:
+        labels = r.get("players") or ["unknown"]
+        for label in labels:
+            player_dist[label] = player_dist.get(label, 0) + 1
+
+    data = {
+        "timestamp": timestamp,
+        "source": REMOTE_DIR_SITE,
+        "resources": resources,
+        "stats": {
+            "total": len(resources),
+            "alive": alive_count,
+            "offline": len(resources) - alive_count,
+            "online_rate": round(alive_count / len(resources) * 100, 1) if resources else 0,
+            "api_alive": api_alive_count,
+            "api_offline": len(resources) - api_alive_count,
+            "avg_response_time": round(sum(resp_times) / len(resp_times), 1) if resp_times else 0,
+            "min_response_time": min(resp_times) if resp_times else 0,
+            "max_response_time": max(resp_times) if resp_times else 0,
+        },
+    }
+
+
+
+    # 5. 生成全部静态文件
+    print("\n[3/4] 生成静态 JSON + HTML 文件...")
+    generate_html(data, "docs/index.html")
+    save_json(data, f"docs/data/monitor_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
+    save_json(data, "docs/data/latest.json")
+
+    # 生成分类 JSON（供 AI Agent / MCP 直接 fetch）
+    online_list = [r for r in resources if r.get("health", {}).get("is_alive", False)]
+    offline_list = [r for r in resources if not r.get("health", {}).get("is_alive", False)]
+
+    save_json({
+        "timestamp": timestamp,
+        "total": len(online_list),
+        "data": online_list,
+    }, "docs/data/online.json")
+
+    # 更新独立目录 + 声誉库（仅写入有 api 的项）
+    try:
+        catalog_entries = []
+        for r in resources:
+            api = normalize_api(r.get("api") or "")
+            if not api:
+                continue
+            catalog_entries.append({
+                "name": r.get("name") or api,
+                "api": api,
+                "link": r.get("link") or r.get("source_url") or "",
+                "source": (r.get("tags") or ["merged"])[0] if r.get("tags") else "merged",
+            })
+        # 合并旧 catalog，避免探测失败导致目录缩水
+        old_cat = load_catalog()
+        by_api = {normalize_api(x.get("api") or "").lower(): x for x in old_cat}
+        for e in catalog_entries:
+            by_api[e["api"].lower()] = e
+        save_catalog(list(by_api.values()))
+    except Exception as e:
+        print(f"[WARN] 更新 catalog 失败: {e}")
+
+    try:
+        rep = load_reputation()
+        update_reputation(resources, rep)
+    except Exception as e:
+        print(f"[WARN] 更新 reputation 失败: {e}")
+
+    # 生成主流播放器订阅（LibreTV / MoonTV+ / TVBox）
+    # 优先使用「接口可用」的列表，而不是仅站点首页在线
+    playable_list = [
+        r for r in resources
+        if (r.get("api_health") or {}).get("is_alive", False)
+    ]
+    if not playable_list:
+        playable_list = online_list  # 兜底
+
+    # 附加声誉分到 playable，供排序（成功率优先）
+    try:
+        rep = load_reputation()
+        for r in playable_list:
+            key = normalize_api(r.get("api") or "").lower()
+            r["_success_rate"] = float((rep.get(key) or {}).get("success_rate") or 0)
+    except Exception:
+        for r in playable_list:
+            r["_success_rate"] = 0.0
+
+    generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
+
+    save_json({
+        "timestamp": timestamp,
+        "total": len(offline_list),
+        "data": offline_list,
+    }, "docs/data/offline.json")
+
+    # 统计数据
+    ratings = [r.get("rating", 0) for r in resources if isinstance(r.get("rating"), (int, float))]
+    speed_dist = {}
+    for r in resources:
+        s = r.get("speed", "unknown")
+        speed_dist[s] = speed_dist.get(s, 0) + 1
+
+    save_json({
+        "timestamp": timestamp,
+        "overview": {
+            "total": len(resources),
+            "alive": alive_count,
+            "offline": len(resources) - alive_count,
+            "onlineRate": round(alive_count / len(resources) * 100, 1) if resources else 0,
+            "apiAlive": api_alive_count,
+            "apiOffline": len(resources) - api_alive_count,
+            "apiOnlineRate": round(api_alive_count / len(resources) * 100, 1) if resources else 0,
+        },
+        "responseTime": {
+            "avg": round(sum(resp_times) / len(resp_times), 1) if resp_times else 0,
+            "min": min(resp_times) if resp_times else 0,
+            "max": max(resp_times) if resp_times else 0,
+            "median": sorted(resp_times)[len(resp_times) // 2] if resp_times else 0,
+        },
+        "apiResponseTime": {
+            "avg": round(sum(api_times) / len(api_times), 1) if api_times else 0,
+            "min": min(api_times) if api_times else 0,
+            "max": max(api_times) if api_times else 0,
+            "median": sorted(api_times)[len(api_times) // 2] if api_times else 0,
+        },
+        "ratingDistribution": {
+            "4.5-5.0": sum(1 for r in ratings if r >= 4.5),
+            "4.0-4.5": sum(1 for r in ratings if 4.0 <= r < 4.5),
+            "3.5-4.0": sum(1 for r in ratings if 3.5 <= r < 4.0),
+            "3.0-3.5": sum(1 for r in ratings if 3.0 <= r < 3.5),
+            "below-3.0": sum(1 for r in ratings if r < 3.0),
+        },
+        "speedDistribution": speed_dist,
+        "playerCompatibility": player_dist,
+    }, "docs/data/stats.json")
+
+    def api_latency(item):
+        health = item.get("api_health") or {}
+        if health.get("is_alive") and isinstance(health.get("response_time_ms"), (int, float)):
+            return health["response_time_ms"]
+        return None
+
+    fastest = sorted(
+        [r for r in resources if api_latency(r) is not None],
+        key=api_latency,
+    )[:20]
+    save_json({
+        "timestamp": timestamp,
+        "total": len(fastest),
+        "data": fastest,
+    }, "docs/data/fastest.json")
+
+    # 高评分资源站
+    top_rated = sorted(
+        [r for r in resources if isinstance(r.get("rating"), (int, float)) and r.get("rating", 0) > 0],
+        key=lambda r: r.get("rating", 0),
+        reverse=True,
+    )[:20]
+    save_json({
+        "timestamp": timestamp,
+        "total": len(top_rated),
+        "data": top_rated,
+    }, "docs/data/top-rated.json")
+
+    print("\n[4/4] 完成！")
+    print("=" * 50)
+    print(f"监测完成: {len(resources)} 个资源站, 站点在线 {alive_count}, 接口可用 {api_alive_count}")
+    print(f"静态文件:")
+    print(f"  docs/index.html            - 监控面板")
+    print(f"  docs/data/latest.json      - 全部数据")
+    print(f"  docs/data/online.json      - 在线资源站 ({len(online_list)})")
+    print(f"  docs/data/offline.json     - 离线资源站 ({len(offline_list)})")
+    print(f"  docs/data/stats.json       - 统计数据")
+    print(f"  docs/data/fastest.json     - 最快资源站 (Top {len(fastest)})")
+    print(f"  docs/data/top-rated.json   - 高评分资源站 (Top {len(top_rated)})")
+    print(f"  docs/data/libretv-sources.json       - LibreTV/MoonTV+ 订阅（含黄绿标注）")
+    print(f"  docs/data/libretv-sources-clean.json - LibreTV 净版订阅")
+    print(f"  docs/data/tvbox-sites.json           - TVBox 订阅")
+    print(f"  docs/data/tvbox-sites-clean.json     - TVBox 净版订阅")
+    print(f"  docs/data/sources-array.json         - 纯数组订阅")
+    print(f"  docs/data/subscription-meta.json     - 订阅元信息")
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    main()
