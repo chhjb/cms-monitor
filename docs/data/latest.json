@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09 04:49:56",
+  "timestamp": "2026-12-09 06:22:19",
   "source": "https://www.ziyuanzu.com",
   "resources": [
     {
@@ -30,16 +30,28 @@
       "health": {
         "url": "https://cj.lziapi.com",
         "status_code": 200,
-        "response_time_ms": 1050.76,
+        "response_time_ms": 1128.22,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 847.32,
+        "response_time_ms": 570.82,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "拔刺",
+          "全民转职：无职的我终结了神明！动态漫",
+          "斗罗大陆5重生唐三动态漫"
+        ]
       }
     },
     {
@@ -70,16 +82,28 @@
       "health": {
         "url": "https://cj.lzcaiji.com",
         "status_code": 200,
-        "response_time_ms": 838.64,
+        "response_time_ms": 1513.04,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://cj.lzcaiji.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 618.39,
+        "response_time_ms": 588.01,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "拔刺",
+          "全民转职：无职的我终结了神明！动态漫",
+          "斗罗大陆5重生唐三动态漫"
+        ]
       }
     },
     {
@@ -110,16 +134,28 @@
       "health": {
         "url": "https://cj.ffzyapi.com",
         "status_code": 200,
-        "response_time_ms": 1516.4,
+        "response_time_ms": 2087.97,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://cj.ffzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 342.25,
+        "response_time_ms": 117.33,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "医学大联盟",
+          "小姐不熙娣",
+          "食尚玩家",
+          "全民星攻略",
+          "WTO姐妹会",
+          "日落时分说爱你2",
+          "地球之极·侣行第十一季",
+          "回访"
+        ]
       }
     },
     {
@@ -150,16 +186,28 @@
       "health": {
         "url": "https://api.ffzyapi.com",
         "status_code": 200,
-        "response_time_ms": 1220.48,
+        "response_time_ms": 2022.0,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.ffzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 262.84,
+        "response_time_ms": 117.36,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "医学大联盟",
+          "小姐不熙娣",
+          "食尚玩家",
+          "全民星攻略",
+          "WTO姐妹会",
+          "日落时分说爱你2",
+          "地球之极·侣行第十一季",
+          "回访"
+        ]
       }
     },
     {
@@ -190,16 +238,28 @@
       "health": {
         "url": "https://ffzy5.tv",
         "status_code": 200,
-        "response_time_ms": 608.34,
+        "response_time_ms": 723.73,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://ffzy5.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 75.4,
+        "response_time_ms": 113.88,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "医学大联盟",
+          "小姐不熙娣",
+          "食尚玩家",
+          "全民星攻略",
+          "WTO姐妹会",
+          "日落时分说爱你2",
+          "地球之极·侣行第十一季",
+          "回访"
+        ]
       }
     },
     {
@@ -230,16 +290,28 @@
       "health": {
         "url": "https://caiji.dyttzyapi.com",
         "status_code": 200,
-        "response_time_ms": 985.05,
+        "response_time_ms": 1608.58,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://caiji.dyttzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 87.47,
+        "response_time_ms": 99.76,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "斗罗大陆5重生唐三动态漫画",
+          "拔刺",
+          "辛普森一家第三十八季"
+        ]
       }
     },
     {
@@ -270,16 +342,28 @@
       "health": {
         "url": "https://www.hongniuzy2.com",
         "status_code": 200,
-        "response_time_ms": 128.65,
+        "response_time_ms": 160.14,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 43.61,
+        "response_time_ms": 66.38,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "姜小姐高调离婚了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相",
+          "姐姐，他以下犯上2026",
+          "东京三十岁左右"
+        ]
       }
     },
     {
@@ -310,16 +394,28 @@
       "health": {
         "url": "https://api.guangsuapi.com",
         "status_code": 200,
-        "response_time_ms": 847.49,
+        "response_time_ms": 263.59,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 55.91,
+        "response_time_ms": 80.85,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "魔道重生的女武神",
+          "我怎么会嫁给一个反派",
+          "大千小镇",
+          "妈妈发疯了",
+          "姜小姐高调离婚了",
+          "京西回响",
+          "苦干三年，只给我三百块",
+          "简特助，你清醒一点！"
+        ]
       }
     },
     {
@@ -350,16 +446,28 @@
       "health": {
         "url": "https://api.apibdzy.com",
         "status_code": 200,
-        "response_time_ms": 408.32,
+        "response_time_ms": 392.46,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.apibdzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 120.39,
+        "response_time_ms": 178.96,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "傲风",
+          "当家爸爸的聚会2",
+          "爱的修学旅行 第二季",
+          "天启之门",
+          "全民诡异：开局掌握零元购·动态漫画",
+          "凌天独尊",
+          "大夏守墓人",
+          "顾长歌：我！天命大反派"
+        ]
       }
     },
     {
@@ -390,16 +498,28 @@
       "health": {
         "url": "https://api.wujinapi.com",
         "status_code": 403,
-        "response_time_ms": 116.33,
+        "response_time_ms": 151.79,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://api.wujinapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 100.14,
+        "response_time_ms": 142.97,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "闹着玩",
+          "超级夜总会",
+          "超级冰冰Show",
+          "詹姆士出走料理",
+          "综艺新时代",
+          "综艺一级棒",
+          "百变智多星",
+          "小姐不熙娣"
+        ]
       }
     },
     {
@@ -430,16 +550,28 @@
       "health": {
         "url": "https://api.wujinapi.me",
         "status_code": 403,
-        "response_time_ms": 76.48,
+        "response_time_ms": 135.09,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://api.wujinapi.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 94.67,
+        "response_time_ms": 68.35,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "闹着玩",
+          "超级夜总会",
+          "超级冰冰Show",
+          "詹姆士出走料理",
+          "综艺新时代",
+          "综艺一级棒",
+          "百变智多星",
+          "小姐不熙娣"
+        ]
       }
     },
     {
@@ -470,16 +602,28 @@
       "health": {
         "url": "https://api.zuidapi.com",
         "status_code": 200,
-        "response_time_ms": 105.3,
+        "response_time_ms": 681.53,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.zuidapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 69.06,
+        "response_time_ms": 192.77,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "社会游戏第二季",
+          "不夜港",
+          "傲风",
+          "天启之门",
+          "混在末日，独自成仙",
+          "只要有空第五季",
+          "伊吕波的跨时代之恋",
+          "深夜食堂6"
+        ]
       }
     },
     {
@@ -510,16 +654,28 @@
       "health": {
         "url": "http://zuidazy.me",
         "status_code": 200,
-        "response_time_ms": 166.62,
+        "response_time_ms": 177.12,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "http://zuidazy.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 116.43,
+        "response_time_ms": 126.1,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "社会游戏第二季",
+          "不夜港",
+          "傲风",
+          "天启之门",
+          "混在末日，独自成仙",
+          "只要有空第五季",
+          "伊吕波的跨时代之恋",
+          "深夜食堂6"
+        ]
       }
     },
     {
@@ -550,16 +706,28 @@
       "health": {
         "url": "https://www.mdzyapi.com",
         "status_code": 200,
-        "response_time_ms": 407.46,
+        "response_time_ms": 382.86,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.mdzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 293.9,
+        "response_time_ms": 331.12,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "同床异梦2：你是我的命运",
+          "契约婚姻",
+          "贵族高中：我们之间的鸿沟第三季",
+          "豆腐妈妈",
+          "全民星攻略",
+          "食尚玩家",
+          "小姐不熙娣",
+          "娱乐百分百"
+        ]
       }
     },
     {
@@ -590,16 +758,28 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 243.5,
+        "response_time_ms": 256.48,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 105.85,
+        "response_time_ms": 215.06,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "型男大主厨",
+          "女人我最大",
+          "娱乐百分百",
+          "闹着玩",
+          "詹姆士出走料理",
+          "百变智多星",
+          "超级夜总会",
+          "综艺新时代"
+        ]
       }
     },
     {
@@ -630,16 +810,28 @@
       "health": {
         "url": "https://caiji.maotaizy.cc",
         "status_code": 200,
-        "response_time_ms": 1219.32,
+        "response_time_ms": 1780.74,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://caiji.maotaizy.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 910.7,
+        "response_time_ms": 811.9,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "多喜一家人",
+          "不为人知的故事",
+          "她回来的那天",
+          "唯一",
+          "月隐传说",
+          "只要有空第五季",
+          "旺达在哪里？ 第二季",
+          "一杆入魂 第二季 Stick Season 2.2026"
+        ]
       }
     },
     {
@@ -670,16 +862,28 @@
       "health": {
         "url": "https://jszyapi.com",
         "status_code": 403,
-        "response_time_ms": 115.62,
+        "response_time_ms": 58.35,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://jszyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 158.48,
+        "response_time_ms": 123.1,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "Salon Drip 2",
+          "我怎么会嫁给一个反派",
+          "玄幻，我！天命大反派",
+          "魔道重生的女武神",
+          "大千小镇",
+          "妈妈发疯了",
+          "同床异梦2",
+          "姜小姐高调离婚了"
+        ]
       }
     },
     {
@@ -710,16 +914,28 @@
       "health": {
         "url": "https://subocaiji.com",
         "status_code": 200,
-        "response_time_ms": 322.53,
+        "response_time_ms": 645.0,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://subocaiji.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 379.45,
+        "response_time_ms": 527.81,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈妈发疯了",
+          "姜小姐高调离婚了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "看家犬2",
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相"
+        ]
       }
     },
     {
@@ -750,16 +966,28 @@
       "health": {
         "url": "https://subocj.com",
         "status_code": 200,
-        "response_time_ms": 592.31,
+        "response_time_ms": 645.99,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://subocj.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 682.35,
+        "response_time_ms": 377.25,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈妈发疯了",
+          "姜小姐高调离婚了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "看家犬2",
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相"
+        ]
       }
     },
     {
@@ -790,16 +1018,28 @@
       "health": {
         "url": "https://www.huyaapi.com",
         "status_code": 403,
-        "response_time_ms": 103.97,
+        "response_time_ms": 100.8,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://www.huyaapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 66.26,
+        "response_time_ms": 94.24,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "床下有人4",
+          "12月8日26-27赛季中国传承足球明星联赛佛山传承足球队VS广东加瀚科技明星队",
+          "12月8日26-27赛季中国传承足球明星联赛陕西佳鑫伟业足球队VS青岛海浪明星联足球队",
+          "12月8日26-27赛季中国传承足球明星联赛北京老男孩足球队VS湖北思瀚传承足球队",
+          "12月8日26-27赛季中国传承足球明星联赛广西传承明星足球队VS云南省昆明凤凰橡胶足球队",
+          "12月8日26-27赛季亚冠精英联赛阶段萨德VS巴格达空军",
+          "12月8日26-27赛季足总杯第二轮盖斯利VS诺茨郡",
+          "12月8日26-27赛季中国传承足球明星联赛山东泰山传承足球队VS深圳传承明星足球队"
+        ]
       }
     },
     {
@@ -830,16 +1070,28 @@
       "health": {
         "url": "https://api.xinlangapi.com",
         "status_code": 200,
-        "response_time_ms": 556.83,
+        "response_time_ms": 609.12,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 200.8,
+        "response_time_ms": 543.72,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈妈发疯了",
+          "看家犬2",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "姜小姐高调离婚了",
+          "苦干三年，只给我三百块",
+          "简特助，你清醒一点！",
+          "昏迷三年，我终于看清真相",
+          "京城第一纨绔"
+        ]
       }
     },
     {
@@ -870,16 +1122,28 @@
       "health": {
         "url": "https://jyzyapi.com",
         "status_code": 200,
-        "response_time_ms": 98.47,
+        "response_time_ms": 128.79,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jyzyapi.com/provide/vod",
         "status_code": 200,
-        "response_time_ms": 54.78,
+        "response_time_ms": 76.25,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "Salon Drip 2",
+          "戏咖北鼻",
+          "杨澜访谈录2026",
+          "趁热打铁",
+          "音乐缘计划第三季",
+          "听谁在唱歌第二季",
+          "对味",
+          "单程博弈法"
+        ]
       }
     },
     {
@@ -919,7 +1183,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -950,16 +1217,21 @@
       "health": {
         "url": "https://api.tiankongapi.com",
         "status_code": 403,
-        "response_time_ms": 212.13,
+        "response_time_ms": 120.41,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://api.tiankongapi.com/api.php/provide/vod",
         "status_code": 403,
-        "response_time_ms": 110.14,
-        "is_alive": true,
-        "error": "HTTP 403 (接口有响应但受限)"
+        "response_time_ms": 71.64,
+        "is_alive": false,
+        "error": "HTTP 403 (接口受限，不计入可用)",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "Just a moment..."
+        ]
       }
     },
     {
@@ -986,16 +1258,28 @@
       "health": {
         "url": "https://api.1080zyku.com",
         "status_code": 200,
-        "response_time_ms": 312.45,
+        "response_time_ms": 369.43,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.1080zyku.com/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 241.41,
+        "response_time_ms": 440.19,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "\\u6e29\\u7279\\u6c83\\u65af\\uff1a\\u4e2d\\u9014\\u4e4b\\u5bb6",
+          "\\u65e5\\u843d\\u65f6\\u5206\\u8bf4\\u7231\\u4f602",
+          "\\u6a31\\u7f8e\\u7eea Mio \\u6625\\u8272\\u5723\\u9910",
+          "\\u53f6\\u5c71\\u7eb1\\u767e\\u5408 \\u767d\\u8272\\u7684\\u6e29\\u5ea6",
+          "\\u5168\\u6c11\\u661f\\u653b\\u7565",
+          "\\u98df\\u5c1a\\u73a9\\u5bb6",
+          "\\u533b\\u5b66\\u5927\\u8054\\u76df",
+          "\\u6597\\u7f57\\u5927\\u96465\\u91cd\\u751f\\u5510\\u4e09\\u52a8\\u6001\\u6f2b\\u753b"
+        ]
       }
     },
     {
@@ -1026,16 +1310,28 @@
       "health": {
         "url": "https://lovedan.net",
         "status_code": 200,
-        "response_time_ms": 730.98,
+        "response_time_ms": 708.73,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1245.68,
+        "response_time_ms": 785.83,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "不为人知的故事",
+          "克拉拉与太阳",
+          "床下有人4",
+          "海岸花店第二季",
+          "伦敦只有谋杀第六季",
+          "干一票大的",
+          "夜玲珑",
+          "第二个信号"
+        ]
       }
     },
     {
@@ -1066,16 +1362,28 @@
       "health": {
         "url": "https://ikunzyapi.com",
         "status_code": 200,
-        "response_time_ms": 357.05,
+        "response_time_ms": 361.35,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://ikunzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 106.64,
+        "response_time_ms": 125.78,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "音乐缘计划3",
+          "现在就出发第四季",
+          "夏日的星星",
+          "庶女",
+          "偏爱之恋第二季",
+          "因为是单身2",
+          "蒙面歌王：黄金面具",
+          "偶然回来的一天"
+        ]
       }
     },
     {
@@ -1106,16 +1414,19 @@
       "health": {
         "url": "https://wolongzyw.com",
         "status_code": 200,
-        "response_time_ms": 968.62,
+        "response_time_ms": 879.79,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://wolongzyw.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 959.24,
+        "response_time_ms": 700.09,
         "is_alive": false,
-        "error": "HTTP 200 但不是采集接口"
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -1146,16 +1457,28 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 200,
-        "response_time_ms": 790.04,
+        "response_time_ms": 689.24,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 545.67,
+        "response_time_ms": 562.35,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "哈哈哈哈哈特别篇",
+          "女子推理社第三季",
+          "音乐缘计划2026",
+          "偏爱之恋第二季",
+          "我在中国当农人第三季",
+          "宝珠之归航录",
+          "机甲女团",
+          "长生未央"
+        ]
       }
     },
     {
@@ -1186,16 +1509,21 @@
       "health": {
         "url": "https://api.wwzy.tv",
         "status_code": 200,
-        "response_time_ms": 566.61,
+        "response_time_ms": 497.95,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.wwzy.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 510.6,
+        "response_time_ms": 508.33,
         "is_alive": false,
-        "error": "HTTP 200 但不是采集接口"
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "天涯影视资源 | 海量资源永久免费"
+        ]
       }
     },
     {
@@ -1226,16 +1554,28 @@
       "health": {
         "url": "https://api.ukuapi.com",
         "status_code": 200,
-        "response_time_ms": 215.43,
+        "response_time_ms": 183.21,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.ukuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 109.74,
+        "response_time_ms": 125.26,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "真别惹蛊修她太阴了第八季",
+          "末日序列逃生，我有一只屠诡车队第三季",
+          "游戏入侵我选残缺虫母",
+          "末日序列逃生：我有一只屠诡车队第二季",
+          "公路求生快递车无敌了",
+          "末日序列逃生：我有一只屠诡车队第四季",
+          "天庭团宠，神仙助我逆袭",
+          "这头红龙只想变强第一季"
+        ]
       }
     },
     {
@@ -1266,16 +1606,28 @@
       "health": {
         "url": "https://api.ukuapi88.com",
         "status_code": 200,
-        "response_time_ms": 69.75,
+        "response_time_ms": 230.73,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.ukuapi88.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 70.87,
+        "response_time_ms": 81.17,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "真别惹蛊修她太阴了第八季",
+          "末日序列逃生，我有一只屠诡车队第三季",
+          "游戏入侵我选残缺虫母",
+          "末日序列逃生：我有一只屠诡车队第二季",
+          "公路求生快递车无敌了",
+          "末日序列逃生：我有一只屠诡车队第四季",
+          "天庭团宠，神仙助我逆袭",
+          "这头红龙只想变强第一季"
+        ]
       }
     },
     {
@@ -1306,16 +1658,28 @@
       "health": {
         "url": "https://cj.rycjapi.com",
         "status_code": 200,
-        "response_time_ms": 2540.78,
+        "response_time_ms": 6239.41,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://cj.rycjapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 841.81,
+        "response_time_ms": 737.06,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "拔刺",
+          "斗罗大陆5重生唐三动态漫",
+          "全民转职：无职的我终结了神明！动态漫"
+        ]
       }
     },
     {
@@ -1346,16 +1710,21 @@
       "health": {
         "url": "https://p2100.net",
         "status_code": 403,
-        "response_time_ms": 109.12,
+        "response_time_ms": 99.56,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://p2100.net/api.php/provide/vod",
         "status_code": 403,
-        "response_time_ms": 59.61,
-        "is_alive": true,
-        "error": "HTTP 403 (接口有响应但受限)"
+        "response_time_ms": 38.47,
+        "is_alive": false,
+        "error": "HTTP 403 (接口受限，不计入可用)",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "Just a moment..."
+        ]
       }
     },
     {
@@ -1386,16 +1755,28 @@
       "health": {
         "url": "https://hhzyapi.com",
         "status_code": 200,
-        "response_time_ms": 99.88,
+        "response_time_ms": 227.58,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://hhzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 53.4,
+        "response_time_ms": 194.98,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "姜小姐高调离婚了",
+          "妈妈发疯了",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相",
+          "东京三十岁左右",
+          "捡来的小棉袄"
+        ]
       }
     },
     {
@@ -1426,16 +1807,28 @@
       "health": {
         "url": "https://iqiyizyapi.com",
         "status_code": 200,
-        "response_time_ms": 1382.22,
+        "response_time_ms": 1726.01,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://iqiyizyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1120.7,
+        "response_time_ms": 1798.02,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "笑探太平镇",
+          "听，谁在唱歌第二季",
+          "你好，我是警察",
+          "疾风劲草",
+          "花朵盛开",
+          "第五名发家",
+          "从邪恶中拯救我",
+          "趁热打铁"
+        ]
       }
     },
     {
@@ -1475,7 +1868,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -1506,16 +1902,28 @@
       "health": {
         "url": "http://caiji.dyttzyapi.com",
         "status_code": 200,
-        "response_time_ms": 814.3,
+        "response_time_ms": 504.73,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 71.24,
+        "response_time_ms": 64.76,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "斗罗大陆5重生唐三动态漫画",
+          "拔刺",
+          "辛普森一家第三十八季"
+        ]
       }
     },
     {
@@ -1546,16 +1954,28 @@
       "health": {
         "url": "https://360zy.com",
         "status_code": 200,
-        "response_time_ms": 1340.7,
+        "response_time_ms": 1288.8,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://360zyzz.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 207.02,
+        "response_time_ms": 215.68,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "天命在我手",
+          "她似巫山",
+          "从邪恶中拯救我",
+          "反诈对决",
+          "疾风劲草",
+          "你好，我是警察",
+          "拔刺",
+          "第五名发家"
+        ]
       }
     },
     {
@@ -1585,17 +2005,29 @@
       "id": "community_39",
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-        "status_code": 200,
-        "response_time_ms": 520.06,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 653.1,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 303.53,
+        "response_time_ms": 395.29,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "良药苦口 第二季",
+          "百家讲坛",
+          "WTO姐妹会",
+          "吸血讼师",
+          "全民星攻略",
+          "食尚玩家",
+          "日落时分说爱你2",
+          "花朵盛开"
+        ]
       }
     },
     {
@@ -1626,16 +2058,28 @@
       "health": {
         "url": "https://jinyingzy.com",
         "status_code": 200,
-        "response_time_ms": 204.59,
+        "response_time_ms": 239.97,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jyzyapi.com/provide/vod/from/jinyingyun",
         "status_code": 200,
-        "response_time_ms": 51.73,
+        "response_time_ms": 664.77,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈妈发疯了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "姜小姐高调离婚了",
+          "苦干三年，只给我三百块",
+          "简特助，你清醒一点！",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相",
+          "东京三十岁左右"
+        ]
       }
     },
     {
@@ -1666,16 +2110,28 @@
       "health": {
         "url": "https://caiji.moduapi.cc",
         "status_code": 200,
-        "response_time_ms": 400.35,
+        "response_time_ms": 403.91,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://caiji.moduapi.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 111.77,
+        "response_time_ms": 349.11,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "同床异梦2：你是我的命运",
+          "契约婚姻",
+          "贵族高中：我们之间的鸿沟第三季",
+          "豆腐妈妈",
+          "全民星攻略",
+          "食尚玩家",
+          "小姐不熙娣",
+          "娱乐百分百"
+        ]
       }
     },
     {
@@ -1706,16 +2162,21 @@
       "health": {
         "url": "https://bdzy1.com",
         "status_code": 200,
-        "response_time_ms": 403.31,
+        "response_time_ms": 392.86,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 361.78,
+        "response_time_ms": 169.35,
         "is_alive": false,
-        "error": "HTTP 404"
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "System Error"
+        ]
       }
     },
     {
@@ -1746,16 +2207,21 @@
       "health": {
         "url": "https://lovedan.net",
         "status_code": 200,
-        "response_time_ms": 431.63,
+        "response_time_ms": 325.13,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 400.63,
+        "response_time_ms": 246.33,
         "is_alive": false,
-        "error": "HTTP 404"
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "蛋蛋魔法影视-海外影院-海外华人影视-国外在线免费影院-海外福利影院-艾旦影视-海外影院-海外华人影视-国外在线免费影院-海外福利影院"
+        ]
       }
     },
     {
@@ -1785,17 +2251,29 @@
       "id": "community_44",
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
-        "status_code": 200,
-        "response_time_ms": 522.88,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 209.95,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 174.39,
+        "response_time_ms": 189.27,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "姜小姐高调离婚了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相",
+          "姐姐，他以下犯上2026",
+          "东京三十岁左右"
+        ]
       }
     },
     {
@@ -1825,17 +2303,29 @@
       "id": "community_45",
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
-        "status_code": 200,
-        "response_time_ms": 467.44,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 189.11,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 483.16,
+        "response_time_ms": 392.18,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "时空爱戒",
+          "花朵盛开",
+          "伊吕波的跨时代之恋",
+          "欲望的陷阱2026",
+          "妈妈发疯了",
+          "拔刺",
+          "全民转职：无职的我终结了神明！动态漫",
+          "斗罗大陆5重生唐三动态漫"
+        ]
       }
     },
     {
@@ -1865,17 +2355,29 @@
       "id": "community_46",
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
-        "status_code": 200,
-        "response_time_ms": 407.24,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 118.3,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 34.34,
+        "response_time_ms": 59.98,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "Salon Drip 2",
+          "戏咖北鼻",
+          "杨澜访谈录2026",
+          "趁热打铁",
+          "音乐缘计划第三季",
+          "听谁在唱歌第二季",
+          "对味",
+          "单程博弈法"
+        ]
       }
     },
     {
@@ -1905,17 +2407,29 @@
       "id": "community_47",
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
-        "status_code": 200,
-        "response_time_ms": 511.04,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 120.14,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 87.73,
+        "response_time_ms": 73.9,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "魔道重生的女武神",
+          "我怎么会嫁给一个反派",
+          "大千小镇",
+          "妈妈发疯了",
+          "姜小姐高调离婚了",
+          "京西回响",
+          "苦干三年，只给我三百块",
+          "简特助，你清醒一点！"
+        ]
       }
     },
     {
@@ -1945,17 +2459,29 @@
       "id": "community_48",
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
-        "status_code": 200,
-        "response_time_ms": 423.81,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 122.3,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 629.37,
+        "response_time_ms": 469.06,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "不为人知的故事",
+          "克拉拉与太阳",
+          "床下有人4",
+          "海岸花店第二季",
+          "伦敦只有谋杀第六季",
+          "干一票大的",
+          "夜玲珑",
+          "第二个信号"
+        ]
       }
     },
     {
@@ -1985,17 +2511,29 @@
       "id": "community_49",
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
-        "status_code": 200,
-        "response_time_ms": 194.08,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 137.39,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1122.57,
+        "response_time_ms": 204.09,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "恢单和母单2",
+          "坏猴子第二季",
+          "我们的抒情曲2",
+          "贵族高中：我们之间的鸿沟第三季",
+          "宝岛西米乐",
+          "小姐不熙娣",
+          "娱乐百分百",
+          "食尚玩家"
+        ]
       }
     },
     {
@@ -2021,17 +2559,29 @@
       "id": "community_50",
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
-        "status_code": 200,
-        "response_time_ms": 205.65,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 122.28,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 740.52,
+        "response_time_ms": 327.66,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "\\u6e29\\u7279\\u6c83\\u65af\\uff1a\\u4e2d\\u9014\\u4e4b\\u5bb6",
+          "\\u65e5\\u843d\\u65f6\\u5206\\u8bf4\\u7231\\u4f602",
+          "\\u6a31\\u7f8e\\u7eea Mio \\u6625\\u8272\\u5723\\u9910",
+          "\\u53f6\\u5c71\\u7eb1\\u767e\\u5408 \\u767d\\u8272\\u7684\\u6e29\\u5ea6",
+          "\\u5168\\u6c11\\u661f\\u653b\\u7565",
+          "\\u98df\\u5c1a\\u73a9\\u5bb6",
+          "\\u533b\\u5b66\\u5927\\u8054\\u76df",
+          "\\u6597\\u7f57\\u5927\\u96465\\u91cd\\u751f\\u5510\\u4e09\\u52a8\\u6001\\u6f2b\\u753b"
+        ]
       }
     },
     {
@@ -2061,17 +2611,29 @@
       "id": "community_51",
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
-        "status_code": 200,
-        "response_time_ms": 208.37,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 121.54,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 857.36,
+        "response_time_ms": 911.53,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "氧毒素：耀眼的星",
+          "一路前行第三季",
+          "大富翁世界旅行4",
+          "我的甜蜜家园",
+          "黑色五叶草第二季",
+          "周游记第四季",
+          "我爱你 老板",
+          "高危假日"
+        ]
       }
     },
     {
@@ -2102,16 +2664,28 @@
       "health": {
         "url": "https://bfzy.tv",
         "status_code": 200,
-        "response_time_ms": 449.86,
+        "response_time_ms": 407.15,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://bfzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 528.77,
+        "response_time_ms": 393.84,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "良药苦口 第二季",
+          "百家讲坛",
+          "WTO姐妹会",
+          "吸血讼师",
+          "全民星攻略",
+          "食尚玩家",
+          "日落时分说爱你2",
+          "花朵盛开"
+        ]
       }
     },
     {
@@ -2142,16 +2716,28 @@
       "health": {
         "url": "https://jyzyapi.com",
         "status_code": 200,
-        "response_time_ms": 60.13,
+        "response_time_ms": 39.91,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jyzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 62.09,
+        "response_time_ms": 79.55,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "Salon Drip 2",
+          "戏咖北鼻",
+          "杨澜访谈录2026",
+          "趁热打铁",
+          "音乐缘计划第三季",
+          "听谁在唱歌第二季",
+          "对味",
+          "单程博弈法"
+        ]
       }
     },
     {
@@ -2182,16 +2768,28 @@
       "health": {
         "url": "https://jipinvip1.com",
         "status_code": 200,
-        "response_time_ms": 397.92,
+        "response_time_ms": 473.56,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jipinvip1.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 306.1,
+        "response_time_ms": 371.77,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "ZXX-149 推特网红福利姬美少女酥酥桃酱美腿黑丝骑乘位无毛粉鲍自慰",
+          "YHSZ-549 夜场刚认识的又白又嫩的小姐姐穿黑丝和我啪啪",
+          "TQDP-716 独爱黑丝女大学生被四川大叔包养，每天爆菊无数次",
+          "OROH-928 长腿黑丝御姐-性感身材骚货御姐舔屁眼，穿情趣内衣爆操后入痉挛",
+          "RDO-188 长发黑丝高颜值美少妇骚气横生_沙发前开始口交掰B尿尿垃圾桶_女上位打桩",
+          "ODMP-664 张馨瑶黑丝大长腿，淫荡自慰",
+          "TLI-503 淫荡骚母狗肉丝裹身直接跪舔深喉到喉咙鼓包，巨乳夹鸡巴乳交到失焦",
+          "VQL-892 油光黑丝白虎骚货自慰潮吹"
+        ]
       }
     },
     {
@@ -2222,16 +2820,28 @@
       "health": {
         "url": "https://haohuazy.com",
         "status_code": 200,
-        "response_time_ms": 303.64,
+        "response_time_ms": 632.65,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://haohuazy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 235.39,
+        "response_time_ms": 544.0,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "姜小姐高调离婚了",
+          "妈妈发疯了",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相",
+          "东京三十岁左右",
+          "捡来的小棉袄"
+        ]
       }
     },
     {
@@ -2262,16 +2872,28 @@
       "health": {
         "url": "https://api.niuniuzy.me",
         "status_code": 200,
-        "response_time_ms": 365.8,
+        "response_time_ms": 481.61,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.niuniuzy.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 147.58,
+        "response_time_ms": 219.07,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "社会游戏第二季",
+          "不夜港",
+          "傲风",
+          "天启之门",
+          "混在末日，独自成仙",
+          "只要有空第五季",
+          "伊吕波的跨时代之恋",
+          "深夜食堂6"
+        ]
       }
     },
     {
@@ -2302,16 +2924,28 @@
       "health": {
         "url": "https://naixxzy.com",
         "status_code": 200,
-        "response_time_ms": 539.0,
+        "response_time_ms": 470.17,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://naixxzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 415.37,
+        "response_time_ms": 225.62,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "无套后入女主播细腰蜜臀极品身材因缺钱下海的美少女被黄播技术男操的高潮喷水不断看得出来很少做爱非常青涩",
+          "-网爆泄密真实00后情侣自拍流出土拉着头发强行深喉强推脖子操",
+          "网爆泄密零零后极品少女户外车震口爆吞精",
+          "无套狂插前后上下左右疯狂抽插粉蝴蝶逼",
+          "网爆泄密勾搭熟女韵味小少妇偷情衣服不脱撩起内裤就是内射",
+          "为了科三一把过被教练潜规则在车上还被老公查岗",
+          "网爆泄密越南女神空姐流出空少男友后入这对奶子满分",
+          "无套内射黑丝网袜少妇性感丝袜闪闪发亮发光丰满Q弹的大奶子诱惑力超级大.要射了要射了"
+        ]
       }
     },
     {
@@ -2342,16 +2976,28 @@
       "health": {
         "url": "https://apilj.com",
         "status_code": 200,
-        "response_time_ms": 764.01,
+        "response_time_ms": 869.69,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://apilj.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 730.9,
+        "response_time_ms": 762.0,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "KTKC-190 工厂混血巨乳K罩杯，爆操内射骚穴",
+          "KANO-056 极品人妻被中年大叔狂干到沦陷内射",
+          "MILK-220 预约半年神级按摩妹，隐藏镜头下爆操内射樱井麻美",
+          "HEYZO-3510 山岸诗织极品肉便器 爆操内射颜射",
+          "HEYZO-3538 巨乳人妻被睡服！男友背叛后她主动求内射",
+          "HEYZO-3548 吉泽ひかり深喉爆操，淫荡女优被狂干到失禁",
+          "MIDV-922 极品女医骚穴体检 七泽美亚被狂干到失禁",
+          "[无码] 性感女帝榨干男优！骚穴骑乘狂操调教到射爆"
+        ]
       }
     },
     {
@@ -2382,16 +3028,28 @@
       "health": {
         "url": "https://cj.yayazy.net",
         "status_code": 200,
-        "response_time_ms": 209.6,
+        "response_time_ms": 236.74,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://cj.yayazy.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 180.55,
+        "response_time_ms": 151.75,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "天命在我手",
+          "社会游戏第二季",
+          "不夜港",
+          "傲风",
+          "天启之门",
+          "混在末日，独自成仙",
+          "只要有空第五季",
+          "伊吕波的跨时代之恋"
+        ]
       }
     },
     {
@@ -2422,16 +3080,28 @@
       "health": {
         "url": "https://tyyszyapi.com",
         "status_code": 200,
-        "response_time_ms": 411.57,
+        "response_time_ms": 350.97,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://tyyszyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 157.2,
+        "response_time_ms": 202.06,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "同床异梦2：你是我的命运",
+          "都市古仙医",
+          "凌天独尊",
+          "贵族高中：我们之间的鸿沟第三季",
+          "契约婚姻",
+          "我们的抒情曲2",
+          "妈妈发疯了",
+          "欲望的陷阱"
+        ]
       }
     },
     {
@@ -2462,16 +3132,28 @@
       "health": {
         "url": "https://suonizy.net",
         "status_code": 200,
-        "response_time_ms": 498.3,
+        "response_time_ms": 442.8,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://suonizy.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 181.38,
+        "response_time_ms": 226.35,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "型男大主厨",
+          "女人我最大",
+          "娱乐百分百",
+          "闹着玩",
+          "詹姆士出走料理",
+          "百变智多星",
+          "超级夜总会",
+          "综艺新时代"
+        ]
       }
     },
     {
@@ -2502,16 +3184,28 @@
       "health": {
         "url": "https://huyazy.net",
         "status_code": 200,
-        "response_time_ms": 168.74,
+        "response_time_ms": 253.77,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://huyazy.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 161.43,
+        "response_time_ms": 627.27,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "床下有人4",
+          "12月8日26-27赛季中国传承足球明星联赛佛山传承足球队VS广东加瀚科技明星队",
+          "12月8日26-27赛季中国传承足球明星联赛陕西佳鑫伟业足球队VS青岛海浪明星联足球队",
+          "12月8日26-27赛季中国传承足球明星联赛北京老男孩足球队VS湖北思瀚传承足球队",
+          "12月8日26-27赛季中国传承足球明星联赛广西传承明星足球队VS云南省昆明凤凰橡胶足球队",
+          "12月8日26-27赛季亚冠精英联赛阶段萨德VS巴格达空军",
+          "12月8日26-27赛季足总杯第二轮盖斯利VS诺茨郡",
+          "12月8日26-27赛季中国传承足球明星联赛山东泰山传承足球队VS深圳传承明星足球队"
+        ]
       }
     },
     {
@@ -2542,16 +3236,28 @@
       "health": {
         "url": "https://jkunzyapi.com",
         "status_code": 200,
-        "response_time_ms": 450.69,
+        "response_time_ms": 407.81,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jkunzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 64.81,
+        "response_time_ms": 286.34,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "水果派性爱大舞台有胆你就来HJMO-468",
+          "水果派性福人妻的便利店小奶狗SSPD-152",
+          "水果派性爱治愈心魔HMN-452",
+          "水果派性感的PTA会长与恶小鬼学生会GVG-601",
+          "糖糖空姐准备登机遇到前男友骚扰拒绝后遭胁迫退款最终无奈被中出",
+          "糖糖家访女老师与学生产生争执_最后竟被学生内射中出",
+          "糖糖家教老师太性感舅舅忍不住强上",
+          "糖糖酒吧面试女孩为得高薪甘愿被潜规则"
+        ]
       }
     },
     {
@@ -2582,16 +3288,28 @@
       "health": {
         "url": "https://apidanaizi.com",
         "status_code": 200,
-        "response_time_ms": 211.79,
+        "response_time_ms": 200.74,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://apidanaizi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 381.41,
+        "response_time_ms": 367.69,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "刘玥系列-出租屋与老外激情性爱",
+          "刘玥系列-圣诞节满足粉丝的口爆",
+          "刘玥系列-骚母狗新年夜被同学内射",
+          "刘玥系列-家中诱惑粗屌体育老师",
+          "刘玥系列-第一天惩罚迟到的男员工",
+          "刘玥系列-圣诞老人 满足我的性需求",
+          "刘玥系列-双飞淫荡白虎女闺蜜",
+          "刘玥系列-看色情视频 性瘾难耐 找邻居止痒"
+        ]
       }
     },
     {
@@ -2622,16 +3340,28 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 432.45,
+        "response_time_ms": 527.71,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 415.54,
+        "response_time_ms": 348.19,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "四个黄毛义父带我平步上青云",
+          "这个男人出世即无敌",
+          "惊觉身处故事，我偏不走原定结局",
+          "月光倾落，她成新欢",
+          "别叫姐姐2",
+          "破局，下山后锋芒初露",
+          "超巡！超条前辈",
+          "被流放的开挂魔术师讴歌随心所欲第二人生"
+        ]
       }
     },
     {
@@ -2662,16 +3392,28 @@
       "health": {
         "url": "https://www.jingpinx.com",
         "status_code": 200,
-        "response_time_ms": 1045.3,
+        "response_time_ms": 1056.12,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.jingpinx.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1004.05,
+        "response_time_ms": 975.53,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "闇憑村_2",
+          "榨精病棟_5",
+          "脇山_珠美___Wakiyama_Tamami",
+          "太ももコキ",
+          "Pan___パン",
+          "真壁瑞希___Makabe_Mizuki",
+          "四條貴音___Shijou_Takane",
+          "七草はづき___Nanakusa_Hazuki"
+        ]
       }
     },
     {
@@ -2702,16 +3444,19 @@
       "health": {
         "url": "https://www.xxibaozyw.com",
         "status_code": 200,
-        "response_time_ms": 946.73,
+        "response_time_ms": 887.41,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.xxibaozyw.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 600.48,
+        "response_time_ms": 697.91,
         "is_alive": false,
-        "error": "HTTP 200 但不是采集接口"
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -2742,16 +3487,28 @@
       "health": {
         "url": "https://shayuapi.com",
         "status_code": 200,
-        "response_time_ms": 716.12,
+        "response_time_ms": 797.18,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://shayuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 862.59,
+        "response_time_ms": 838.76,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "WA-578 素人人妻被搭讪狂干5小时 无套中出精选DX103",
+          "WA-581 沉睡巨乳人妻被狂干32人轮爆内射5小时",
+          "WA-577 极品熟妇人妻欲求不满 偷拍自慰狂泄5小时",
+          "WA-570 搭讪极品人妻 全员爆操内射5小时 名媛DX101有码",
+          "WAAA-601 垃圾房囚禁调教，铃の家りん沦为自慰肉便器",
+          "WA-574 素人人妻被搭讪爆操，5小时无套中出内射名媛DX102",
+          "WA-571 极品人妻骚臀狂摆！假阳具爆插骚穴自慰内射高潮",
+          "VSED-277 极品人妻长泽纯被爆操内射，三女共侍一夫淫乱盛宴"
+        ]
       }
     },
     {
@@ -2782,16 +3539,28 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 632.83,
+        "response_time_ms": 605.21,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 673.86,
+        "response_time_ms": 719.19,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "043026001老公，请原谅这样的我～被强力接吻感动的人妻～弘中玲于奈car一本道山岸あやな",
+          "043025001与宴会同伴女孩的色情游戏一本道咲々原リン,七咲琴乃",
+          "专业站街.少妇上门服务黑丝按摩撩起衣服揉捏奶子",
+          "专约老阿.姨精神小伙今夜3P熟女",
+          "足浴店双.飞姐妹花情趣黑丝",
+          "足浴店勾.搭离异女技师",
+          "长在青楼",
+          "最新人妻.出轨大合集都是别人花几百万娶回家的老婆"
+        ]
       }
     },
     {
@@ -2822,16 +3591,28 @@
       "health": {
         "url": "https://mtzy5.com",
         "status_code": 200,
-        "response_time_ms": 1267.82,
+        "response_time_ms": 1661.02,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://mtzy5.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 885.44,
+        "response_time_ms": 1077.42,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "多喜一家人",
+          "不为人知的故事",
+          "她回来的那天",
+          "唯一",
+          "月隐传说",
+          "只要有空第五季",
+          "旺达在哪里？ 第二季",
+          "一杆入魂 第二季 Stick Season 2.2026"
+        ]
       }
     },
     {
@@ -2871,7 +3652,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -2902,16 +3686,28 @@
       "health": {
         "url": "https://www.suboziyuan.net",
         "status_code": 200,
-        "response_time_ms": 304.65,
+        "response_time_ms": 544.55,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.suboziyuan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 379.4,
+        "response_time_ms": 406.61,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈妈发疯了",
+          "姜小姐高调离婚了",
+          "捡个玉佩，我被高冷女大佬绑架上路",
+          "看家犬2",
+          "简特助，你清醒一点！",
+          "苦干三年，只给我三百块",
+          "京城第一纨绔",
+          "昏迷三年，我终于看清真相"
+        ]
       }
     },
     {
@@ -2942,16 +3738,28 @@
       "health": {
         "url": "https://155api.com",
         "status_code": 200,
-        "response_time_ms": 152.13,
+        "response_time_ms": 332.21,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://155api.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 58.35,
+        "response_time_ms": 266.58,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "「你想洗个澡吗？」末班车开走了，我トレンディ山口有码CAWD-7732024-11-05小坂七香",
+          "大二学妹私极品颜值私密视频分手后惨遭渣男曝光这男友个真不靠谱",
+          "大黑吊猛男留学生A1D先生与漂亮女伴读性爱私拍流出落地窗前疯狂暴肏无套虐爆嫩粉穴内射",
+          "大陆知名传媒院校大学文艺婊陈X欣为接戏被导演潜规则视图流出",
+          "大连艺术学院舞蹈老师崔莹莹已婚人妻出轨约炮性爱视频泄密真的是让泄欲母狗一个啊真的是让泄欲母狗一个啊",
+          "穿和服的小水水喷水淫娃的自慰口交多体位做爱喷水",
+          "大连艺术学院周诗琦性爱调教视频遭前男友曝光学校里教书育人酒店里化身榨精母狗极度反差",
+          "大连艺术学院老师周S琦与前男友私密视频曝光胸上写母狗肚子上写主人操我"
+        ]
       }
     },
     {
@@ -2982,16 +3790,28 @@
       "health": {
         "url": "https://slapibf.com",
         "status_code": 200,
-        "response_time_ms": 366.05,
+        "response_time_ms": 387.44,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://slapibf.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 251.2,
+        "response_time_ms": 235.47,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "WAAA-608淫荡荡妇用粘稠的爱抚和粗俗的脏话向你袭来，给你一有码2026-01-06本真友里",
+          "WAAA-599抬起头，坚挺的乳头和火热成熟的阴户就在你眼前。有码2025-10-07波多野结衣",
+          "WAAA-624随时可以使用的自慰记账。每次我打电话给送货健康有码2026-03-03五日市芽依",
+          "WAAA-612被讨厌的公公夜袭…有码2026-02-03美之岛惠理",
+          "WAAA-645让我们陷入困境的丰满大腿巨臀痴女教师用甜虐淫脚有码2026-04-07宍戸里帆",
+          "WAAA-631Youreusinganolderve有码2026-04-07春陽モカ",
+          "WAAA-570我的胸部丰满的童年好友担心我持续的勃起，并用马有码2025-10-07五日市芽依",
+          "WAAA-597加班的时候，我那变态的老板（我恨他）用他穿着有码2026-01-06小此木ひなの"
+        ]
       }
     },
     {
@@ -3022,16 +3842,28 @@
       "health": {
         "url": "https://bhziyuan.com",
         "status_code": 200,
-        "response_time_ms": 682.96,
+        "response_time_ms": 661.36,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://bhziyuan.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 657.64,
+        "response_time_ms": 558.75,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "杨幂 可爱极品女神的私人服务 激情骑乘肉棒 口交玩弄鸡巴到射精在头上",
+          "小水水爆操赛博朋克AI女友巨根骑乘高潮喷水猛操馒头肥鲍潮喷",
+          "韩雪-淫荡无码内射",
+          "迪丽热巴-波霸妹妹色情勾引大口吃鸡",
+          "明星AI换脸-陈意涵",
+          "彭十六 绝美的性感车模被蹂躏 骚穴被肉棒激情后入中出到高潮",
+          "杨超越-竟然让同事内射",
+          "姜惠元-湿漉漉高潮娇喘"
+        ]
       }
     },
     {
@@ -3062,16 +3894,28 @@
       "health": {
         "url": "https://lbapi9.com",
         "status_code": 200,
-        "response_time_ms": 452.07,
+        "response_time_ms": 785.26,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://lbapi9.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 309.26,
+        "response_time_ms": 891.98,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "WA-570 搭讪人妻爆操内射5小时 名媛DX101极品骚穴",
+          "WA-581 沉睡巨乳人妻被狂干到失禁内射 32人轮番爆操5小时",
+          "WA-578 素人人妻被搭讪狂干 无套内射5小时精选 极品骚货",
+          "WA-577 极品熟妇人妻欲求不满 自慰偷拍5小时 巨乳骚穴狂泄",
+          "WAAA-601 垃圾房囚禁调教，铃の家りん沦为自慰肉便器",
+          "WA-571 极品人妻骚臀狂摆！假阳具爆插淫穴自慰内射高潮",
+          "WA-574 素人人妻被搭讪骗上床，5小时无套狂干内射名媛DX102",
+          "VSED-277 极品人妻长泽纯被爆操内射，三女共侍淫乱盛宴"
+        ]
       }
     },
     {
@@ -3102,16 +3946,28 @@
       "health": {
         "url": "https://aosikazy.com",
         "status_code": 200,
-        "response_time_ms": 240.11,
+        "response_time_ms": 855.91,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://aosikazy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 223.56,
+        "response_time_ms": 633.42,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "[直播] 顶级靓丽女神    【缰岚】绝世容颜 美鲍开穴 一线天 撸管神片 这逼真是绝了 难得一见 太美了  3",
+          "【】乱伦-极品反差妹妹和哥哥楼道野战，无毛白虎逼被哥哥操到高潮还不让喷水-亲兄妹乱搞",
+          "[直播] 超级漂亮 女神简直美到了顶点   【coco】靠 害我皮都撸破了 阴唇肥美 毛茸茸的太想插进去了  4",
+          "[直播] 顶级豪乳女神    【尤物】阳台抖奶自慰,就怕别人看不到她  故意拉开窗帘 只能说真是牛逼",
+          "[直播] 顶级豪乳女神    【尤物】阳台抖奶自慰,就怕别人看不到她  故意拉开窗帘 只能说真是牛逼  4",
+          "[直播] 超市老板娘 【北冥有鱼】 背对着顾客在店里玩跳蛋 喷水太多 首次无套啪啪 被颜射 床单湿了  2",
+          "【JK美少女网吧勾引小哥哥】厕所里爆干美人香艳无比~",
+          "[换脸]杨幂 射臭脚上.."
+        ]
       }
     },
     {
@@ -3142,16 +3998,28 @@
       "health": {
         "url": "https://thzy1.me",
         "status_code": 200,
-        "response_time_ms": 1088.27,
+        "response_time_ms": 1108.33,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://thzy1.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1101.26,
+        "response_time_ms": 1050.32,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "チャイナドレスのあの娘と",
+          "MODERN_CITLALI_(COMPLETED)",
+          "ゴッホちゃん",
+          "ドゥ",
+          "Azusa_s_video_(with_sound)",
+          "2026_May_南宮羽",
+          "Nahida_31_Live2D",
+          "サツキ_パイズリ_騎乗位"
+        ]
       }
     },
     {
@@ -3182,16 +4050,28 @@
       "health": {
         "url": "https://apiyutu.com",
         "status_code": 200,
-        "response_time_ms": 420.92,
+        "response_time_ms": 629.64,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://apiyutu.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 106.15,
+        "response_time_ms": 126.14,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "孟菲菲火辣健身教练.",
+          "绿帽淫妻真实夫妻交换3P极品美娇妻换上黑丝轮流挨.操",
+          "梦莉我的会长大人_梦莉会长的圣诞约炮体验.",
+          "猛男探花寻欢记纹身大汉干00后小姐姐这鲍鱼挺美一.线天女上位鸡巴插入呻吟精彩刺激必看",
+          "SHIND-108色狂隐拍魔W的两人同时援交纪录＃63·64有码2026-02-04未知演员",
+          "孟若羽与外卖小哥一起3P调教淫妻.",
+          "咪纱和闺蜜3P一起享用一只大肉棒_口爆颜射吃精.",
+          "绿帽淫妻长发骚妻老婆极品尤物老婆3P内射老公兴奋.又耻辱"
+        ]
       }
     },
     {
@@ -3222,16 +4102,28 @@
       "health": {
         "url": "https://apilsbzy1.com",
         "status_code": 200,
-        "response_time_ms": 429.81,
+        "response_time_ms": 579.95,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://apilsbzy1.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 101.21,
+        "response_time_ms": 100.54,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "孟菲菲火辣健身教练.",
+          "绿帽淫妻真实夫妻交换3P极品美娇妻换上黑丝轮流挨.操",
+          "梦莉我的会长大人_梦莉会长的圣诞约炮体验.",
+          "猛男探花寻欢记纹身大汉干00后小姐姐这鲍鱼挺美一.线天女上位鸡巴插入呻吟精彩刺激必看",
+          "SHIND-108色狂隐拍魔W的两人同时援交纪录＃63·64有码2026-02-04未知演员",
+          "孟若羽与外卖小哥一起3P调教淫妻.",
+          "咪纱和闺蜜3P一起享用一只大肉棒_口爆颜射吃精.",
+          "绿帽淫妻长发骚妻老婆极品尤物老婆3P内射老公兴奋.又耻辱"
+        ]
       }
     },
     {
@@ -3262,16 +4154,19 @@
       "health": {
         "url": "https://caiji.semaozy.net",
         "status_code": 200,
-        "response_time_ms": 260.56,
+        "response_time_ms": 343.5,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://caiji.semaozy.net/inc/api.php",
         "status_code": 200,
-        "response_time_ms": 128.94,
-        "is_alive": true,
-        "error": null
+        "response_time_ms": 124.13,
+        "is_alive": false,
+        "error": "接口像目录但无列表条目",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3311,7 +4206,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3342,16 +4240,28 @@
       "health": {
         "url": "https://91md.me",
         "status_code": 200,
-        "response_time_ms": 312.4,
+        "response_time_ms": 470.19,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://91md.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 76.69,
+        "response_time_ms": 100.61,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "糖心Vlog.性瘾妹妹口穴唤醒-樱井香乃",
+          "COS黄豆粉被主人暴操-小痛仰",
+          "G乳肥臀超绝大奶御姐风-虚焦大王",
+          "pding-2eyerin-11-25校服闺蜜生活Vlog",
+          "pding-recent-12-06嫂子背着姐姐三次偷偷提取姐夫的精液",
+          "pding-xiaslave-12-05穿着兔女郎装和一个阴茎巨大的阿尔法男在一个胖男人面前做爱",
+          "pding-z6xpnbtph2_ga6dj-12-02我去姐夫家和他老婆一起吃晚饭第二部",
+          "假装睡心里面早就期待被操了吧-深圳第一深情"
+        ]
       }
     },
     {
@@ -3382,16 +4292,28 @@
       "health": {
         "url": "https://hsckzy888.com",
         "status_code": 200,
-        "response_time_ms": 149.06,
+        "response_time_ms": 201.84,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://hsckzy888.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 104.61,
+        "response_time_ms": 362.83,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "DVMM-346【中文】极致生交少女Vol.1 元气满满的无毛巨臀美少女10P&amp;11P大乱交 轮奸中出17发~有栖舞衣",
+          "HSM-092 新晋极简裸体女郎『佐伯雪乃』AV出道~佐伯雪乃",
+          "WAAA-565 如果能忍住白峰美羽的超强技巧 就有无套内射大奖哦~白峰美羽",
+          "PIYO-242 八周年纪念 两白虎嫩穴给你素股给你插！第四弹 精液当润滑油直接滑进去被狠狠中出了... 萝莉姐妹篇~日向由奈~和栗优优",
+          "MUKD-568【中文】社团活动后的青春性爱 笑着被肉棒干到高潮的淫荡美少女~花守夏歩",
+          "GVH-893 公主预约限定！只给金主大佬操的地下偶像小穴私人摄影会~佐藤爱瑠",
+          "DVMM-346【中文】极致生交少女Vol.1 元气满满的无毛巨臀美少女10P&amp;11P大乱交 轮奸中出17发~有栖舞衣",
+          "DVMM-347【中文】主动上门传授性爱教学~教你如何让女孩爽翻天~学会后尽情把我干到高潮吧~花守夏歩"
+        ]
       }
     },
     {
@@ -3422,16 +4344,19 @@
       "health": {
         "url": "https://dadiapi.com",
         "status_code": 200,
-        "response_time_ms": 803.31,
+        "response_time_ms": 823.63,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://dadiapi.com/api.php",
         "status_code": 200,
-        "response_time_ms": 873.37,
-        "is_alive": true,
-        "error": null
+        "response_time_ms": 855.73,
+        "is_alive": false,
+        "error": "接口像目录但无列表条目",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3462,16 +4387,28 @@
       "health": {
         "url": "https://api.xiaojizy.live",
         "status_code": 200,
-        "response_time_ms": 248.68,
+        "response_time_ms": 228.74,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.xiaojizy.live/provide/vod",
         "status_code": 200,
-        "response_time_ms": 112.53,
-        "is_alive": false,
-        "error": "HTTP 200 但不是采集接口"
+        "response_time_ms": 119.11,
+        "is_alive": true,
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          " 医療費滞納の代償として悪徳医師とキガイ患者にマコが壊れるまで犯×れ続けたマン汁垂れ流し母娘。RLMP-005-u",
+          "给大伙表演个骚母狗喷水",
+          "嫂子的骚逼",
+          "新人眼镜大学生户外公园露出自慰偷偷跳蛋插穴时不时回头查看有没有人略显稚嫩携手闺蜜2",
+          "极品巨乳网红主播『冯宝宝』跑车定制福利视频 长腿裸舞自慰洗澡呻吟超诱惑1",
+          "双女神动感裸舞~美乳粉穴超粉嫩~道具自慰3",
+          "刚下海的小妹自慰大秀6",
+          "尤物女神一线天肥穴"
+        ]
       }
     },
     {
@@ -3502,16 +4439,19 @@
       "health": {
         "url": "https://xxavs.com",
         "status_code": 200,
-        "response_time_ms": 296.33,
+        "response_time_ms": 278.27,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://xxavs.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 157.49,
+        "response_time_ms": 133.86,
         "is_alive": false,
-        "error": "HTTP 200 但不是采集接口"
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3542,16 +4482,28 @@
       "health": {
         "url": "http://fhapi9.com",
         "status_code": 200,
-        "response_time_ms": 549.5,
+        "response_time_ms": 535.05,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "http://fhapi9.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 502.9,
+        "response_time_ms": 479.82,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "ZRC-007 全裸目录Vol.7 森日向子白桃花堀北湾 巨乳爆操内射合集",
+          "SABA-913 4K超清护士湿透内裤 骚味污渍特写 极品身材爆操内射",
+          "DAL-001 天马ゆい 奇幻制服巨乳美少女 爆操内射 淫荡调教",
+          "TYVM-289 30岁人妻G杯天然巨乳 粉红呻吟爆操内射",
+          "HEYZO-3535 星野あいか 背德人妻被干到沦陷 爆操内射骚穴",
+          "TM0131 校花万静雪被全班爆操到沦陷",
+          "TMW176 温芮欣调教成性奴 清纯少女被操到淫水狂喷",
+          "HEYZO-3539 饥渴人妻山口里子 巨乳骚穴求爆操"
+        ]
       }
     },
     {
@@ -3582,16 +4534,28 @@
       "health": {
         "url": "https://api.vnzyz.com",
         "status_code": 200,
-        "response_time_ms": 99.34,
+        "response_time_ms": 180.12,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.vnzyz.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 80.74,
+        "response_time_ms": 121.99,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "h_210sino00373 裏風俗美少女 JKデリヘルの本番営業 6",
+          "h_213eleg00041 WifeLife vol.041・昭和42年生まれの戸澤佳子さんが乱れます・撮影時",
+          "h_213agemix00357 セルフイラマチオしながらオナニーしてしまう、求め過ぎな私。～",
+          "h_213ageom00002 イラマチオじゃない腰振りフェラチオ4時間 総集編",
+          "h_240core00027 催●イカセ絶頂 女子校生監禁 中出し 乙葉ななせ",
+          "h_244supa00099 ショートカットの素人娘達 50人 4時間 CompleteBEST",
+          "h_244sama00459 若妻不倫旅行 えみさん",
+          "h_244sama00834 過激すぎるド素人娘 4時間スペシャル 20"
+        ]
       }
     },
     {
@@ -3622,16 +4586,28 @@
       "health": {
         "url": "https://json.xingba222.com",
         "status_code": 200,
-        "response_time_ms": 370.27,
+        "response_time_ms": 577.25,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://json.xingba222.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 333.91,
+        "response_time_ms": 303.11,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "车震学生-美女与满脸麻子的野兽，没插几下就射了 学生妹妹似乎有点嫌弃",
+          "车震极品性感小姐姐，还是无套的爽",
+          "上海绿帽老公找单男操3P老婆，宝马4S店销售淫妻酒店淫乱",
+          "少妇盛宴4P老公带着媳妇玩换妻-奸淫",
+          "他妈的一个戴绿帽子的女孩射在她角质的脸上 - Eva Elfie~1",
+          "偷情幼师！第一次约！不尽兴继续床上操！轮番输出",
+          "推荐【换妻探花】夫妻淫乱打牌进房间啪啪轮流草女",
+          "2.女学生偷尝禁果！扒裤子插入失手内射了！"
+        ]
       }
     },
     {
@@ -3662,16 +4638,28 @@
       "health": {
         "url": "https://api.ddapi.cc",
         "status_code": 403,
-        "response_time_ms": 138.04,
+        "response_time_ms": 164.31,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://api.ddapi.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 229.04,
+        "response_time_ms": 236.59,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "可爱小萝莉【芝士莓莓酸奶】露脸直播裸舞口交啪啪自慰 逼毛十分旺盛8 (4)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (1)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (3)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (5)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩3 (2)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2(6V)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩3 (1)",
+          "极品颜值尤物【迷人的猫老师】淫靡神态勾走众生魂魄 潮红娇躯犹如崩坏边缘14 (1)"
+        ]
       }
     },
     {
@@ -3702,16 +4690,28 @@
       "health": {
         "url": "https://fqzy.me",
         "status_code": 200,
-        "response_time_ms": 1307.14,
+        "response_time_ms": 1121.45,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://fqzy.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1021.45,
+        "response_time_ms": 1039.8,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "【无码流出】巨乳肥臀的性感骚货酒吧做爱",
+          "【无码破解】300MIUM-1198",
+          "【无码破解】顶级颜值，顶级身材，一字马做爱",
+          "【无码破解】巨乳蕾丝情趣精油波推按摩服务",
+          "【无码破解】接近无码，身材顶级骑乘摇晃大奶子",
+          "【无码破解】美女迁移失败，在火车站被一群男人强奸带回屋里玩群P。",
+          "【无码中字】波多野结衣风俗按摩技师开发服务。",
+          "【无码破解】丰满巨乳肥臀骚货，淫荡蜜桃臀被舔高潮."
+        ]
       }
     },
     {
@@ -3751,7 +4751,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3791,7 +4794,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3831,7 +4837,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3871,7 +4880,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Timeout"
+        "error": "Timeout",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3911,7 +4923,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3951,7 +4966,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -3991,7 +5009,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4031,7 +5052,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4071,7 +5095,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4111,7 +5138,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4151,7 +5181,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4191,7 +5224,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4231,7 +5267,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4271,7 +5310,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4311,7 +5353,10 @@
         "status_code": null,
         "response_time_ms": null,
         "is_alive": false,
-        "error": "Connection Error"
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
       }
     },
     {
@@ -4338,16 +5383,26 @@
       "health": {
         "url": "https://www.kxgav.com",
         "status_code": 200,
-        "response_time_ms": 148.38,
+        "response_time_ms": 152.72,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.kxgav.com/api/json.php",
         "status_code": 200,
-        "response_time_ms": 203.52,
+        "response_time_ms": 140.05,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 6,
+        "sample_titles": [
+          "\\u6ee1\\u662f\\u5973\\u543b\\u8214\\u9c8d\\u857e\\u4e1d\\u6309\\u6469\\u5e97\\u516b\\u4e43\\u7ffc\\u4e2d\\u8c37\\u73b2\\u5948 new",
+          "\\u6ee1\\u6000\\u5fc3\\u4e8b\\u7684\\u63f4\\u4ea4\\u5c11\\u5973\\u8c03\\u6559\\u7d20\\u4eba\\u9ad8\\u6f6e\\u55b7\\u6c34 new",
+          "\\u4e30\\u6ee1\\u7f8e\\u677e\\u672c\\u73a9\\u732b\\u5728\\u539f\\u59cb\\u7684\\u72ec\\u594f new",
+          "YAB-004\\u65b0\\u30fb\\u719f\\u5c3b \\u8fd1\\u89aa\\u76f8\\u59e6\\u8276\\u5c3b\\u7d75\\u5dfb 2 new",
+          "SHKD-334\\u51cc\\u8fb1\\u3078\\u306e\\u30d6\\u30ec\\u30a4\\u30af\\u30b7\\u30e7\\u30c3\\u30c8 \\u4e09\\u6d66\\u4e9c\\u6c99\\u5983 new",
+          "F\\u963f\\u5357\\u64a9\\u5c11\\u5987\\u66b4\\u64cd\\u719f\\u5973 new"
+        ]
       }
     },
     {
@@ -4374,16 +5429,26 @@
       "health": {
         "url": "https://www.msnii.com",
         "status_code": 200,
-        "response_time_ms": 559.39,
+        "response_time_ms": 174.15,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.msnii.com/api/json.php",
         "status_code": 200,
-        "response_time_ms": 169.1,
+        "response_time_ms": 146.12,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 6,
+        "sample_titles": [
+          "\\u5b66\\u751f\\u5e72\\u8001\\u5e08-38185341.mp4 new",
+          "Playgirl gets hooked up by a smart guy and invited for a fuck-35467203 new",
+          "\\u9ebb\\u8c46\\u4f20\\u5a92\\u7f9e\\u5c04\\u7684\\u7b2c\\u4e00\\u6b21 new",
+          "\\u660e\\u65e5\\u82b1\\u672a\\u4e45\\u5148\\u63a8\\u6cb9\\u6309\\u6469\\u518d\\u556a\\u556a\\u5185\\u5c04 new",
+          "\\u5230\\u8d85\\u9ec4\\u91d1\\u6bd4\\u4f8b\\u8089\\u4f53\\u59b9\\u75c9\\u631b\\u5347\\u5929\\u51d1\\u8389\\u4e45 new",
+          "\\u6b27\\u7f8e\\u8001\\u5916\\u996d\\u5e97\\u5077\\u62cd\\u7a88\\u7a95\\u7f8e\\u5973\\u4e0e\\u7537\\u53cb\\u4e00\\u591c\\u6b21 new"
+        ]
       }
     },
     {
@@ -4414,16 +5479,28 @@
       "health": {
         "url": "https://api.douapi.cc",
         "status_code": 403,
-        "response_time_ms": 187.9,
+        "response_time_ms": 171.07,
         "is_alive": true,
         "error": "HTTP 403 (在线但受限)"
       },
       "api_health": {
         "url": "https://api.douapi.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 229.84,
+        "response_time_ms": 193.8,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "可爱小萝莉【芝士莓莓酸奶】露脸直播裸舞口交啪啪自慰 逼毛十分旺盛8 (2)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩3 (1)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2(6V)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩3 (2)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (5)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (3)",
+          "美少女萝莉校花【猫猫在校】调教、滴蜡、深喉啪啪~会玩2 (1)",
+          "可爱小萝莉【芝士莓莓酸奶】露脸直播裸舞口交啪啪自慰 逼毛十分旺盛8 (4)"
+        ]
       }
     },
     {
@@ -4450,16 +5527,25 @@
       "health": {
         "url": "https://www.pgxdy.com",
         "status_code": 200,
-        "response_time_ms": 111.28,
+        "response_time_ms": 139.78,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.pgxdy.com/api/json.php",
         "status_code": 200,
-        "response_time_ms": 111.72,
+        "response_time_ms": 120.07,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 5,
+        "sample_titles": [
+          "040623 001-1pon new",
+          "AGEMIX144\\u72ed\\u5c04\\u4e3b\\u7fa9 4 new",
+          "FC2-PPV-998589 FC2-PPV-998589 new",
+          "DDT-3553D \\u30ec\\u30ba\\u30d5\\u30a3\\u30b9\\u30c8 \\u30c8\\u30e9\\u30a4\\u30a2\\u30f3\\u30b0\\u30eb new",
+          "\\u6781\\u54c1\\u7206\\u4e73\\u5973\\u795e\\u73a9\\u89d2\\u8272\\u626e\\u6f14\\u6559\\u5e08\\u88c5\\u73a9\\u6027\\u7231\\u6e38\\u620fA3 new"
+        ]
       }
     },
     {
@@ -4486,16 +5572,26 @@
       "health": {
         "url": "https://www.xrbsp.com",
         "status_code": 200,
-        "response_time_ms": 139.63,
+        "response_time_ms": 152.12,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.xrbsp.com/api/json.php",
         "status_code": 200,
-        "response_time_ms": 158.04,
+        "response_time_ms": 556.85,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 6,
+        "sample_titles": [
+          "Saki Aoyama \\u4e0e\\u5f20\\u5f00\\u7684\\u817f\\u5438\\u5de5\\u5177 new",
+          "H4610-ki230211~H4610-ki230211 new",
+          "PGD727\\u5929\\u7136\\u8a98\\u60d1 \\u6d6e\\u304d\\u30d6\\u30e9\\u5bb6\\u5ead\\u6559\\u5e2b \\u685c\\u4e95\\u3042\\u3086 new",
+          "\\u6e29\\u6696\\u7684\\u6dcb\\u6d74\\u5bf9\\u6b32\\u671b\\u662f\\u6709\\u5bb3\\u7684\\u3002 new",
+          "\\u5bc2\\u5bde\\u9a9a\\u9a9a\\u76fc\\u9ad8\\u6f6e_20211202 new",
+          "\\u548c\\u5973\\u53cb\\u53bb\\u65c5\\u884c new"
+        ]
       }
     },
     {
@@ -4522,28 +5618,37 @@
       "health": {
         "url": "https://www.gdlsp.com",
         "status_code": 200,
-        "response_time_ms": 212.24,
+        "response_time_ms": 136.79,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://www.gdlsp.com/api/json.php",
         "status_code": 200,
-        "response_time_ms": 120.18,
+        "response_time_ms": 144.96,
         "is_alive": true,
-        "error": null
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 5,
+        "sample_titles": [
+          "ZMAR-087 - \\u4f50\\u77e5\\u5b50\\u307e\\u308b\\u3063\\u3068\\u4f50\\u77e5\\u5b50 new",
+          "FC2-PPV-1657563~FC2-PPV-1657563 new",
+          "Babes Full SiteRip WEB-DL 2 0 H 264-sweety~Scenes~babes bg tracy jb112113 6000 new",
+          "Sanya Booty GirlSpecial 2016 end of the year video new",
+          "186~\\u63a8\\u6cb9\\u5c11\\u5e74\\u9a9a\\u6c14\\u5916\\u6ea2\\u7684\\u5973\\u5b69 new"
+        ]
       }
     }
   ],
   "stats": {
     "total": 114,
-    "alive": 92,
-    "offline": 22,
-    "online_rate": 80.7,
-    "api_alive": 88,
-    "api_offline": 26,
-    "avg_response_time": 495.2,
-    "min_response_time": 60.13,
-    "max_response_time": 2540.78
+    "alive": 83,
+    "offline": 31,
+    "online_rate": 72.8,
+    "api_alive": 85,
+    "api_offline": 29,
+    "avg_response_time": 583.9,
+    "min_response_time": 39.91,
+    "max_response_time": 6239.41
   }
 }
