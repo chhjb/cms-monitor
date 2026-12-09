@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09 04:48:07",
+  "timestamp": "2026-12-09 04:49:56",
   "total": 22,
   "data": [
     {
@@ -30,14 +30,14 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 299.47,
+        "response_time_ms": 243.5,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 319.88,
+        "response_time_ms": 105.85,
         "is_alive": true,
         "error": null
       },
@@ -151,14 +151,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 502.88,
+        "response_time_ms": 432.45,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1152.36,
+        "response_time_ms": 415.54,
         "is_alive": true,
         "error": null
       },
@@ -192,14 +192,14 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 680.77,
+        "response_time_ms": 632.83,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 716.94,
+        "response_time_ms": 673.86,
         "is_alive": true,
         "error": null
       },
