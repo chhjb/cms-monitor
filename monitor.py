@@ -250,9 +250,9 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     # 成人关键词：站名 / 标签 / 域名片段
     adult_re = re.compile(
         r"色|成人|黄[色片]?|黑料|奶香|辣椒|细胞|鲨鱼|桃花|玉兔|老色|大[xX]|jkun|精品[xX]|"
-        r"155|森林|百花|乐播|奥斯卡|色情|番号|麻豆|杏吧|湿乐园|搜av|白嫖|"
-        r"美少女|香[xX]|水机|爱看|午夜|伦理|里番|无码|有码|日韩无|国产精|"
-        r"新极品|极品资源|黄色仓库|jipin|mdzy|madou|avzy|91porn|sezy",
+        r"新极品|极品资源|黄色仓库|jipin|mdzy|madou|avzy|91porn|sezy|"
+        r"番号|无码|有码|中出|人妻|女优|里番|伦理|情色|18禁|R18|"
+        r"dvaj|snis|ssni|ipx|midv|jav|pornhub|越南.*[黄黄]|黄片",
         re.I,
     )
     # 已知偏成人站名（即使没关键词也标黄）
@@ -285,6 +285,13 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         is_adult = bool(adult_re.search(blob))
         if not is_adult:
             is_adult = any(h.lower() in raw_name.lower() for h in adult_name_hints)
+        # 列表抽样标题判定（解决「站名干净但内容全是成人」）
+        if not is_adult and api_h.get("content_adult"):
+            is_adult = True
+        if not is_adult:
+            samples = " ".join(api_h.get("sample_titles") or [])
+            if samples and adult_re.search(samples):
+                is_adult = True
 
         # 名称后自动标注：【黄】成人 / 【绿】综合
         # 去掉已有标注避免重复
@@ -733,14 +740,67 @@ def response_looks_like_catalog(text: str) -> bool:
     return any(marker in sample for marker in markers)
 
 
+CONTENT_ADULT_RE = re.compile(
+    r"色情|成人|无码|有码|中出|潮吹|颜射|口交|自慰|乱伦|人妻|熟女|女优|"
+    r"av\b|jav|pornhub|xvideos|91porn|麻豆|探花|黑料|约炮|修车|裸聊|"
+    r"射精|フェラ|中出し|セックス|エロ|リノベーション|"  # 常见日文成人向
+    r"伦理片|情色|三级|限制级|18禁|R18|里番|"
+    r"dvaj|snis|ssni|stard|ipx-|midv|pred-|cawd|start-\d",
+    re.I,
+)
+
+
+def extract_catalog_signals(text: str) -> dict:
+    """从 list 响应里抽样标题/分类，判断是否有片、是否偏成人。"""
+    sample_titles = []
+    item_count = 0
+    adult_hits = 0
+    blob = text or ""
+    # JSON 常见字段
+    for key in ("vod_name", "name", "title", "vod_title", "type_name"):
+        for m in re.finditer(rf'"{key}"\s*:\s*"([^"]{{2,120}})"', blob):
+            val = m.group(1)
+            sample_titles.append(val)
+            item_count += 1
+            if CONTENT_ADULT_RE.search(val):
+                adult_hits += 1
+            if len(sample_titles) >= 40:
+                break
+        if len(sample_titles) >= 40:
+            break
+    # XML 粗提取
+    if item_count < 3:
+        for m in re.finditer(r"<(?:name|title|vod_name)>([^<]{2,120})</(?:name|title|vod_name)>", blob, re.I):
+            val = m.group(1).strip()
+            sample_titles.append(val)
+            item_count += 1
+            if CONTENT_ADULT_RE.search(val):
+                adult_hits += 1
+            if len(sample_titles) >= 40:
+                break
+    joined = " ".join(sample_titles)
+    content_adult = adult_hits >= 2 or (adult_hits >= 1 and item_count <= 5)
+    if not content_adult and CONTENT_ADULT_RE.search(joined):
+        content_adult = True
+    return {
+        "item_count_est": item_count,
+        "adult_title_hits": adult_hits,
+        "content_adult": content_adult,
+        "sample_titles": sample_titles[:8],
+    }
+
+
 def probe_api(api: str) -> dict:
-    """探测采集接口本身，而不是站点首页。MacCMS 用 ac=list 拉一页试试。"""
+    """探测采集接口：能出列表 + 抽样标题判黄绿。不保证播放线路一定可播。"""
     result = {
         "url": api or "",
         "status_code": None,
         "response_time_ms": None,
         "is_alive": False,
         "error": None,
+        "content_adult": False,
+        "item_count_est": 0,
+        "sample_titles": [],
     }
     target = api_probe_url(api)
     if not target.startswith(("http://", "https://")):
@@ -752,28 +812,38 @@ def probe_api(api: str) -> dict:
         resp = requests.get(
             target,
             headers={**HEADERS, "Accept": "application/json, application/xml, text/xml, */*"},
-            timeout=8,
+            timeout=12,
             allow_redirects=True,
             stream=True,
         )
         elapsed = (time.time() - start) * 1000
         chunks = []
         size = 0
-        for chunk in resp.iter_content(1024):
+        for chunk in resp.iter_content(2048):
             if not chunk:
                 continue
             chunks.append(chunk)
             size += len(chunk)
-            if size >= 2048:
+            if size >= 48000:  # 多读一点以便抽样标题
                 break
         text = b"".join(chunks).decode("utf-8", "replace")
         result["status_code"] = resp.status_code
         result["response_time_ms"] = round(elapsed, 2)
+        signals = extract_catalog_signals(text)
+        result["content_adult"] = bool(signals.get("content_adult"))
+        result["item_count_est"] = int(signals.get("item_count_est") or 0)
+        result["sample_titles"] = signals.get("sample_titles") or []
         if resp.status_code in (401, 403):
-            result["is_alive"] = True
-            result["error"] = f"HTTP {resp.status_code} (接口有响应但受限)"
+            # 受限接口：能连上但列表不可用，订阅里价值低 → 不标可用
+            result["is_alive"] = False
+            result["error"] = f"HTTP {resp.status_code} (接口受限，不计入可用)"
         elif resp.status_code < 400 and response_looks_like_catalog(text):
-            result["is_alive"] = True
+            # 必须能看到条目，空壳目录不算可用
+            if result["item_count_est"] <= 0:
+                result["is_alive"] = False
+                result["error"] = "接口像目录但无列表条目"
+            else:
+                result["is_alive"] = True
         elif resp.status_code < 400:
             result["error"] = f"HTTP {resp.status_code} 但不是采集接口"
         else:
