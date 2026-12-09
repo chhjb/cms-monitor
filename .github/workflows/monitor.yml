@@ -13,8 +13,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: monitor-deploy
@@ -38,21 +36,19 @@ jobs:
         run: |
           cd docs/data
           ls -t monitor_*.json 2>/dev/null | tail -n +6 | xargs rm -f 2>/dev/null || true
-      - name: Commit data
+      - name: Commit and push docs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/
           if git diff --cached --quiet; then
             echo "No data changes"
-          else
-            git commit -m "update monitor data $(date -u +'%Y-%m-%d %H:%M UTC')"
-            # 避免并发推送冲突：先 rebase 再推
-            git pull --rebase origin main || git pull --rebase --autostash origin main
-            git push origin HEAD:main
+            exit 0
           fi
-      - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/
-      - uses: actions/deploy-pages@v4
+          git commit -m "update monitor data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          echo "push failed after retries"
+          exit 1
