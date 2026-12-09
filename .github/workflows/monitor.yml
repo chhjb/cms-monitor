@@ -9,7 +9,6 @@ on:
     paths:
       - 'monitor.py'
       - 'requirements.txt'
-      - 'docs/data/catalog.json'
       - '.github/workflows/monitor.yml'
 
 permissions:
@@ -19,13 +18,15 @@ permissions:
 
 concurrency:
   group: monitor-deploy
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -42,8 +43,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/
-          git diff --cached --quiet || git commit -m "update monitor data $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git push
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "update monitor data $(date -u +'%Y-%m-%d %H:%M UTC')"
+            # 避免并发推送冲突：先 rebase 再推
+            git pull --rebase origin main || git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
