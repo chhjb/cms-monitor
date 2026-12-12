@@ -1,7 +1,50 @@
 {
-  "timestamp": "2026-12-11 22:30:52",
-  "total": 31,
+  "timestamp": "2026-12-12 12:33:46",
+  "total": 33,
   "data": [
+    {
+      "name": "百度资源",
+      "link": "https://api.apibdzy.com",
+      "source_url": "https://api.apibdzy.com",
+      "api": "https://api.apibdzy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "extra",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "extra"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "extra_8",
+      "health": {
+        "url": "https://api.apibdzy.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout"
+      },
+      "api_health": {
+        "url": "https://api.apibdzy.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
     {
       "name": "索尼资源",
       "link": "https://suoniapi.com",
@@ -30,27 +73,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 342.72,
+        "response_time_ms": 278.6,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 293.46,
+        "response_time_ms": 323.02,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "UNSEEN",
-          "药屋少女的呢喃第三季",
-          "好搭档2",
-          "微妙关系",
-          "爱恨交织",
-          "情人与黑帮",
-          "恶魔纹章",
-          "爱丽丝"
+          "武动乾坤第七季",
+          "朱色的面具",
+          "此刻的生活",
+          "以他人之名",
+          "对家和我",
+          "樱笋",
+          "亲爱的翻译官",
+          "好好生活2026"
         ]
       },
       "_success_rate": 1.0
@@ -169,30 +212,75 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 726.29,
+        "response_time_ms": 623.03,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 555.67,
+        "response_time_ms": 534.59,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "LOST10",
-          "乌鸦俱乐部",
-          "苍蓝传承",
-          "爱丽丝",
-          "我家的弟弟们真是让您费心了",
-          "UNSEEN 灵视者王座之争",
-          "错觉而已",
-          "针线缘"
+          "不如去死",
+          "你好星期六",
+          "食尚玩家",
+          "永恒阳光巡演",
+          "武动乾坤 第七季",
+          "名侦探柯南国语",
+          "名侦探柯南",
+          "继续营业中"
         ]
       },
       "_success_rate": 1.0
+    },
+    {
+      "name": "🎬百度云zy",
+      "link": "https://bdzy1.com",
+      "source_url": "https://bdzy1.com",
+      "api": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_42",
+      "health": {
+        "url": "https://bdzy1.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout"
+      },
+      "api_health": {
+        "url": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
+        "status_code": 502,
+        "response_time_ms": 9067.64,
+        "is_alive": false,
+        "error": "HTTP 502",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "Error 502: Bad gateway"
+        ]
+      }
     },
     {
       "name": "紅牛資源",
@@ -222,27 +310,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 362.65,
+        "response_time_ms": 303.93,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 278.8,
+        "response_time_ms": 277.6,
         "is_alive": true,
         "error": null,
-        "content_adult": false,
+        "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "唯妆至上2",
-          "爱恨交织",
-          "奇思妙探第四季",
-          "乔治和曼迪的头婚生活第三季",
-          "青之花器之森",
-          "永属于你",
-          "相遇骤雨中：温柔的细雨",
-          "永恒的回归"
+          "神烦警探第三季",
+          "乡村度假2",
+          "偏偏心动是她第一季",
+          "奶团报道！娘亲踹渣找亲爹第三季",
+          "投喂古代小人国，我被当成神明了第六季",
+          "星海归期",
+          "欲爱不能：番外篇",
+          "长生狱主，一念镇九幽第十一季"
         ]
       },
       "_success_rate": 1.0
@@ -275,27 +363,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 235.29,
+        "response_time_ms": 264.17,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 578.88,
+        "response_time_ms": 587.75,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "针线缘",
-          "全球杀戮：开局觉醒SSS级天赋动态漫",
-          "桃源暗鬼～日光・华严之泷篇～",
-          "萤火虫之婚",
-          "我家的弟弟们真是让您费心了",
-          "豆腐妈妈",
-          "药屋少女的呢喃第三季",
-          "对家和我"
+          "武动乾坤第七季",
+          "名侦探柯南日语版",
+          "名侦探柯南国语版",
+          "此刻的生活",
+          "樱笋",
+          "何生菩提·半世萤梦",
+          "唐朝诡案之妖异录",
+          "祝山[电影解说]"
         ]
       },
       "_success_rate": 1.0
@@ -328,27 +416,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 320.99,
+        "response_time_ms": 182.28,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 131.78,
+        "response_time_ms": 547.52,
         "is_alive": true,
         "error": null,
-        "content_adult": false,
+        "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "梦响年代",
-          "爱恨交织",
-          "青之花器之森",
-          "惠 s CLUB-郑秀彬",
-          "唯妆至上2",
-          "奇思妙探第四季",
-          "乔治和曼迪的头婚生活第三季",
-          "永属于你"
+          "情人与黑帮",
+          "神烦警探第三季",
+          "乡村度假2",
+          "欲爱不能：番外篇",
+          "长生狱主，一念镇九幽第十一季",
+          "偏偏心动是她第一季",
+          "奶团报道！娘亲踹渣找亲爹第三季",
+          "投喂古代小人国，我被当成神明了第六季"
         ]
       },
       "_success_rate": 1.0
@@ -381,27 +469,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 324.53,
+        "response_time_ms": 139.39,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 113.28,
+        "response_time_ms": 96.0,
         "is_alive": true,
         "error": null,
-        "content_adult": false,
+        "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "梦响年代",
-          "爱恨交织",
-          "青之花器之森",
-          "惠 s CLUB-郑秀彬",
-          "唯妆至上2",
-          "奇思妙探第四季",
-          "乔治和曼迪的头婚生活第三季",
-          "永属于你"
+          "先出发再说",
+          "苗疆少女插班生",
+          "我独自生活",
+          "欲爱不能：番外篇",
+          "奶团报道！娘亲踹渣找亲爹第三季",
+          "情人与黑帮",
+          "神烦警探第三季",
+          "乡村度假2"
         ]
       },
       "_success_rate": 1.0
@@ -434,30 +522,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 251.09,
+        "response_time_ms": 158.53,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 3555.07,
+        "response_time_ms": 861.74,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "无心的婉通",
-          "设得兰谜案第十一季",
-          "槲寄生谋杀案第三季",
-          "梦响年代",
-          "爱恨交织",
-          "相遇骤雨中：温柔的细雨",
-          "嗜血法医：杀魔复生第二季",
-          "永属于你"
+          "此刻的生活",
+          "古乐风华录",
+          "朱色的面具",
+          "武动乾坤第七季",
+          "致命打击：律政英雄尼卡姆解密",
+          "哈米什谜案",
+          "骗世同盟",
+          "云初令"
         ]
       },
-      "_success_rate": 0.9
+      "_success_rate": 0.9091
     },
     {
       "name": "360",
@@ -487,27 +575,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 197.12,
+        "response_time_ms": 172.98,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 305.47,
+        "response_time_ms": 863.84,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "先出发再说",
-          "守护解放西·传承季",
-          "黑帮恋事多",
-          "好搭档2",
-          "脱衣舞俱乐部第三季",
-          "梦想改造家第十三季",
-          "恶魔纹章",
-          "打歌2026·X舞台"
+          "名侦探柯南[日语版]",
+          "名侦探柯南[普通话版]",
+          "此刻的生活",
+          "乡村度假2",
+          "樱笋",
+          "影子姐妹2026",
+          "宝珠之归航录",
+          "塔尔萨之王第四季"
         ]
       },
       "_success_rate": 1.0
@@ -536,27 +624,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 197.8,
+        "response_time_ms": 141.46,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 639.02,
+        "response_time_ms": 635.29,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u836f\\u5c4b\\u5c11\\u5973\\u7684\\u5462\\u5583\\u7b2c\\u4e09\\u5b63",
-          "\\u65e0\\u8a00\\u4e4b\\u604b",
-          "\\u6211\\u5bb6\\u7684\\u5f1f\\u5f1f\\u4eec\\u771f\\u662f\\u8ba9\\u60a8\\u8d39\\u5fc3\\u4e86",
-          "\\u5316\\u5b66\\u53cd\\u5e942026",
-          "\\u7231\\u6068\\u4ea4\\u7ec7",
-          "\\u4eac\\u57ce\\u5341\\u4e8c\\u65f6\\u8fb0\\u7b2c6\\u5b63\\u200b",
-          "\\u5148\\u51fa\\u53d1\\u518d\\u8bf4",
-          "\\u6253\\u6b4c2026"
+          "\\u518d\\u6765\\u4e00\\u5c40",
+          "\\u591c\\u591c\\u6625\\u5bb5",
+          "\\u5973\\u4eba\\u7684\\u9762\\u5b54",
+          "\\u6094\\u4e4b\\u5df2\\u665a",
+          "\\u653e\\u8361\\u7684\\u544a\\u767d",
+          "\\u7ee7\\u7eed\\u8425\\u4e1a\\u4e2d",
+          "\\u6c38\\u6052\\u9633\\u5149\\u5de1\\u6f14",
+          "\\u7b11\\u52a8\\u5267\\u573a"
         ]
       },
       "_success_rate": 1.0
@@ -589,30 +677,20 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 203.58,
+        "response_time_ms": 149.22,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 1087.03,
-        "is_alive": true,
-        "error": null,
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout",
         "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "黑帮恋事多",
-          "好搭档2",
-          "古法小仙女专治不服",
-          "仙尊落凡尘，烟火护家人",
-          "一把屠刀，养出个省状元",
-          "文成传奇",
-          "她主规则",
-          "大富翁世界旅行4"
-        ]
-      },
-      "_success_rate": 1.0
+        "item_count_est": 0,
+        "sample_titles": []
+      }
     },
     {
       "name": "樱花资源站",
@@ -642,27 +720,27 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 514.01,
+        "response_time_ms": 370.3,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 359.68,
+        "response_time_ms": 384.82,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "桃烬",
-          "重回九八：商海不负意中人",
-          "和闺蜜联手，制霸全家",
-          "竹马老公天天请我喝茶",
-          "爱你，阴差阳错",
-          "爽利街头姑娘，把软萌小家的日子过红火",
-          "双穿古今，我在两界享福",
-          "叶辰归来，医术动江城"
+          "夜玲珑",
+          "自然公开课 第2季",
+          "猪猪侠之竞速小英雄第11季",
+          "一人为众，众皆为凶",
+          "穹顶之上",
+          "机神战队",
+          "混在末日，独自成仙",
+          "设得兰谜案第11季"
         ]
       },
       "_success_rate": 1.0
@@ -695,27 +773,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 749.47,
+        "response_time_ms": 694.62,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 790.43,
+        "response_time_ms": 917.14,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "02年大学生少女生活中清纯性感女神床上是个荡妇",
-          "0后在校学生175极品高颜值美女完美花瓶纯天然",
-          "01年白嫩小美女的自慰诱惑_LLD",
-          "1K约炮约操性感包臀裙黑丝美乳已婚少妇",
-          "cc主播-胡椒粉全裸自慰流出贫乳美臀大长腿一脸骚样高潮脸",
-          "02年极品网红萝莉甜美戴着眼镜",
-          "【最新泄密】CC主播胡椒粉全裸自慰流出",
-          "CC主播胡椒粉全裸自慰流出"
+          "④可爱少女为了买iPhone瞒着奶奶脱光露脸自慰",
+          "爱情循环中野一花和他的朋友们在体育馆强行强奸了她",
+          "爱上OSTHORAI和她的色情身体RISINGOFTHESHIELDHEROHENTAI",
+          "糖糖暗恋的女同事竟然是个捞女",
+          "3女混战异物插入调教跳蛋",
+          "糖糖20万钻石级性感代孕服务",
+          "爱神Nahida回来了",
+          "04年小情人极品尤物美少女被胖大叔玩穴爆操性感吊带黑丝骑乘位抽插后入美臀2"
         ]
       },
       "_success_rate": 1.0
