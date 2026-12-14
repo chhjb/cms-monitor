@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-13 07:07:15",
-  "total": 32,
+  "timestamp": "2026-12-14 02:43:06",
+  "total": 25,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 308.5,
+        "response_time_ms": 276.43,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 115.52,
+        "response_time_ms": 272.39,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "天命在我手",
-          "朋友别见外",
-          "哈哈哈哈哈特别篇",
-          "先出发再说",
-          "你好星期六",
-          "名侦探学院 第十季",
-          "快乐老家2",
-          "我家那闺女2026"
+          "女友的朋友",
+          "盲眼驭诡师",
+          "一斩苍穹",
+          "全民诡异：开局掌握零元购·动态漫画",
+          "灵武大陆",
+          "猪猪侠之竞速小英雄第十一季",
+          "机神战队",
+          "全知干预视角"
         ]
       },
       "_success_rate": 1.0
@@ -142,10 +142,10 @@
       }
     },
     {
-      "name": "🎬暴风资源",
-      "link": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-      "api": "https://bfzy2.tv/api.php/provide/vod",
+      "name": "奶香香资源站",
+      "link": "https://naixxzy.com",
+      "source_url": "https://naixxzy.com",
+      "api": "https://naixxzy.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -153,466 +153,36 @@
         "libretv",
         "moontvplus"
       ],
-      "description": "community",
+      "description": "极速",
       "status": "未知",
       "uptime": "-",
       "resource_count": "-",
       "rating": 0,
       "tags": [
-        "community"
+        "极速"
       ],
       "speed": "unknown",
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "community_39",
+      "id": "极速_57",
       "health": {
-        "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-        "status_code": 500,
-        "response_time_ms": 304.14,
+        "url": "https://naixxzy.com",
+        "status_code": null,
+        "response_time_ms": null,
         "is_alive": false,
-        "error": null
+        "error": "Timeout"
       },
       "api_health": {
-        "url": "https://bfzy2.tv/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 336.57,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "男生女生向前冲",
-          "第三调解室",
-          "当爹当妈",
-          "惊人的星期六",
-          "百家讲坛",
-          "有爱我们床上谈",
-          "兄妹",
-          "喜人奇妙夜3"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "紅牛資源",
-      "link": "https://www.ziyuanzu.com/source/hongniuziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/hongniuziyuan",
-      "api": "http://hongniuzy2.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_44",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
-        "status_code": 500,
-        "response_time_ms": 146.84,
+        "url": "https://naixxzy.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
         "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://hongniuzy2.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 190.16,
-        "is_alive": true,
-        "error": null,
+        "error": "Timeout",
         "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "银装骑攻队",
-          "天命在我手",
-          "她似巫山",
-          "武神主宰",
-          "火场追凶",
-          "北派笔记第二季",
-          "第五名发家",
-          "你钱我花独自旅行6"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "量子資源",
-      "link": "https://www.ziyuanzu.com/source/liangziziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/liangziziyuan",
-      "api": "http://cj.lziapi.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_45",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/liangziziyuan",
-        "status_code": 500,
-        "response_time_ms": 176.48,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://cj.lziapi.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 792.66,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "岁岁沉香",
-          "有爱我们床上谈",
-          "综艺新时代",
-          "第三调解室",
-          "惊人的星期六",
-          "男生女生向前冲",
-          "百家讲坛",
-          "治安官之乡第二季"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "金鹰资源",
-      "link": "https://www.ziyuanzu.com/source/jinyingziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/jinyingziyuan",
-      "api": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_46",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
-        "status_code": 500,
-        "response_time_ms": 255.62,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
-        "status_code": 200,
-        "response_time_ms": 102.61,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "借出去的魔力要用分期还款强制收回",
-          "她似巫山",
-          "天命在我手",
-          "火场追凶",
-          "北派笔记第二季",
-          "第五名发家",
-          "你钱我花独自旅行6",
-          "屋塔房的问题儿童"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "光速资源",
-      "link": "https://www.ziyuanzu.com/source/guangsuziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/guangsuziyuan",
-      "api": "http://api.guangsuapi.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_47",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
-        "status_code": 500,
-        "response_time_ms": 253.41,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://api.guangsuapi.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 67.66,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "竹马老公天天请我喝茶",
-          "魔道重生的女武神",
-          "银装骑攻队",
-          "我带超市穿到古代养丞相",
-          "借出去的魔力要用分期还款强制收回",
-          "她似巫山",
-          "天命在我手",
-          "火场追凶"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "艾旦影视",
-      "link": "https://www.ziyuanzu.com/source/aidanyingshi",
-      "source_url": "https://www.ziyuanzu.com/source/aidanyingshi",
-      "api": "http://lovedan.net/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_48",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/aidanyingshi",
-        "status_code": 500,
-        "response_time_ms": 258.52,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://lovedan.net/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 703.0,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "北派笔记第二季",
-          "火场追凶",
-          "胜意昭华",
-          "天命在我手",
-          "你好，我是警察",
-          "第五名发家",
-          "借命灯",
-          "都市古仙医"
-        ]
-      },
-      "_success_rate": 0.9167
-    },
-    {
-      "name": "360",
-      "link": "https://www.ziyuanzu.com/source/360",
-      "source_url": "https://www.ziyuanzu.com/source/360",
-      "api": "https://360zy.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_49",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/360",
-        "status_code": 500,
-        "response_time_ms": 168.12,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://360zy.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 366.36,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "岁岁沉香",
-          "名侦探光之美少女！",
-          "假面骑士麦斯",
-          "我们的箱根驿传",
-          "潜力玛尔塔",
-          "喜人奇妙夜第三季",
-          "只有我能用召唤术",
-          "借命灯"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "优质资源",
-      "link": "https://www.ziyuanzu.com/source/youzhiziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/youzhiziyuan",
-      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "api_type": "provide/vod",
-      "family": "json",
-      "players": [],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_50",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
-        "status_code": 500,
-        "response_time_ms": 181.29,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://api.yyzy-tv.vip/inc/apijson.php",
-        "status_code": 200,
-        "response_time_ms": 642.19,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "\\u7537\\u751f\\u5973\\u751f\\u5411\\u524d\\u51b2\\u7b2c\\u5341\\u516b\\u5b63",
-          "\\u7efc\\u827a\\u65b0\\u65f6\\u4ee3",
-          "\\u7b2c\\u4e09\\u8c03\\u89e3\\u5ba4",
-          "\\u6cd5\\u5916\\u72c2\\u5f92",
-          "\\u60ca\\u4eba\\u7684\\u661f\\u671f\\u516d",
-          "\\u767e\\u5bb6\\u8bb2\\u575b",
-          "\\u5f02\\u80fd\\u7814\\u7a76\\u6240\\u7b2c\\u4e8c\\u5b63",
-          "\\u4e1c\\u5f20\\u897f\\u671b\\u7ca4\\u8bed"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "麒麟资源",
-      "link": "https://www.ziyuanzu.com/source/qilinziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/qilinziyuan",
-      "api": "https://www.qlys.cc/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_51",
-      "health": {
-        "url": "https://www.ziyuanzu.com/source/qilinziyuan",
-        "status_code": 500,
-        "response_time_ms": 282.75,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://www.qlys.cc/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 949.01,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "黑帮恋事多",
-          "好搭档2",
-          "古法小仙女专治不服",
-          "仙尊落凡尘，烟火护家人",
-          "一把屠刀，养出个省状元",
-          "文成传奇",
-          "她主规则",
-          "大富翁世界旅行4"
-        ]
-      },
-      "_success_rate": 0.9167
+        "item_count_est": 0,
+        "sample_titles": []
+      }
     },
     {
       "name": "樱花资源站",
@@ -642,14 +212,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 206.77,
+        "response_time_ms": 326.08,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 320.56,
+        "response_time_ms": 345.15,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -695,27 +265,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 823.07,
+        "response_time_ms": 789.59,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 799.0,
+        "response_time_ms": 968.9,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "050426001开发乳腺初体验~J罩杯爆乳的感度暴涨~石崎玲奈caribb一本道石崎れいな",
-          "050526001极上泡姬物语Vol.151佐仓美子caribbe一本道七咲琴乃,日下部ひな",
-          "050625001拥有极致女神身材的无尽快感性爱柊丽奈caribbeancom0一本道本田椿",
-          "050525001邻家美臀老婆的诱惑！我会把你留在我体内，直到家人回来！加勒比水川蓳",
-          "3P少妇纯欲少妇激情3P被两根大鸡巴一顿猛操欲仙欲死",
-          "4K高清约战抖音小主播极品颜值超翘身材依然被礼物砸晕",
-          "3p大秀-两个性感甜美主播一米八大长腿啪啪中出大秀撸点极高",
-          "4K超清厕拍大神隔墙有眼12月福利极品华伦天奴肉丝骚内制服"
+          "G奶女主播完美的炮架子",
+          "D奶骚货下面有肌肉还会跳艳舞超会叫床",
+          "爱神达纳",
+          "D奶少妇激情自慰床单不小心弄湿哺乳期少妇自慰特写高潮喷水",
+          "fc2素人cos系列小萝莉被内射",
+          "DemiFairyTW台湾女大爹咪演绎DTW01-女学生下课兼职被警察撞见竟被没想到女学生这麽配合",
+          "水果派小穴毛笔写春联铃姐娇躯女体宴START-242",
+          "爱圣天使拉普梅亚莉恶性受胎1"
         ]
       },
       "_success_rate": 1.0
@@ -758,6 +328,49 @@
         "response_time_ms": null,
         "is_alive": false,
         "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "奥斯卡资源站",
+      "link": "https://aosikazy.com",
+      "source_url": "https://aosikazy.com",
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "影视资源",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "影视资源"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "影视资源_77",
+      "health": {
+        "url": "https://aosikazy.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout"
+      },
+      "api_health": {
+        "url": "https://aosikazy.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout",
         "content_adult": false,
         "item_count_est": 0,
         "sample_titles": []
@@ -834,14 +447,14 @@
       "health": {
         "url": "https://hsckzy888.com",
         "status_code": 523,
-        "response_time_ms": 122.12,
+        "response_time_ms": 112.38,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://hsckzy888.com/api.php/provide/vod",
         "status_code": 523,
-        "response_time_ms": 74.91,
+        "response_time_ms": 68.96,
         "is_alive": false,
         "error": "HTTP 523",
         "content_adult": false,
