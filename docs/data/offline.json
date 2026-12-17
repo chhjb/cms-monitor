@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17 17:32:13",
+  "timestamp": "2026-12-17 21:33:47",
   "total": 31,
   "data": [
     {
@@ -30,14 +30,14 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 263.6,
+        "response_time_ms": 306.22,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 109.13,
+        "response_time_ms": 377.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -169,14 +169,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 721.96,
+        "response_time_ms": 471.91,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 358.81,
+        "response_time_ms": 408.07,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -222,14 +222,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 302.25,
+        "response_time_ms": 533.4,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 266.93,
+        "response_time_ms": 423.71,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -275,14 +275,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 391.87,
+        "response_time_ms": 245.87,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 661.39,
+        "response_time_ms": 706.61,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -328,27 +328,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 283.61,
+        "response_time_ms": 325.61,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 39.34,
+        "response_time_ms": 179.04,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "戴帽子的猫",
-          "NO CLUE TRIP",
-          "我是单身第34季",
-          "FX战士久留美",
-          "刺灯",
-          "隔壁的已婚女人2026",
-          "寒夜怪谈",
-          "瞒天劫2"
+          "钱塘老娘舅",
+          "超人回来了",
+          "朝九晚六",
+          "分手代理",
+          "欲望沉沦",
+          "微妙关系",
+          "地母",
+          "戴帽子的猫"
         ]
       },
       "_success_rate": 1.0
@@ -381,14 +381,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 369.4,
+        "response_time_ms": 247.85,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 77.56,
+        "response_time_ms": 213.19,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -434,30 +434,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 268.82,
+        "response_time_ms": 392.55,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 490.28,
+        "response_time_ms": 610.53,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "错觉",
-          "过分偏爱",
-          "馫的味道",
-          "退婚当天，天神殿主霸气归位震全场",
-          "转生成为魔剑了第二季",
-          "疯了！老板以为我真想追他",
-          "春光乍现",
-          "彩票没捞着先被他看上"
+          "只是营业而已",
+          "杀敌",
+          "我们仅有一次的人生",
+          "大漠小侠",
+          "请再好好活一次",
+          "家在澳门",
+          "同行相轻",
+          "我的大小姐"
         ]
       },
-      "_success_rate": 0.95
+      "_success_rate": 0.9524
     },
     {
       "name": "360",
@@ -487,14 +487,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 182.75,
+        "response_time_ms": 218.59,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 295.57,
+        "response_time_ms": 447.35,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -536,14 +536,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 278.04,
+        "response_time_ms": 250.1,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 917.65,
+        "response_time_ms": 414.32,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -589,14 +589,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 138.85,
+        "response_time_ms": 343.13,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 640.38,
+        "response_time_ms": 707.55,
         "is_alive": false,
         "error": "HTTP 200 但不是采集接口",
         "content_adult": false,
@@ -634,14 +634,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 296.62,
+        "response_time_ms": 392.53,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 316.71,
+        "response_time_ms": 467.06,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -730,27 +730,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 725.47,
+        "response_time_ms": 831.97,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1282.84,
+        "response_time_ms": 817.23,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "操极品高颜值美女全部姿势玩一遍",
-          "操喷网黄余可可被猛男操到痉挛操喷场面震撼",
-          "操出白浆极品美女翻版周冬雨",
-          "宾馆盗摄骗女同学来主题房强行用刑拘最后肛交惩罚",
-          "直播操B",
-          "真实搭讪跟她回家 极品萝莉口爆乳交口射操B1",
-          "清纯美女在温泉里操B",
-          "教你如何利用科学操B。"
+          "051525001站立背后位选手权折原穗花1pondo051525001一本道神无月丽奈",
+          "宾馆盗摄纹身风骚少妇被情夫掰腿侧入花心操喷水爽上天了",
+          "安徽某师范学院第1部偷拍女同学洗完澡更换衣服一片春光无限",
+          "SF大神三只眼团队失联之前最后未流出系列国内商场偷拍短裙女",
+          "爱拍视频记录泰国情侣卫生间啪啪自拍",
+          "ZZ满眼都是你把我拥有的全都给你",
+          "操到刚离婚的少妇",
+          "操极品高颜值美女全部姿势玩一遍"
         ]
       },
       "_success_rate": 1.0
