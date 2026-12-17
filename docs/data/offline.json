@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-17 03:36:52",
-  "total": 23,
+  "timestamp": "2026-12-17 11:58:25",
+  "total": 31,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 263.27,
+        "response_time_ms": 188.33,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 279.52,
+        "response_time_ms": 218.42,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "雪中悍刀行动画",
-          "东大高武学院",
-          "大夏守墓人",
-          "穹顶之上",
-          "公元元年",
-          "复仇者联盟5",
-          "雷·古恩：黑暗星城",
-          "错觉"
+          "谜藏真相",
+          "WTO姐妹会",
+          "小姐不熙娣",
+          "姊妹靓起来",
+          "食尚玩家",
+          "全民星攻略",
+          "广州风云",
+          "悲惨世界2026"
         ]
       },
       "_success_rate": 1.0
@@ -142,6 +142,469 @@
       }
     },
     {
+      "name": "🎬暴风资源",
+      "link": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "api": "https://bfzy2.tv/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_39",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+        "status_code": 500,
+        "response_time_ms": 342.18,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://bfzy2.tv/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 514.0,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "妈祖在人间",
+          "欢乐集结号",
+          "“味”你而来 第二季",
+          "诛仙 第四季",
+          "偏爱之恋2",
+          "雪中悍刀行动画",
+          "广州风云",
+          "最后消失的人"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "紅牛資源",
+      "link": "https://www.ziyuanzu.com/source/hongniuziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/hongniuziyuan",
+      "api": "http://hongniuzy2.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_44",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
+        "status_code": 500,
+        "response_time_ms": 231.25,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://hongniuzy2.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 257.07,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "诛仙最终季",
+          "12月16日26-27赛季WCBA常规赛A组石家庄英励VS四川远达美乐",
+          "12月16日26-27赛季WCBA常规赛B组厦门银行VS广西中桂金海",
+          "12月16日26-27赛季CBA常规赛第14伦南京同曦宙光VS长白山恩都里",
+          "12月16日26-27赛季浙巴永康VS金华",
+          "12月16日26-27赛季CBA常规赛第14伦广州智都集团VS四川锦城",
+          "12月16日26-27赛季CBA常规赛第14伦辽宁本钢VS北京首钢",
+          "12月16日26-27赛季CBA常规赛第14伦上海久事VS宁波市渥"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "量子資源",
+      "link": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "api": "http://cj.lziapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_45",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/liangziziyuan",
+        "status_code": 500,
+        "response_time_ms": 229.33,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://cj.lziapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 600.39,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "雪中悍刀行动漫",
+          "广州风云",
+          "诛仙第四季",
+          "宝珠之归航录",
+          "我是单身",
+          "美凤有约",
+          "新聊斋",
+          "古乐风华录"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "金鹰资源",
+      "link": "https://www.ziyuanzu.com/source/jinyingziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/jinyingziyuan",
+      "api": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_46",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
+        "status_code": 500,
+        "response_time_ms": 268.5,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
+        "status_code": 200,
+        "response_time_ms": 73.7,
+        "is_alive": true,
+        "error": null,
+        "content_adult": true,
+        "item_count_est": 40,
+        "sample_titles": [
+          "炙热的告别",
+          "笼中格斗王第二季",
+          "八路军",
+          "花朵盛开",
+          "新聊斋",
+          "古乐风华录",
+          "女友的朋友",
+          "辛辣时刻2"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "光速资源",
+      "link": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_47",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+        "status_code": 500,
+        "response_time_ms": 119.16,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://api.guangsuapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 85.12,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "烈探",
+          "八路军",
+          "悲惨世界",
+          "最强战兵",
+          "罪爱 Crimedamour‎",
+          "诛仙最终季",
+          "12月16日26-27赛季浙巴永康VS金华",
+          "12月16日26-27赛季CBA常规赛第14伦广州智都集团VS四川锦城"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "艾旦影视",
+      "link": "https://www.ziyuanzu.com/source/aidanyingshi",
+      "source_url": "https://www.ziyuanzu.com/source/aidanyingshi",
+      "api": "http://lovedan.net/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_48",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/aidanyingshi",
+        "status_code": 500,
+        "response_time_ms": 273.43,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://lovedan.net/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 744.31,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "杀敌",
+          "广州风云",
+          "笼中格斗王第二季",
+          "新聊斋",
+          "云初令",
+          "古乐风华录",
+          "逆位恋人",
+          "老板的露骨取向"
+        ]
+      },
+      "_success_rate": 0.9474
+    },
+    {
+      "name": "360",
+      "link": "https://www.ziyuanzu.com/source/360",
+      "source_url": "https://www.ziyuanzu.com/source/360",
+      "api": "https://360zy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_49",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/360",
+        "status_code": 500,
+        "response_time_ms": 211.83,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://360zy.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 603.84,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "诱惑我的冰球劲敌",
+          "新聊斋",
+          "国民Quiz",
+          "政盗鲁邦",
+          "野兽游戏第三季",
+          "古乐风华录",
+          "同行相轻",
+          "宝珠之归航录"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "优质资源",
+      "link": "https://www.ziyuanzu.com/source/youzhiziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/youzhiziyuan",
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "api_type": "provide/vod",
+      "family": "json",
+      "players": [],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_50",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
+        "status_code": 500,
+        "response_time_ms": 267.37,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://api.yyzy-tv.vip/inc/apijson.php",
+        "status_code": 200,
+        "response_time_ms": 391.19,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "\\u5e7f\\u5dde\\u98ce\\u4e91",
+          "\\u8c1c\\u85cf\\u771f\\u76f8",
+          "\\u8bdb\\u4ed9\\u7b2c\\u56db\\u5b63",
+          "\\u5bab\\u4e0b\\u73b2\\u5948 Rena3 \\u79c1\\u4eba\\u72ec\\u767d",
+          "\\u6700\\u540e\\u6d88\\u5931\\u7684\\u4eba",
+          "\\u67ab\\u98ce\\u554a Fuua4 \\u84dd\\u8272\\u7eff\\u6d32",
+          "\\u65b0\\u804a\\u658b",
+          "\\u5b9d\\u73e0\\u4e4b\\u5f52\\u822a\\u5f55"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "麒麟资源",
+      "link": "https://www.ziyuanzu.com/source/qilinziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/qilinziyuan",
+      "api": "https://www.qlys.cc/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_51",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/qilinziyuan",
+        "status_code": 500,
+        "response_time_ms": 138.28,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://www.qlys.cc/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
       "name": "樱花资源站",
       "link": "https://m3u8.apiyhzy.com",
       "source_url": "https://m3u8.apiyhzy.com",
@@ -169,27 +632,27 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 310.92,
+        "response_time_ms": 201.91,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 216.83,
+        "response_time_ms": 320.75,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "妈妈发疯了",
-          "永夜之王",
-          "欲望的陷阱",
-          "万古神帝",
-          "全民诡异：开局掌握零元购·动态漫画",
-          "逆天至尊",
-          "胜意昭华",
-          "夜玲珑"
+          "乔南花开",
+          "京婚难离",
+          "你好，逆风归来桑小姐",
+          "她的柔情另有来处",
+          "我不是来相亲的，是来还债的",
+          "我救的乞丐是财神",
+          "时间之神",
+          "明总天天在吃醋"
         ]
       },
       "_success_rate": 1.0
@@ -265,27 +728,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 827.33,
+        "response_time_ms": 706.9,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 818.61,
+        "response_time_ms": 736.53,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "051026001与轻浮紧身裤妻子做爱上山奈奈1pondo051026001一本道神山なな",
-          "051226001PtoM性爱苍井樱1pondo051226001一本道苍井さくら",
-          "051126001爆弹肉体樱井雏caribbeancom051126001一本道水川蓳",
-          "PZ女神和闺蜜互舔骚逼大黑牛自慰",
-          "KU冒险雷探花出道以来颜值最高重金外围场经典沙发场景再现花式啪啪22岁兼职女神精彩佳作必看",
-          "ZWCP红斯灯影像RS-046女女三部曲EP1战火与欲火一触即发",
-          "SM捆绑调教极品主播丰满美腿肉丝",
-          "奥迪探花大圈高端大长腿甜美靓女你骚不骚骑乘掰开屁股就是操搞得骚女直浪叫"
+          "婊子美少妇系列集锦淫荡自拍翘屁股被大鸡吧后入对着镜子狂干",
+          "231126傲娇好色4",
+          "傲娇好色4",
+          "傲娇好色女孩冻结1",
+          "糖糖饥渴OL穴满塞蜜桃传媒同事轮番上阵1女6男",
+          "240202傲娇好色6",
+          "傲娇好色6",
+          "糖糖饥渴OL穴塞满办公室自慰_同事轮番上阵1女6男7P激干"
         ]
       },
       "_success_rate": 1.0
@@ -331,51 +794,6 @@
         "content_adult": false,
         "item_count_est": 0,
         "sample_titles": []
-      }
-    },
-    {
-      "name": "黄色仓库资源",
-      "link": "https://hsckzy888.com",
-      "source_url": "https://hsckzy888.com",
-      "api": "https://hsckzy888.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "热门",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "热门"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "热门_84",
-      "health": {
-        "url": "https://hsckzy888.com",
-        "status_code": 523,
-        "response_time_ms": 148.99,
-        "is_alive": false,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://hsckzy888.com/api.php/provide/vod",
-        "status_code": 523,
-        "response_time_ms": 88.88,
-        "is_alive": false,
-        "error": "HTTP 523",
-        "content_adult": false,
-        "item_count_est": 1,
-        "sample_titles": [
-          "Error 523: Origin is unreachable"
-        ]
       }
     },
     {
