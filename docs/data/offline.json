@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-18 11:40:35",
-  "total": 31,
+  "timestamp": "2026-12-18 16:58:30",
+  "total": 32,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 248.94,
+        "response_time_ms": 203.45,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 109.05,
+        "response_time_ms": 219.15,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "古乐风华录",
-          "嗜血法医：杀魔复生第二季",
-          "新聊斋",
-          "对家和我",
-          "缉影",
-          "塔尔萨之王第四季",
-          "梦响年代",
-          "唯妆至上2"
+          "WTO姐妹会",
+          "姊妹靓起来",
+          "先出发再说",
+          "京城十二时辰 第6季",
+          "新老娘舅",
+          "梦想改造家2026",
+          "打歌2026",
+          "中国唱将2026"
         ]
       },
       "_success_rate": 1.0
@@ -96,6 +96,51 @@
         "content_adult": false,
         "item_count_est": 0,
         "sample_titles": []
+      }
+    },
+    {
+      "name": "猫眼资源",
+      "link": "https://api.maoyanapi.top",
+      "source_url": "https://api.maoyanapi.top",
+      "api": "https://api.maoyanapi.top/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "extra",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "extra"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "extra_28",
+      "health": {
+        "url": "https://api.maoyanapi.top",
+        "status_code": 500,
+        "response_time_ms": 780.79,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://api.maoyanapi.top/api.php/provide/vod",
+        "status_code": 500,
+        "response_time_ms": 716.15,
+        "is_alive": false,
+        "error": "HTTP 500",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "System Error"
+        ]
       }
     },
     {
@@ -169,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 253.06,
+        "response_time_ms": 538.49,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 312.53,
+        "response_time_ms": 503.01,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "欢乐集结号",
-          "青之花 器之森",
-          "心诉",
-          "家族计划 第二季",
-          "广州风云",
-          "电影蜡笔小新 离奇古怪！我的妖怪假期 映画",
-          "猎心计划",
-          "寂夜"
+          "乌鸦俱乐部",
+          "针线缘",
+          "我家的弟弟们真是让您费心了",
+          "周末演锡剧",
+          "桃源暗鬼 ～日光・华严之泷篇～",
+          "萤火虫的出嫁",
+          "UNSEEN 灵视者王座之争",
+          "某暗部的少女共栖"
         ]
       },
       "_success_rate": 1.0
@@ -222,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 92.6,
+        "response_time_ms": 148.19,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 217.5,
+        "response_time_ms": 232.23,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "心诉",
-          "广州风云",
-          "喜人奇妙夜第三季",
-          "雷·古恩：黑暗星城",
-          "炙热的告别",
-          "豪船谋杀案第四季圣诞特集",
-          "蜡笔小新：离奇古怪！我的妖怪假期",
-          "恋爱兄妹2"
+          "梦响年代",
+          "戴帽子的猫",
+          "唯妆至上2",
+          "青之花器之森",
+          "猎心计划",
+          "家族计划第二季",
+          "刺灯",
+          "老派护理师"
         ]
       },
       "_success_rate": 1.0
@@ -275,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 298.93,
+        "response_time_ms": 304.84,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 466.22,
+        "response_time_ms": 799.55,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "广州风云",
-          "Just Makeup2",
-          "Run Together",
-          "男生女生向前冲",
-          "开心锤锤世界",
-          "瞒天劫2",
-          "古乐风华录",
-          "宝珠之归航录"
+          "悠长假期2026",
+          "针线缘",
+          "萤火虫之婚",
+          "药屋少女的呢喃第三季",
+          "霹雳英雄战纪之塗附世界",
+          "桃源暗鬼～日光・华严之泷篇～",
+          "我家的弟弟们真是让您费心了",
+          "新宝可梦"
         ]
       },
       "_success_rate": 1.0
@@ -328,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 249.57,
+        "response_time_ms": 275.21,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 26.88,
+        "response_time_ms": 88.29,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "梦响年代",
+          "戴帽子的猫",
           "恋爱兄妹2",
-          "雷·古恩：黑暗星城",
-          "喜人奇妙夜第三季",
-          "炙热的告别",
-          "蜡笔小新：离奇古怪！我的妖怪假期",
-          "豪船谋杀案第四季圣诞特集",
-          "火旺",
-          "对家和我"
+          "唯妆至上2",
+          "青之花器之森",
+          "猎心计划",
+          "家族计划第二季",
+          "刺灯"
         ]
       },
       "_success_rate": 1.0
@@ -381,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 198.57,
+        "response_time_ms": 311.92,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 76.73,
+        "response_time_ms": 88.61,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "梦响年代",
+          "戴帽子的猫",
           "恋爱兄妹2",
-          "喜人奇妙夜第三季",
-          "雷·古恩：黑暗星城",
-          "炙热的告别",
-          "蜡笔小新：离奇古怪！我的妖怪假期",
-          "豪船谋杀案第四季圣诞特集",
-          "火旺",
-          "对家和我"
+          "唯妆至上2",
+          "青之花器之森",
+          "猎心计划",
+          "家族计划第二季",
+          "刺灯"
         ]
       },
       "_success_rate": 1.0
@@ -434,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 188.38,
+        "response_time_ms": 171.61,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 474.55,
+        "response_time_ms": 605.04,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "古乐风华录",
-          "瞒天劫2",
+          "心迷宫之三重罪",
           "欲望沉沦",
-          "捉迷藏：0秒前的女友第二季",
           "惊魂迷影",
-          "悲惨世界2026",
-          "谜藏真相",
-          "国民Quiz"
+          "老板的露骨取向",
+          "微妙关系",
+          "保卫国土",
+          "工地恋歌",
+          "朝九晚六"
         ]
       },
-      "_success_rate": 0.913
+      "_success_rate": 0.9167
     },
     {
       "name": "360",
@@ -487,27 +532,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 123.22,
+        "response_time_ms": 157.2,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 670.84,
+        "response_time_ms": 356.07,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "同行相轻",
-          "古乐风华录",
-          "冷藏2026",
-          "沉没2025",
-          "对家和我",
-          "开心锤锤世界",
-          "梦响年代",
-          "无心的婉通"
+          "经验派护士～数字化到底是什么啊！？～",
+          "爱恨交织",
+          "悠长假期",
+          "脱衣舞俱乐部第三季",
+          "先出发再说",
+          "好搭档2",
+          "打歌2026·X舞台",
+          "药屋少女的呢喃第三季"
         ]
       },
       "_success_rate": 1.0
@@ -536,27 +581,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 97.58,
+        "response_time_ms": 372.22,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 1172.71,
+        "response_time_ms": 582.66,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u55dc\\u8840\\u6cd5\\u533b\\uff1a\\u6740\\u9b54\\u590d\\u751f\\u7b2c\\u4e8c\\u5b63",
-          "\\u5bb6\\u65cf\\u8ba1\\u5212\\u7b2c\\u4e8c\\u5b63",
-          "\\u5f17\\u91cc\\u65af\\u79d1\\u4e4b\\u738b",
-          "\\u5bc2\\u591c",
-          "\\u523a\\u6740\\u5361\\u65af\\u7279\\u7f57",
-          "\\u7ecf\\u9a8c\\u6d3e\\u62a4\\u58eb\\uff5e\\u6570\\u5b57\\u5316\\u5230\\u5e95\\u662f\\u4ec0\\u4e48\\u554a\\uff01\\uff1f\\uff5e",
-          "\\u5f00\\u5fc3\\u9524\\u9524\\u4e16\\u754c",
-          "\\u9752\\u4e4b\\u82b1\\u5668\\u4e4b\\u68ee"
+          "\\u9488\\u7ebf\\u7f18",
+          "\\u8424\\u706b\\u866b\\u7684\\u51fa\\u5ac1",
+          "\\u6843\\u6e90\\u6697\\u9b3c \\uff5e\\u65e5\\u5149\\u30fb\\u534e\\u4e25\\u4e4b\\u6cf7\\u7bc7\\uff5e",
+          "\\u6b22\\u4e50\\u597d\\u58f0\\u97f3\\uff1a\\u5047\\u65e5\\u821e\\u8e48\\u5927\\u8d5b",
+          "\\u4e27\\u5c38\\u8840\\u8109",
+          "\\u60a0\\u957f\\u5047\\u671f(\\u6e2f\\u7248)",
+          "\\u5bc2\\u9759\\u4e4b\\u540e",
+          "\\u7231\\u6068\\u4ea4\\u7ec7"
         ]
       },
       "_success_rate": 1.0
@@ -589,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 150.49,
+        "response_time_ms": 188.28,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 713.8,
+        "response_time_ms": 654.24,
         "is_alive": false,
         "error": "HTTP 200 但不是采集接口",
         "content_adult": false,
@@ -634,14 +679,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 500.84,
+        "response_time_ms": 220.47,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 607.39,
+        "response_time_ms": 354.74,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -657,7 +702,7 @@
           "斯特莱克探案集：流动的墓碑"
         ]
       },
-      "_success_rate": 0.9565
+      "_success_rate": 0.9583
     },
     {
       "name": "细胞网资源站",
@@ -730,14 +775,14 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 754.83,
+        "response_time_ms": 706.75,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 660.03,
+        "response_time_ms": 893.66,
         "is_alive": true,
         "error": null,
         "content_adult": true,
