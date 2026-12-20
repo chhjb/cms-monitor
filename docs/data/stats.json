@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 16:23:46",
+  "timestamp": "2026-12-20 20:49:28",
   "overview": {
     "total": 114,
     "alive": 81,
@@ -10,16 +10,16 @@
     "apiOnlineRate": 68.4
   },
   "responseTime": {
-    "avg": 600.6,
-    "min": 46.06,
-    "max": 5954.37,
-    "median": 457.7
+    "avg": 618.3,
+    "min": 34.02,
+    "max": 3143.02,
+    "median": 487.86
   },
   "apiResponseTime": {
-    "avg": 422.5,
-    "min": 35.72,
-    "max": 1049.31,
-    "median": 328.26
+    "avg": 449.1,
+    "min": 33.16,
+    "max": 1154.39,
+    "median": 343.18
   },
   "ratingDistribution": {
     "4.5-5.0": 0,

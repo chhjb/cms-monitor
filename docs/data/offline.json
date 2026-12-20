@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 16:23:46",
+  "timestamp": "2026-12-20 20:49:28",
   "total": 33,
   "data": [
     {
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 250.71,
+        "response_time_ms": 249.01,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 49.06,
+        "response_time_ms": 63.04,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
-          "大叔喜欢可爱小玩意2026",
-          "魔法姐妹露露与莉莉2",
-          "文武",
-          "欢乐集结号",
-          "京城美食地图",
-          "小镇魔发师第二季",
-          "驯养守则"
+          "听，谁在唱歌2",
+          "摊牌了，我才是傅少未婚妻",
+          "执掌全局，她凭实力逆风翻盘",
+          "八零村花：相错亲嫁对人",
+          "陆先生的爱意难藏",
+          "顾先生，新婚快乐",
+          "凡人之上，启运人间",
+          "潜龙归来，我的女人我守护"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 718.89,
+        "response_time_ms": 712.52,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 727.15,
+        "response_time_ms": 700.77,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -214,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 266.95,
+        "response_time_ms": 600.66,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 492.23,
+        "response_time_ms": 568.0,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "暮光公馆",
-          "来自远方",
-          "异人酒店2",
-          "女神配对计划2",
-          "穿书女配,男主偏爱我",
-          "深情诱引第二季",
-          "御兽:从退婚开始无敌第五季",
-          "领证前失约,未婚夫弟弟趁虚而入第一季"
+          "穿书兽世:炮灰女配终于吃上好的了",
+          "我的异能是狂炫三碗大米饭",
+          "国师定大明第三季",
+          "长烨无月AI真人版",
+          "全末世都在等我的粉三轮5",
+          "高冷千金的贴身高手第二季",
+          "异海生存进化",
+          "国师定大明"
         ]
       },
       "_success_rate": 1.0
@@ -267,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 409.35,
+        "response_time_ms": 282.99,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 237.93,
+        "response_time_ms": 256.89,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "和没有信徒的女神大人一起攻略异世界",
-          "魔法姐妹露露与莉莉2",
-          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
-          "大叔喜欢可爱小玩意",
-          "樱笋",
-          "驯养守则",
-          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约",
-          "大师第四季"
+          "拜托了冰箱 第二季",
+          "青之箱第二季",
+          "青之芦苇第二季",
+          "小镇魔发师第二季",
+          "记得吻过",
+          "告解",
+          "天赋",
+          "神之珠"
         ]
       },
       "_success_rate": 1.0
@@ -320,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 356.74,
+        "response_time_ms": 317.16,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 598.63,
+        "response_time_ms": 679.37,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "来自远方",
-          "战车椅子",
-          "异人酒店2",
-          "饥饿游戏",
-          "台湾第一等",
-          "一周星星",
-          "微醺大饭店1980s",
-          "数码兽BEATBREAK"
+          "闺蜜私房话误发给王爷了",
+          "皇上开门，福宝来送物资啦第三季",
+          "皇上开门，福宝来送物资啦第二季",
+          "皇上开门，福宝来送物资啦第一季",
+          "装乖魔女训夫手册第二季",
+          "我为救校花而死，她重生后倒追我了第二季",
+          "触不到的爱恋",
+          "禾风寄衍，爱意绵长"
         ]
       },
       "_success_rate": 1.0
@@ -373,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 343.2,
+        "response_time_ms": 317.2,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 100.47,
+        "response_time_ms": 105.77,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "魔法姐妹露露与莉莉2",
-          "和没有信徒的女神大人一起攻略异世界",
-          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
-          "大叔喜欢可爱小玩意",
-          "樱笋",
-          "驯养守则",
-          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约",
-          "妈妈发疯了"
+          "青之箱第二季",
+          "青之芦苇第二季",
+          "小镇魔发师第二季",
+          "爱的烙印",
+          "记得吻过",
+          "告解",
+          "天赋",
+          "神之珠"
         ]
       },
       "_success_rate": 1.0
@@ -426,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 270.31,
+        "response_time_ms": 274.19,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 59.44,
+        "response_time_ms": 61.08,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "惊人的星期六",
-          "魔法姐妹露露与莉莉2",
-          "和没有信徒的女神大人一起攻略异世界",
-          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
-          "大叔喜欢可爱小玩意",
-          "樱笋",
-          "驯养守则",
-          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约"
+          "青之箱第二季",
+          "青之芦苇第二季",
+          "小镇魔发师第二季",
+          "爱的烙印",
+          "记得吻过",
+          "告解",
+          "天赋",
+          "神之珠"
         ]
       },
       "_success_rate": 1.0
@@ -479,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 151.56,
+        "response_time_ms": 150.09,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 887.95,
+        "response_time_ms": 659.31,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "心诉",
-          "广州风云",
-          "新聊斋",
-          "胜意昭华",
-          "樱笋",
-          "异能研究所第二季",
-          "驯养守则",
-          "最后，一根稻草托起了下巴"
+          "法医罪影",
+          "顶层智囊团",
+          "报告山长，有怪物！",
+          "有爱我们床上谈",
+          "周游记第四季",
+          "你钱我花独自旅行第6季",
+          "Dreamland",
+          "恐怖收集者"
         ]
       },
-      "_success_rate": 0.875
+      "_success_rate": 0.8788
     },
     {
       "name": "360",
@@ -532,14 +532,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 168.36,
+        "response_time_ms": 296.24,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 501.21,
+        "response_time_ms": 457.23,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -581,14 +581,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 285.12,
+        "response_time_ms": 280.98,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 808.93,
+        "response_time_ms": 614.23,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -604,7 +604,7 @@
           "\\u975e\\u6bd4\\u5bfb\\u507f"
         ]
       },
-      "_success_rate": 0.9688
+      "_success_rate": 0.9697
     },
     {
       "name": "麒麟资源",
@@ -634,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 209.46,
+        "response_time_ms": 145.27,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 669.65,
+        "response_time_ms": 659.38,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -679,14 +679,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 229.41,
+        "response_time_ms": 316.14,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 210.26,
+        "response_time_ms": 547.27,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -702,7 +702,7 @@
           "偏爱之恋2"
         ]
       },
-      "_success_rate": 0.9688
+      "_success_rate": 0.9697
     },
     {
       "name": "细胞网资源站",
@@ -775,27 +775,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 990.13,
+        "response_time_ms": 759.84,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 952.29,
+        "response_time_ms": 776.28,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "半塘主播澜澜skr换名字了一线天美",
-          "甜酒baby，极品身材纹身骚女2",
-          "贴着镜子后入式，看看你淫荡的样子。",
-          "听话小母狗2️⃣",
-          "通天塔8",
-          "水果派胸粪NTR丨初恋女友被大叔调教ABW-136",
-          "通天塔6",
-          "甜酒baby，极品身材纹身骚女1"
+          "棒子大叔开车找站街女为了省房钱找个安静的地方",
+          "暴力虐插-女仆装黑丝音乐学院反差婊各种制服窒息玩弄不能错过的精彩",
+          "不穿裤子勾搭路人老板娘穿省制服丝袜在店门口跳艳舞勾引过路客到店里投摩啪啪偷拍",
+          "哺乳期少妇你刚生完孩子逼怎么这么紧真实约炮良家",
+          "糖糖女導遊推銷紀念品主動勾引土豪遊客",
+          "糖糖美女救夫心切_约谈律师上诉不料被内射中出",
+          "厕拍蹲在马桶上冲洗逼逼这是什么操作偷拍探花李寻欢",
+          "哺乳期少妇直播上帝视角看B"
         ]
       },
       "_success_rate": 1.0
