@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20 11:16:02",
+  "timestamp": "2026-12-20 16:23:46",
   "total": 33,
   "data": [
     {
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 311.13,
+        "response_time_ms": 250.71,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 345.34,
+        "response_time_ms": 49.06,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "仙逆",
-          "青之箱第二季",
-          "青之芦苇第二季",
-          "12月20日 26-27赛季NBA常规赛 魔术VS老鹰",
-          "12月20日 26-27赛季NBA常规赛 湖人VS掘金",
-          "12月20日 26-27赛季NBA常规赛 公牛VS独行侠",
-          "12月19日 26-27赛季英超第16轮 利兹联VS富勒姆",
-          "惊人的星期六"
+          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
+          "大叔喜欢可爱小玩意2026",
+          "魔法姐妹露露与莉莉2",
+          "文武",
+          "欢乐集结号",
+          "京城美食地图",
+          "小镇魔发师第二季",
+          "驯养守则"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 739.96,
+        "response_time_ms": 718.89,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 761.98,
+        "response_time_ms": 727.15,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -214,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 505.5,
+        "response_time_ms": 266.95,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 572.34,
+        "response_time_ms": 492.23,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "新聊斋2026",
-          "胜意昭华",
-          "仙逆",
-          "樱笋",
-          "青之芦苇 第二季",
-          "狂人日记",
-          "末日复仇者",
-          "女侠俱乐部"
+          "暮光公馆",
+          "来自远方",
+          "异人酒店2",
+          "女神配对计划2",
+          "穿书女配,男主偏爱我",
+          "深情诱引第二季",
+          "御兽:从退婚开始无敌第五季",
+          "领证前失约,未婚夫弟弟趁虚而入第一季"
         ]
       },
       "_success_rate": 1.0
@@ -267,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 174.77,
+        "response_time_ms": 409.35,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 316.08,
+        "response_time_ms": 237.93,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "12月19日26-27赛季德甲联赛奥格斯堡vs帕德博恩",
-          "12月19日26-27赛季德甲联赛美因茨vs科隆",
-          "12月19日26-27赛季英超联赛利兹联VS富勒姆",
-          "百万秘宝攻防战：墨西哥",
-          "警察世家：波士顿第二季",
-          "兄妹2026",
-          "黑色五叶草第二季",
-          "钻石王牌第四季"
+          "和没有信徒的女神大人一起攻略异世界",
+          "魔法姐妹露露与莉莉2",
+          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
+          "大叔喜欢可爱小玩意",
+          "樱笋",
+          "驯养守则",
+          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约",
+          "大师第四季"
         ]
       },
       "_success_rate": 1.0
@@ -320,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 235.84,
+        "response_time_ms": 356.74,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 649.13,
+        "response_time_ms": 598.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "新聊斋",
-          "仙逆",
-          "全球死考：刚下刑场你让我去考试？",
-          "裴太太她不跑路了",
-          "寒笙入骨：这一世换我宠你",
-          "殿下娘娘她恃宠而骄",
-          "深闺藏玉映珠光！吃透穿越女的奇思妙想",
-          "卸甲后 一万两买了个戏子夫君"
+          "来自远方",
+          "战车椅子",
+          "异人酒店2",
+          "饥饿游戏",
+          "台湾第一等",
+          "一周星星",
+          "微醺大饭店1980s",
+          "数码兽BEATBREAK"
         ]
       },
       "_success_rate": 1.0
@@ -373,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 194.66,
+        "response_time_ms": 343.2,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 452.94,
+        "response_time_ms": 100.47,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "修学旅行时被分进了合不来的组第二季",
-          "百万秘宝攻防战：墨西哥",
-          "警察世家：波士顿第二季",
-          "兄妹2026",
-          "黑色五叶草第二季",
-          "夜樱家的大作战第二季",
-          "钻石王牌第四季",
-          "12月19日26-27赛季德甲联赛奥格斯堡vs帕德博恩"
+          "魔法姐妹露露与莉莉2",
+          "和没有信徒的女神大人一起攻略异世界",
+          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
+          "大叔喜欢可爱小玩意",
+          "樱笋",
+          "驯养守则",
+          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约",
+          "妈妈发疯了"
         ]
       },
       "_success_rate": 1.0
@@ -426,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 147.79,
+        "response_time_ms": 270.31,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 91.99,
+        "response_time_ms": 59.44,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "修学旅行时被分进了合不来的组第二季",
-          "认识的哥哥",
-          "百万秘宝攻防战：墨西哥",
-          "警察世家：波士顿第二季",
-          "兄妹2026",
-          "黑色五叶草第二季",
-          "钻石王牌第四季",
-          "夜樱家的大作战第二季"
+          "惊人的星期六",
+          "魔法姐妹露露与莉莉2",
+          "和没有信徒的女神大人一起攻略异世界",
+          "一觉醒来坐拥神装和飞船，我决定以买一套独门独户的房子为目标作为佣兵自由地活下去",
+          "大叔喜欢可爱小玩意",
+          "樱笋",
+          "驯养守则",
+          "弱气MAX的大小姐、居然接受了铁腕未婚夫的赌约"
         ]
       },
       "_success_rate": 1.0
@@ -479,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 439.57,
+        "response_time_ms": 151.56,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 772.5,
+        "response_time_ms": 887.95,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "最后，一根稻草托起了下巴",
-          "云边孤桥",
-          "捕雨者",
-          "当世界静止时",
-          "飞来横箭",
           "心诉",
-          "刺杀卡斯特罗",
-          "广州风云"
+          "广州风云",
+          "新聊斋",
+          "胜意昭华",
+          "樱笋",
+          "异能研究所第二季",
+          "驯养守则",
+          "最后，一根稻草托起了下巴"
         ]
       },
-      "_success_rate": 0.871
+      "_success_rate": 0.875
     },
     {
       "name": "360",
@@ -532,27 +532,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 236.02,
+        "response_time_ms": 168.36,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 429.44,
+        "response_time_ms": 501.21,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "夜樱家的大作战第二季 Part 2",
-          "钻石王牌第四季 Part 2",
-          "苍蓝传承",
-          "名侦探光之美少女！",
-          "打歌2026·X舞台",
-          "号外，闪婚后千亿老公马甲掉了        漫剧",
-          "拾遗",
-          "先斩意中人"
+          "听，谁在唱歌第二季",
+          "此生要去的100个地方第二季",
+          "神之珠",
+          "记得吻过",
+          "微醺大饭店1980s",
+          "文武",
+          "天赋",
+          "拜托了冰箱2"
         ]
       },
       "_success_rate": 1.0
@@ -581,30 +581,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 141.58,
+        "response_time_ms": 285.12,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 748.28,
+        "response_time_ms": 808.93,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u6211\\u672a\\u8bb8\\u613f\\u5148\\u5439\\u8721\\u70db",
-          "\\u65b0\\u804a\\u658b",
-          "\\u6cea\\u5149\\u4e2d\\u7684\\u5988\\u5988",
-          "\\u795e\\u5947\\u753b\\u7b14\\u4e4b\\u5357\\u6781\\u738b\\u56fd",
-          "\\u9752\\u4e4b\\u7bb1\\u7b2c\\u4e8c\\u5b63",
-          "\\u9752\\u4e4b\\u82a6\\u82c7\\u7b2c\\u4e8c\\u5b63",
-          "\\u4ed9\\u9006",
-          "\\u6a31\\u7b0b"
+          "\\u66ae\\u5149\\u516c\\u9986",
+          "\\u56e2\\u5efa\\u9759\\u4fee",
+          "\\u975e\\u8bda\\u52ff\\u6270",
+          "\\u975e\\u4f60\\u83ab\\u5c5e",
+          "\\u9965\\u997f\\u6e38\\u620f(\\u7efc\\u827a)",
+          "\\u7231\\u7684\\u70d9\\u5370",
+          "\\u795e\\u4e4b\\u73e0",
+          "\\u975e\\u6bd4\\u5bfb\\u507f"
         ]
       },
-      "_success_rate": 0.9677
+      "_success_rate": 0.9688
     },
     {
       "name": "麒麟资源",
@@ -634,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 199.42,
+        "response_time_ms": 209.46,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 712.0,
+        "response_time_ms": 669.65,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -679,14 +679,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 372.36,
+        "response_time_ms": 229.41,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 343.87,
+        "response_time_ms": 210.26,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -702,7 +702,7 @@
           "偏爱之恋2"
         ]
       },
-      "_success_rate": 0.9677
+      "_success_rate": 0.9688
     },
     {
       "name": "细胞网资源站",
@@ -775,27 +775,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 719.8,
+        "response_time_ms": 990.13,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1010.69,
+        "response_time_ms": 952.29,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "051926001不道德的！乳头夏目奈奈1pondo051926001一本道夏目なな",
-          "052025001再一次，再操一次～拍摄结束后我还向大江川麻友要求再操一操～加勒比小美川まゆ",
-          "办公楼路边车震人来人往紧张又刺激",
-          "白丝美腿清纯瓜子脸校园风女神主播极度反差自慰时玩具刺激粉嫩小穴高潮出水不停嗲嗲的娇喘都让人瞬间有强奸的冲动",
-          "办公室里极品OL反差婊被无套内射",
-          "办公室的肉丝性爱",
-          "办公楼路边车震紧张又刺激水嫩白虎怎么艹都爽友情提示注意音量请在私密空间播放",
-          "白丝情趣小野猫激情大秀无毛白虎水嫩诱人"
+          "半塘主播澜澜skr换名字了一线天美",
+          "甜酒baby，极品身材纹身骚女2",
+          "贴着镜子后入式，看看你淫荡的样子。",
+          "听话小母狗2️⃣",
+          "通天塔8",
+          "水果派胸粪NTR丨初恋女友被大叔调教ABW-136",
+          "通天塔6",
+          "甜酒baby，极品身材纹身骚女1"
         ]
       },
       "_success_rate": 1.0
