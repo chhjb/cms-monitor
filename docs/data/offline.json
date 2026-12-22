@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-22 13:01:00",
-  "total": 34,
+  "timestamp": "2026-12-22 22:33:42",
+  "total": 32,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 245.85,
+        "response_time_ms": 396.54,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 82.67,
+        "response_time_ms": 358.91,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "遮天动画版",
-          "一念永恒完结季",
-          "圣丹尼斯医院第三季",
-          "雷吉·丁金斯的兴衰第二季",
-          "人间蒸发2026",
-          "花甲少年趣旅行第四季",
-          "效廉出发吧",
-          "12月22日 26-27赛季西甲第17轮 毕尔巴鄂竞技VS皇家贝蒂斯"
+          "第二个信号",
+          "碰撞搜查线第二季",
+          "幻想水浒传",
+          "超巡！超条前辈",
+          "冷淡的佐藤同学只对我撒娇",
+          "战斗之魂",
+          "灵珠传：神妙奇珠",
+          "家庭关系证明书"
         ]
       },
       "_success_rate": 1.0
@@ -99,49 +99,6 @@
       }
     },
     {
-      "name": "卧龙资源",
-      "link": "https://wolongzyw.com",
-      "source_url": "https://wolongzyw.com",
-      "api": "https://wolongzyw.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "extra",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "extra"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "extra_27",
-      "health": {
-        "url": "https://wolongzyw.com",
-        "status_code": null,
-        "response_time_ms": null,
-        "is_alive": false,
-        "error": "Connection Error"
-      },
-      "api_health": {
-        "url": "https://wolongzyw.com/api.php/provide/vod",
-        "status_code": null,
-        "response_time_ms": null,
-        "is_alive": false,
-        "error": "Connection Error",
-        "content_adult": false,
-        "item_count_est": 0,
-        "sample_titles": []
-      }
-    },
-    {
       "name": "猫眼资源",
       "link": "https://api.maoyanapi.top",
       "source_url": "https://api.maoyanapi.top",
@@ -169,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 957.01,
+        "response_time_ms": 700.17,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 568.14,
+        "response_time_ms": 695.35,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -230,59 +187,6 @@
       }
     },
     {
-      "name": "🎬电影天堂",
-      "link": "http://caiji.dyttzyapi.com",
-      "source_url": "http://caiji.dyttzyapi.com",
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "community",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "community"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "community_37",
-      "health": {
-        "url": "http://caiji.dyttzyapi.com",
-        "status_code": null,
-        "response_time_ms": null,
-        "is_alive": false,
-        "error": "Timeout"
-      },
-      "api_health": {
-        "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 202.11,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "item_count_est": 40,
-        "sample_titles": [
-          "警是个大佬国语",
-          "警是个大佬粤语",
-          "爱·回家之三代同糖国语",
-          "爱·回家之三代同糖粤语",
-          "​一念永恒完结季​",
-          "寻色中国2",
-          "广州风云",
-          "心诉"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
       "name": "🎬暴风资源",
       "link": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
       "source_url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
@@ -310,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 699.37,
+        "response_time_ms": 530.73,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 492.25,
+        "response_time_ms": 587.84,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "本杰明之死",
-          "欢乐集结号",
-          "放弃",
-          "筷子上的星球",
-          "​一念永恒 完结季​",
-          "暖暖的味道",
-          "广州风云",
-          "心诉"
+          "弹珠汽水瓶里的千岁同学 第二季",
+          "保卫国土",
+          "时空爱戒",
+          "最后锁定的只有你",
+          "针线缘",
+          "11点热吵店",
+          "小姐不熙娣",
+          "被流放的开挂魔术师讴歌随心所欲第二人生"
         ]
       },
       "_success_rate": 1.0
@@ -363,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 413.62,
+        "response_time_ms": 358.27,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 152.36,
+        "response_time_ms": 341.08,
         "is_alive": true,
         "error": null,
-        "content_adult": true,
+        "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "尼克·卡农当爸趣",
-          "一念永恒 完结季",
-          "心诉",
-          "广州风云",
-          "新聊斋",
-          "遮天",
-          "伦敦只有谋杀第六季",
-          "春痕欲裂"
+          "钱塘老娘舅",
+          "碰撞搜查线第二季",
+          "相棒第25季",
+          "第二个信号",
+          "幻想水浒传",
+          "超巡！超条前辈 超巡！超条先輩",
+          "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+          "冷淡的佐藤同学只对我撒娇"
         ]
       },
       "_success_rate": 1.0
@@ -416,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 500.55,
+        "response_time_ms": 412.96,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 500.74,
+        "response_time_ms": 613.08,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "小丑觉醒：全城反派接我回家",
-          "玉之耽兮第三季",
-          "我在古代当DJ",
-          "我为救校花而死，她重生后倒追我了",
-          "我的右眼是神级计算机",
-          "她说，她想去团播见见世面",
-          "千岁大人的掌心宠",
-          "警是个大佬国语"
+          "最后锁定的只有你",
+          "第二个信号",
+          "家庭关系证明书",
+          "针线缘",
+          "碰撞搜查线第二季",
+          "弹珠汽水瓶里的千岁同学Part 2",
+          "被流放的开挂魔术师讴歌随心所欲第二人生",
+          "天命之战"
         ]
       },
       "_success_rate": 1.0
@@ -469,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 366.66,
+        "response_time_ms": 383.44,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 28.29,
+        "response_time_ms": 115.45,
         "is_alive": true,
         "error": null,
-        "content_adult": true,
+        "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "尼克·卡农当爸趣",
-          "一念永恒 完结季",
-          "医心渡妄一纸婚约锁情深",
-          "心诉",
-          "广州风云",
-          "新聊斋",
-          "伦敦只有谋杀第六季",
-          "遮天"
+          "钱塘老娘舅",
+          "碰撞搜查线第二季",
+          "相棒第25季",
+          "幻想水浒传",
+          "战斗之魂Re绝界之空",
+          "冷淡的佐藤同学只对我撒娇",
+          "第二个信号",
+          "超巡！超条前辈 超巡！超条先輩"
         ]
       },
       "_success_rate": 1.0
@@ -522,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 221.36,
+        "response_time_ms": 327.6,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 67.89,
+        "response_time_ms": 61.45,
         "is_alive": true,
         "error": null,
-        "content_adult": true,
+        "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "请再好好活一次",
-          "尼克·卡农当爸趣",
-          "一念永恒 完结季",
-          "她体内的龙脉觉醒了",
-          "医心渡妄一纸婚约锁情深",
-          "心诉",
-          "广州风云",
-          "深渊里的温情"
+          "钱塘老娘舅",
+          "碰撞搜查线第二季",
+          "相棒第25季",
+          "幻想水浒传",
+          "战斗之魂Re绝界之空",
+          "冷淡的佐藤同学只对我撒娇",
+          "第二个信号",
+          "超巡！超条前辈 超巡！超条先輩"
         ]
       },
       "_success_rate": 1.0
@@ -575,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 362.28,
+        "response_time_ms": 244.93,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 5260.32,
+        "response_time_ms": 563.28,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "风景这边独好",
-          "女子推理社第三季",
-          "现在不是吃厚猪排的时候！！",
-          "请再好好活一次",
-          "高智商潜力第三季",
-          "宇宙闪烁请注意第2季",
-          "非去不可的喀纳斯",
-          "快乐老家2"
+          "顶层智囊团",
+          "家在澳门",
+          "时空爱戒",
+          "金潮",
+          "银发合唱团",
+          "铁达妮的号",
+          "叛逆者2026",
+          "晋公的君团"
         ]
       },
-      "_success_rate": 0.8684
+      "_success_rate": 0.8718
     },
     {
       "name": "360",
@@ -628,27 +532,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 335.39,
+        "response_time_ms": 310.17,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 282.0,
+        "response_time_ms": 455.13,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "夜店小子",
-          "爱·回家之三代同糖国语",
-          "爱·回家之三代同糖粤语",
-          "圣丹尼斯医院第三季",
-          "一念永恒完结季",
-          "心诉",
-          "广州风云",
-          "妈祖在人间"
+          "碰撞搜查线第二季",
+          "第二个信号",
+          "地球之极·侣行第十一季",
+          "被流放的开挂魔术师讴歌随心所欲第二人生",
+          "战斗之魂［Re］绝界之空",
+          "家庭关系证明书",
+          "幻想水浒传",
+          "超巡！超条前辈"
         ]
       },
       "_success_rate": 1.0
@@ -677,30 +581,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 221.15,
+        "response_time_ms": 323.68,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 644.28,
+        "response_time_ms": 628.8,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u653e\\u5f03",
-          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u56fd\\u8bed",
-          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u7ca4\\u8bed",
-          "\\u5bfb\\u8272\\u4e2d\\u56fd2",
-          "\\u7231\\u00b7\\u56de\\u5bb6\\u4e4b\\u4e09\\u4ee3\\u540c\\u7cd6\\u7ca4\\u8bed",
-          "\\u7231\\u00b7\\u56de\\u5bb6\\u4e4b\\u4e09\\u4ee3\\u540c\\u7cd6\\u56fd\\u8bed",
-          "\\u200b\\u4e00\\u5ff5\\u6c38\\u6052\\u5b8c\\u7ed3\\u5b63\\u200b",
-          "\\u5988\\u7956\\u5728\\u4eba\\u95f4"
+          "\\u9488\\u7ebf\\u7f18",
+          "\\u6700\\u540e\\u9501\\u5b9a\\u7684\\u53ea\\u6709\\u4f60",
+          "11\\u70b9\\u70ed\\u5435\\u5e97",
+          "\\u88ab\\u6d41\\u653e\\u7684\\u5f00\\u6302\\u9b54\\u672f\\u5e08\\u8bb4\\u6b4c\\u968f\\u5fc3\\u6240\\u6b32\\u7b2c\\u4e8c\\u4eba\\u751f",
+          "\\u59dc\\u5c0f\\u59d0\\u4eca\\u5929\\u4e5f\\u6ca1\\u6309\\u5267\\u60c5\\u8d70\\u7b2c\\u4e8c\\u5b63",
+          "\\u6211\\u8f6c\\u804c\\u6210\\u5929\\u707e\\u9b54\\u5973\\u4e86\\u7b2c\\u4e8c\\u5b63",
+          "\\u4e00\\u5ff5\\u51e4\\u516e\\uff1a\\u51e4\\u6eaa\\u4eca\\u5929\\u4e5f\\u5728\\u82df\\u7b2c\\u4e8c\\u5b63",
+          "\\u4e00\\u5ff5\\u51e4\\u516e\\uff1a\\u51e4\\u6eaa\\u4eca\\u5929\\u4e5f\\u5728\\u82df"
         ]
       },
-      "_success_rate": 0.9737
+      "_success_rate": 0.9744
     },
     {
       "name": "麒麟资源",
@@ -730,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 419.59,
+        "response_time_ms": 443.93,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 595.13,
+        "response_time_ms": 682.7,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -775,14 +679,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 285.0,
+        "response_time_ms": 343.52,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 277.55,
+        "response_time_ms": 288.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -798,7 +702,7 @@
           "东院"
         ]
       },
-      "_success_rate": 0.9737
+      "_success_rate": 0.9744
     },
     {
       "name": "黑料资源站",
@@ -828,27 +732,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 653.03,
+        "response_time_ms": 800.77,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 638.07,
+        "response_time_ms": 798.64,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "北方快手黄播女神大尺度激情自慰",
-          "爸爸喝骂第2话",
-          "厕拍隔壁间女厕撒尿偷拍探花李寻欢",
-          "爸爸喝骂第1话",
-          "爸爸之爱第1话",
-          "爆炸头萝莉少女自拍露出揉逼自慰",
-          "糖糖杀手为执行任务竟舌吻内射感染了艾滋病女孩",
-          "糖糖实习生糖糖请教咖啡大师上演潜规则"
+          "爆乳双安慰一线天白虎馒头逼发骚自慰喷水床单都湿透了娇喘呻吟",
+          "爆乳音乐老师边唱歌弹钢琴边和学生性爱出门公厕野战为人师表却喜欢对学生下手",
+          "爆乳骚逼足交口爆一起来",
+          "爆乳尤物美女期下海收费操逼道具插穴淫水直流",
+          "爆乳嫩模颜愉角色扮演VR制服诱惑骚舞被玩弄",
+          "爆乳尤物爆乳女神黑丝秘书私",
+          "竹夫人",
+          "爆乳女神虐玩极品白虎多汁蜜穴潮吹喷尿白浆泛滥哗哗直流"
         ]
       },
       "_success_rate": 1.0
@@ -930,10 +834,10 @@
       },
       "api_health": {
         "url": "https://www.xiangjiaozyw.com/api.php/provide/vod",
-        "status_code": null,
-        "response_time_ms": null,
+        "status_code": 200,
+        "response_time_ms": 3664.78,
         "is_alive": false,
-        "error": "Connection Error",
+        "error": "HTTP 200 但不是采集接口",
         "content_adult": false,
         "item_count_est": 0,
         "sample_titles": []
