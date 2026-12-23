@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23 12:46:38",
+  "timestamp": "2026-12-23 22:19:59",
   "total": 31,
   "data": [
     {
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 210.59,
+        "response_time_ms": 469.48,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 270.27,
+        "response_time_ms": 161.27,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "嗜血法医：杀魔复生第二季",
-          "今天好好吃",
-          "欢乐集结号",
-          "广州风云",
-          "心诉",
-          "雪中悍刀行动画",
-          "夜店小子",
-          "克里夫·布斯的惊险再冒险"
+          "青梅不知竹马意",
+          "女至尊",
+          "派出法庭",
+          "许秘书，心动算违约",
+          "闺女驾到，千禧带爸妈翻盘",
+          "陆总，您的闪婚太太跑路了",
+          "陈冬妹的故事：婆家替我撑腰",
+          "太子跑路，我只好替他君临天下"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 690.81,
+        "response_time_ms": 722.77,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 570.2,
+        "response_time_ms": 716.59,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -214,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 449.9,
+        "response_time_ms": 797.42,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 247.3,
+        "response_time_ms": 610.45,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "12 12 12",
-          "贵族高中：我们之间的鸿沟 第三季",
-          "笑动剧场",
-          "她的私心交易",
-          "心机",
-          "你是我的光",
-          "请再好好活一次",
-          "欢乐集结号"
+          "兽王武神丹帝拜恩",
+          "爸爸，我想告诉你",
+          "新网球王子 U-17世界杯 决赛成员决定战",
+          "扭曲仙境 第二季",
+          "我孩子的恋爱3",
+          "保卫国土",
+          "针线缘",
+          "11点热吵店"
         ]
       },
       "_success_rate": 1.0
@@ -267,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 529.58,
+        "response_time_ms": 262.16,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 240.53,
+        "response_time_ms": 336.49,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "12月22日26-27赛季英超联赛切尔西vs阿斯顿维拉",
-          "12月22日26-27赛季NBA经典赛事NBA精彩直播76人vs黄蜂",
-          "12月22日26-27赛季CBA经典赛事2022-2023赛季第28轮辽粤大战",
-          "12月22日26-27赛季CBA经典赛事2022-2023赛季第13轮辽粤大战",
-          "物理化学：新一代第一季",
-          "12月22日26-27赛季西甲联赛毕尔巴鄂竞vs皇家贝蒂斯技",
-          "克里夫·布斯的惊险再冒险",
-          "心诉"
+          "步步惊心泰国版",
+          "钱塘老娘舅",
+          "筑爱于心",
+          "巴比伦柏林第五季",
+          "朝九晚六",
+          "斯嘉丽小姐探案集第七季",
+          "贵族高中：我们之间的鸿沟第三季",
+          "经验派护士～数字化到底是什么啊"
         ]
       },
       "_success_rate": 1.0
@@ -320,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 234.22,
+        "response_time_ms": 310.08,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 470.35,
+        "response_time_ms": 545.36,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "爱·回家之三代同糖粤语",
-          "妈祖在人间",
-          "心诉",
-          "新聊斋",
-          "雪中悍刀行动漫",
-          "12 12 12",
-          "夜曲2026",
-          "贾斯汀2026"
+          "官宣幼崽反派大佬成了女儿奴第一季",
+          "女帝古穿今：朕只动手不动口第二季",
+          "抽卡剑仙：我一抽就满级第二季",
+          "抽卡剑仙：我一抽就满级",
+          "什么恶毒女配，我只想卷完剧情跑路",
+          "最野救世小队，在线肘击世界123集版",
+          "最野救世小队，在线肘击世界164集版",
+          "最野救世小队，在线肘击世界62集版"
         ]
       },
       "_success_rate": 1.0
@@ -373,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 336.28,
+        "response_time_ms": 235.86,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 29.99,
+        "response_time_ms": 153.41,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "灵境行者",
-          "雪中悍刀行",
-          "克里夫·布斯的惊险再冒险",
-          "121212",
-          "美洲豹日记",
-          "12月22日26-27赛季NBA常规赛开拓者vs篮网",
-          "放弃",
-          "耳畔鬼低语"
+          "步步惊心泰国版",
+          "筑爱于心",
+          "钱塘老娘舅",
+          "巴比伦柏林第五季",
+          "朝九晚六",
+          "斯嘉丽小姐探案集第七季",
+          "贵族高中：我们之间的鸿沟第三季",
+          "被流放的开挂魔术师讴歌随心所欲第二人生"
         ]
       },
       "_success_rate": 1.0
@@ -426,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 123.38,
+        "response_time_ms": 285.76,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 61.16,
+        "response_time_ms": 139.0,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "12月22日26-27赛季英超联赛切尔西vs阿斯顿维拉",
-          "12月22日26-27赛季NBA经典赛事NBA精彩直播76人vs黄蜂",
-          "12月22日26-27赛季CBA经典赛事2022-2023赛季第28轮辽粤大战",
-          "12月22日26-27赛季CBA经典赛事2022-2023赛季第13轮辽粤大战",
-          "12月22日26-27赛季西甲联赛毕尔巴鄂竞vs皇家贝蒂斯技",
-          "物理化学：新一代第一季",
-          "克里夫·布斯的惊险再冒险",
-          "心诉"
+          "步步惊心泰国版",
+          "筑爱于心",
+          "钱塘老娘舅",
+          "巴比伦柏林第五季",
+          "朝九晚六",
+          "斯嘉丽小姐探案集第七季",
+          "贵族高中：我们之间的鸿沟第三季",
+          "被流放的开挂魔术师讴歌随心所欲第二人生"
         ]
       },
       "_success_rate": 1.0
@@ -479,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 559.29,
+        "response_time_ms": 523.23,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 419.29,
+        "response_time_ms": 611.18,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "神体九转我以肉身护剑道",
+          "三体短篇集：平行之境",
+          "红纸伞:渡魂篇",
+          "她是谁2026",
+          "八尾",
           "爱你，千千万万次",
-          "金潮",
-          "晋公的君团",
-          "她的引力",
-          "最后一名：约翰·塔格尔的故事",
-          "她们的罪名",
-          "浪花一朵朵s1-相约后海"
+          "错位归宿",
+          "让我当皇帝替身，我以假乱真",
+          "相亲相错人，我娶了国民女神"
         ]
       },
-      "_success_rate": 0.878
+      "_success_rate": 0.881
     },
     {
       "name": "360",
@@ -532,27 +532,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 116.49,
+        "response_time_ms": 391.07,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 402.28,
+        "response_time_ms": 753.96,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "爱·回家之三代同糖粤语",
-          "妈祖在人间",
-          "新聊斋",
-          "广州风云",
-          "心诉",
-          "克里夫·布斯的惊险再冒险",
-          "灵境行者",
-          "雪中悍刀行"
+          "步步惊心(泰国版)",
+          "拾味人间·烟火见颜",
+          "朝九晚六",
+          "请再好好活一次",
+          "悠长假期",
+          "侦探已死第二季",
+          "一家人走进坏房子",
+          "野兽游戏第三季"
         ]
       },
       "_success_rate": 1.0
@@ -581,30 +581,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 117.34,
+        "response_time_ms": 358.61,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 448.37,
+        "response_time_ms": 611.69,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u7b11\\u52a8\\u5267\\u573a",
-          "\\u6b22\\u4e50\\u96c6\\u7ed3\\u53f7",
-          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u56fd\\u8bed",
-          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u7ca4\\u8bed",
-          "\\u5988\\u7956\\u5728\\u4eba\\u95f4",
-          "\\u65b0\\u804a\\u658b",
-          "\\u653b\\u7565\\u6211\\u7684\\u5973\\u4e0a\\u53f8",
-          "\\u4f60\\u662f\\u6211\\u7684\\u5149"
+          "\\u7238\\u7238\\uff0c\\u6211\\u60f3\\u544a\\u8bc9\\u4f60",
+          "\\u6211\\u5b69\\u5b50\\u7684\\u604b\\u7231\\u7b2c\\u4e09\\u5b63",
+          "\\u9488\\u7ebf\\u7f18",
+          "11\\u70b9\\u70ed\\u5435\\u5e97",
+          "\\u62fe\\u5473\\u4eba\\u95f4\\u00b7\\u70df\\u706b\\u89c1\\u989c",
+          "\\u4f60\\u7684\\u4fdd\\u5b89\\u674e\\u5b9d\\u5b89",
+          "\\u4e1c\\u5f20\\u897f\\u671b\\u7ca4\\u8bed",
+          "\\u7f8e\\u98df\\u65b0\\u95fb\\u62a5\\u9053\\u7ca4\\u8bed"
         ]
       },
-      "_success_rate": 0.9756
+      "_success_rate": 0.9762
     },
     {
       "name": "麒麟资源",
@@ -634,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 119.52,
+        "response_time_ms": 290.53,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 581.56,
+        "response_time_ms": 689.36,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -679,14 +679,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 464.62,
+        "response_time_ms": 414.27,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 352.22,
+        "response_time_ms": 247.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -702,7 +702,7 @@
           "人前死对头，人后季太太"
         ]
       },
-      "_success_rate": 0.9756
+      "_success_rate": 0.9762
     },
     {
       "name": "黑料资源站",
@@ -732,27 +732,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 716.57,
+        "response_time_ms": 791.59,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 685.61,
+        "response_time_ms": 876.08,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "背着老公出来偷吃的少妇尝鲜鲍鱼肉棒两人水火交融客厅激战",
-          "逼逼粉嫩淫骚的美女出租屋体验前男友的鸡巴",
-          "专为女生服务的男钟点工",
-          "被操出白浆男主物理外挂",
-          "北影舞蹈生被包养泄密各种制服诱惑抠逼舌吻内射吞精等视频泄露颜值天花板集浪骚贱于一体撸管必看",
-          "北影舞蹈生被包养泄密各种制服诱惑抠逼舌吻内射吞精等视频泄露颜值天花板",
-          "抄底系列街拍尾随多名苗条高颜质年轻学生美女",
-          "超白嫩萝莉少女自慰高潮"
+          "053025001请把你的鸡巴给我！失意的小胸美女加勒比佐々木かな",
+          "052925001站立背后位选手权夏目凛花1pondo052925001一本道夏目りんか",
+          "被眼镜封印的颜值骚货外表清纯骨",
+          "厕拍精品被丝袜包裹的翘臀微微撅起高清厕所偷拍极致姿势",
+          "厕拍河南某大学城女学生上厕所尿尿被清洁老大爷偷拍",
+          "厕拍精品高清摄像偷拍前后双洞都看的清清楚楚",
+          "被32cm大屌操哭逼都肿了史上最强探花约抖音网红音乐学院大三学生",
+          "奔驰车模黄播大秀各种舔逼69式暴力打桩无套内射"
         ]
       },
       "_success_rate": 1.0
