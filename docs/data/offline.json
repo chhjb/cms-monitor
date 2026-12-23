@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-23 03:44:04",
-  "total": 23,
+  "timestamp": "2026-12-23 12:46:38",
+  "total": 31,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 293.95,
+        "response_time_ms": 210.59,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 261.55,
+        "response_time_ms": 270.27,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "废土黑作坊：从造一级弹开始第二季",
-          "废土黑作坊：从造一级弹开始",
-          "帅府福星小卯卯",
-          "山野杏林，助乡兴家",
-          "山海藏墟，无眼窥天第十季",
-          "小心这个粘人精",
-          "嫌我写歌土，那是你不会唱",
-          "嫁给前男友的大哥"
+          "嗜血法医：杀魔复生第二季",
+          "今天好好吃",
+          "欢乐集结号",
+          "广州风云",
+          "心诉",
+          "雪中悍刀行动画",
+          "夜店小子",
+          "克里夫·布斯的惊险再冒险"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 582.64,
+        "response_time_ms": 690.81,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 586.04,
+        "response_time_ms": 570.2,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -187,6 +187,471 @@
       }
     },
     {
+      "name": "🎬暴风资源",
+      "link": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "api": "https://bfzy2.tv/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_39",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+        "status_code": 500,
+        "response_time_ms": 449.9,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://bfzy2.tv/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 247.3,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "12 12 12",
+          "贵族高中：我们之间的鸿沟 第三季",
+          "笑动剧场",
+          "她的私心交易",
+          "心机",
+          "你是我的光",
+          "请再好好活一次",
+          "欢乐集结号"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "紅牛資源",
+      "link": "https://www.ziyuanzu.com/source/hongniuziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/hongniuziyuan",
+      "api": "http://hongniuzy2.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_44",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
+        "status_code": 500,
+        "response_time_ms": 529.58,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://hongniuzy2.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 240.53,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "12月22日26-27赛季英超联赛切尔西vs阿斯顿维拉",
+          "12月22日26-27赛季NBA经典赛事NBA精彩直播76人vs黄蜂",
+          "12月22日26-27赛季CBA经典赛事2022-2023赛季第28轮辽粤大战",
+          "12月22日26-27赛季CBA经典赛事2022-2023赛季第13轮辽粤大战",
+          "物理化学：新一代第一季",
+          "12月22日26-27赛季西甲联赛毕尔巴鄂竞vs皇家贝蒂斯技",
+          "克里夫·布斯的惊险再冒险",
+          "心诉"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "量子資源",
+      "link": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "api": "http://cj.lziapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_45",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/liangziziyuan",
+        "status_code": 500,
+        "response_time_ms": 234.22,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://cj.lziapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 470.35,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "爱·回家之三代同糖粤语",
+          "妈祖在人间",
+          "心诉",
+          "新聊斋",
+          "雪中悍刀行动漫",
+          "12 12 12",
+          "夜曲2026",
+          "贾斯汀2026"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "金鹰资源",
+      "link": "https://www.ziyuanzu.com/source/jinyingziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/jinyingziyuan",
+      "api": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_46",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
+        "status_code": 500,
+        "response_time_ms": 336.28,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
+        "status_code": 200,
+        "response_time_ms": 29.99,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "灵境行者",
+          "雪中悍刀行",
+          "克里夫·布斯的惊险再冒险",
+          "121212",
+          "美洲豹日记",
+          "12月22日26-27赛季NBA常规赛开拓者vs篮网",
+          "放弃",
+          "耳畔鬼低语"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "光速资源",
+      "link": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_47",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+        "status_code": 500,
+        "response_time_ms": 123.38,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://api.guangsuapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 61.16,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "12月22日26-27赛季英超联赛切尔西vs阿斯顿维拉",
+          "12月22日26-27赛季NBA经典赛事NBA精彩直播76人vs黄蜂",
+          "12月22日26-27赛季CBA经典赛事2022-2023赛季第28轮辽粤大战",
+          "12月22日26-27赛季CBA经典赛事2022-2023赛季第13轮辽粤大战",
+          "12月22日26-27赛季西甲联赛毕尔巴鄂竞vs皇家贝蒂斯技",
+          "物理化学：新一代第一季",
+          "克里夫·布斯的惊险再冒险",
+          "心诉"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "艾旦影视",
+      "link": "https://www.ziyuanzu.com/source/aidanyingshi",
+      "source_url": "https://www.ziyuanzu.com/source/aidanyingshi",
+      "api": "http://lovedan.net/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_48",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/aidanyingshi",
+        "status_code": 500,
+        "response_time_ms": 559.29,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "http://lovedan.net/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 419.29,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "神体九转我以肉身护剑道",
+          "爱你，千千万万次",
+          "金潮",
+          "晋公的君团",
+          "她的引力",
+          "最后一名：约翰·塔格尔的故事",
+          "她们的罪名",
+          "浪花一朵朵s1-相约后海"
+        ]
+      },
+      "_success_rate": 0.878
+    },
+    {
+      "name": "360",
+      "link": "https://www.ziyuanzu.com/source/360",
+      "source_url": "https://www.ziyuanzu.com/source/360",
+      "api": "https://360zy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_49",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/360",
+        "status_code": 500,
+        "response_time_ms": 116.49,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://360zy.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 402.28,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "爱·回家之三代同糖粤语",
+          "妈祖在人间",
+          "新聊斋",
+          "广州风云",
+          "心诉",
+          "克里夫·布斯的惊险再冒险",
+          "灵境行者",
+          "雪中悍刀行"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "优质资源",
+      "link": "https://www.ziyuanzu.com/source/youzhiziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/youzhiziyuan",
+      "api": "https://api.yyzy-tv.vip/inc/apijson.php",
+      "api_type": "provide/vod",
+      "family": "json",
+      "players": [],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_50",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
+        "status_code": 500,
+        "response_time_ms": 117.34,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://api.yyzy-tv.vip/inc/apijson.php",
+        "status_code": 200,
+        "response_time_ms": 448.37,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "\\u7b11\\u52a8\\u5267\\u573a",
+          "\\u6b22\\u4e50\\u96c6\\u7ed3\\u53f7",
+          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u56fd\\u8bed",
+          "\\u8b66\\u662f\\u4e2a\\u5927\\u4f6c\\u7ca4\\u8bed",
+          "\\u5988\\u7956\\u5728\\u4eba\\u95f4",
+          "\\u65b0\\u804a\\u658b",
+          "\\u653b\\u7565\\u6211\\u7684\\u5973\\u4e0a\\u53f8",
+          "\\u4f60\\u662f\\u6211\\u7684\\u5149"
+        ]
+      },
+      "_success_rate": 0.9756
+    },
+    {
+      "name": "麒麟资源",
+      "link": "https://www.ziyuanzu.com/source/qilinziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/qilinziyuan",
+      "api": "https://www.qlys.cc/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_51",
+      "health": {
+        "url": "https://www.ziyuanzu.com/source/qilinziyuan",
+        "status_code": 500,
+        "response_time_ms": 119.52,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://www.qlys.cc/api.php/provide/vod",
+        "status_code": 404,
+        "response_time_ms": 581.56,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "404 Not Found"
+        ]
+      }
+    },
+    {
       "name": "樱花资源站",
       "link": "https://m3u8.apiyhzy.com",
       "source_url": "https://m3u8.apiyhzy.com",
@@ -214,73 +679,30 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 411.35,
+        "response_time_ms": 464.62,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 391.79,
+        "response_time_ms": 352.22,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "心动从乌龙开始",
-          "这一世，钱和老婆我都要",
-          "第二个信号",
-          "池总又在偷听我心里话",
-          "心动不宜公开",
-          "小炮灰有个女主梦",
-          "别惹那个女人，她是仙人下凡",
-          "东院"
+          "心诉",
+          "浪花一朵朵s1 相约后海",
+          "广州风云",
+          "家在澳门2026",
+          "最后一名：约翰·塔格尔的故事",
+          "七班新老师野路子专治不服",
+          "与失忆老公再续初恋",
+          "人前死对头，人后季太太"
         ]
       },
-      "_success_rate": 0.975
-    },
-    {
-      "name": "细胞网资源站",
-      "link": "https://www.xxibaozyw.com",
-      "source_url": "https://www.xxibaozyw.com",
-      "api": "https://www.xxibaozyw.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "API",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "API"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "API_67",
-      "health": {
-        "url": "https://www.xxibaozyw.com",
-        "status_code": null,
-        "response_time_ms": null,
-        "is_alive": false,
-        "error": "Connection Error"
-      },
-      "api_health": {
-        "url": "https://www.xxibaozyw.com/api.php/provide/vod",
-        "status_code": null,
-        "response_time_ms": null,
-        "is_alive": false,
-        "error": "Connection Error",
-        "content_adult": false,
-        "item_count_est": 0,
-        "sample_titles": []
-      }
+      "_success_rate": 0.9756
     },
     {
       "name": "黑料资源站",
@@ -310,27 +732,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 586.57,
+        "response_time_ms": 716.57,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 581.14,
+        "response_time_ms": 685.61,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "052725001灵魂女演员～白皙美腿让人无法抗拒的赛车女王～加勒比佐伯エリ",
-          "052826001吃掉男人！绫波莉绪1pondo052826001一本道綾波リオ",
-          "052725001女优魂拥有令人无法抗拒的白腿的赛车皇后佐伯绘里caribbe一本道筱田凉花",
-          "爆乳双安慰一线天白虎馒头逼发骚自慰喷水床单都湿透了娇喘呻吟",
-          "爆乳音乐老师边唱歌弹钢琴边和学生性爱出门公厕野战为人师表却喜欢对学生下手",
-          "爆乳骚逼足交口爆一起来",
-          "爆乳尤物美女期下海收费操逼道具插穴淫水直流",
-          "爆乳嫩模颜愉角色扮演VR制服诱惑骚舞被玩弄"
+          "背着老公出来偷吃的少妇尝鲜鲍鱼肉棒两人水火交融客厅激战",
+          "逼逼粉嫩淫骚的美女出租屋体验前男友的鸡巴",
+          "专为女生服务的男钟点工",
+          "被操出白浆男主物理外挂",
+          "北影舞蹈生被包养泄密各种制服诱惑抠逼舌吻内射吞精等视频泄露颜值天花板集浪骚贱于一体撸管必看",
+          "北影舞蹈生被包养泄密各种制服诱惑抠逼舌吻内射吞精等视频泄露颜值天花板",
+          "抄底系列街拍尾随多名苗条高颜质年轻学生美女",
+          "超白嫩萝莉少女自慰高潮"
         ]
       },
       "_success_rate": 1.0
