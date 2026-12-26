@@ -1,25 +1,25 @@
 {
-  "timestamp": "2026-12-25 22:14:41",
+  "timestamp": "2026-12-26 03:29:49",
   "overview": {
     "total": 114,
-    "alive": 80,
-    "offline": 34,
-    "onlineRate": 70.2,
-    "apiAlive": 77,
-    "apiOffline": 37,
-    "apiOnlineRate": 67.5
+    "alive": 91,
+    "offline": 23,
+    "onlineRate": 79.8,
+    "apiAlive": 78,
+    "apiOffline": 36,
+    "apiOnlineRate": 68.4
   },
   "responseTime": {
-    "avg": 573.3,
-    "min": 42.79,
-    "max": 3520.92,
-    "median": 445.24
+    "avg": 677.4,
+    "min": 39.81,
+    "max": 3679.89,
+    "median": 582.6
   },
   "apiResponseTime": {
-    "avg": 391.9,
-    "min": 34.89,
-    "max": 1160.78,
-    "median": 253.65
+    "avg": 481.2,
+    "min": 31.74,
+    "max": 2048.0,
+    "median": 333.74
   },
   "ratingDistribution": {
     "4.5-5.0": 0,
