@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28 03:30:33",
+  "timestamp": "2026-12-28 14:55:08",
   "total": 31,
   "data": [
     {
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 310.65,
+        "response_time_ms": 273.43,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 214.56,
+        "response_time_ms": 359.11,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "我家的熊孩子",
-          "八尾",
-          "爱情来了",
-          "魂环",
-          "盲眼驭诡师",
-          "天启之门",
-          "我叫白小飞·黑小飞觉醒",
-          "落座你身旁"
+          "非常律师南田南",
+          "家在澳门2026",
+          "新老娘舅",
+          "人气美食",
+          "狼人魔咒",
+          "心诉",
+          "广州风云",
+          "新聊斋"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 759.0,
+        "response_time_ms": 759.28,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 724.7,
+        "response_time_ms": 783.98,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -214,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 275.56,
+        "response_time_ms": 583.64,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 508.67,
+        "response_time_ms": 599.0,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "温特沃斯：中途之家",
-          "饥饿游戏：收获日出",
-          "北京卫视养生堂",
-          "金牌调解",
-          "这里可是佛罗里达 第三季",
-          "八尾",
-          "盲眼驭诡师",
-          "搜神"
+          "豆腐妈妈",
+          "非常律师南田南",
+          "詹姆士出走料理",
+          "家在澳门",
+          "警是个大佬粤",
+          "警是个大佬国",
+          "你的保安 李宝安",
+          "新老娘舅"
         ]
       },
       "_success_rate": 1.0
@@ -267,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 376.63,
+        "response_time_ms": 458.2,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 301.05,
+        "response_time_ms": 346.19,
         "is_alive": true,
         "error": null,
-        "content_adult": false,
+        "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "神域灾厄：诸厄皆囚",
-          "琥珀之城2033",
-          "高危禁药我却越喝越强",
-          "灵武大陆",
-          "毒医帝妃指南录",
-          "技能无限增幅，爽得我不想当辅助了！动态漫画",
-          "极寒降临：我有空间异能",
-          "乌托的幻境"
+          "有爱我们床上谈",
+          "你最想做的事",
+          "夏日脱逃",
+          "酒后失控的女闺蜜",
+          "第二个信号",
+          "钱塘老娘舅",
+          "我的曼啊：2026圣诞特别篇",
+          "心诉"
         ]
       },
       "_success_rate": 1.0
@@ -320,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 305.52,
+        "response_time_ms": 227.29,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 673.73,
+        "response_time_ms": 568.28,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "Running Man",
-          "全知干预视角",
-          "我家的熊孩子",
-          "不擅交际的未亡人雪女与诅咒戒指",
-          "女友的朋友",
-          "黑暗召唤师在地下恋爱中",
-          "汪汪队立大功第十二季国语",
-          "来自远方"
+          "转生成哥布林有问题吗？",
+          "你好、我是受心上人所托来做恋爱药的魔女。",
+          "闹着玩",
+          "型男大主厨",
+          "警是个大佬粤语",
+          "警是个大佬国语",
+          "爱·回家之三代同糖国语",
+          "爱·回家之三代同糖粤语"
         ]
       },
       "_success_rate": 1.0
@@ -373,27 +373,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 294.6,
+        "response_time_ms": 334.69,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
         "status_code": 200,
-        "response_time_ms": 131.38,
+        "response_time_ms": 92.52,
         "is_alive": true,
         "error": null,
-        "content_adult": true,
+        "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "记得吻过",
-          "告解",
-          "神之珠",
-          "爱的烙印",
-          "小镇魔发师第二季",
-          "拜托了冰箱 第二季",
-          "天赋",
-          "驯养守则"
+          "我的曼啊：2026圣诞特别篇",
+          "吞噬星空",
+          "心诉",
+          "广州风云",
+          "奇妙海豚：我的近距离接触",
+          "微醺大饭店1980s",
+          "钱塘老娘舅",
+          "美顺与长生"
         ]
       },
       "_success_rate": 1.0
@@ -426,14 +426,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 210.02,
+        "response_time_ms": 205.97,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 64.68,
+        "response_time_ms": 126.25,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -479,30 +479,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 179.45,
+        "response_time_ms": 218.65,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 591.93,
+        "response_time_ms": 1038.24,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "山村怪谈",
-          "壁画的秘密",
-          "两个她",
-          "紫色大丽花",
-          "听见你的爱",
-          "帝心难藏",
           "八尾",
-          "金潮"
+          "告解",
+          "记得吻过",
+          "天赋",
+          "神之珠",
+          "小镇魔发师第二季",
+          "爱的烙印",
+          "驯养守则"
         ]
       },
-      "_success_rate": 0.8571
+      "_success_rate": 0.8596
     },
     {
       "name": "360",
@@ -532,27 +532,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 188.14,
+        "response_time_ms": 326.26,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 599.09,
+        "response_time_ms": 502.92,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "爱意散尽，余生自渡    AI",
-          "情深尽空，终是陌路相逢    AI",
-          "乱世封王末世女帝养成指南       漫剧",
-          "寒潭碎雪引惊鸿       漫剧",
-          "发配回乡？我反手戍边盖城墙       漫剧",
-          "五行星的小年糕日记       漫剧",
-          "书院后街摆吃摊，皇帝咋也来排队第一季       漫剧",
-          "军师的掌心药       漫剧"
+          "家在澳门",
+          "警是个大佬粤语",
+          "警是个大佬国语",
+          "爱·回家之三代同糖国语",
+          "爱·回家之三代同糖粤语",
+          "吞噬星空",
+          "妈祖在人间",
+          "广州风云"
         ]
       },
       "_success_rate": 1.0
@@ -581,30 +581,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 242.1,
+        "response_time_ms": 320.5,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 3391.81,
+        "response_time_ms": 664.53,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "2026\\u5e74SBS\\u6b4c\\u8c23\\u5927\\u6218",
-          "\\u6c6a\\u6c6a\\u961f\\u7acb\\u5927\\u529f\\u7b2c\\u5341\\u4e8c\\u5b63",
-          "\\u5929\\u542f\\u4e4b\\u95e8",
-          "\\u6211\\u5bb6\\u7684\\u718a\\u5b69\\u5b50",
-          "\\u9876\\u7ea7\\u5dee\\u8ddd",
-          "\\u5168\\u6c11\\u8be1\\u5f02\\uff1a\\u5f00\\u5c40\\u638c\\u63e1\\u96f6\\u5143\\u8d2d\\u52a8\\u6001\\u6f2b\\u753b",
-          "\\u4e00\\u65a9\\u82cd\\u7a79",
-          "\\u65e0\\u4e0a\\u795e\\u5e1d"
+          "\\u67aa\\u9e23\\u60c5\\u8d77",
+          "\\u7b2c\\u4e8c\\u4e2a\\u4fe1\\u53f7",
+          "\\u8a79\\u59c6\\u58eb\\u51fa\\u8d70\\u6599\\u7406",
+          "\\u8c46\\u8150\\u5988\\u5988",
+          "\\u975e\\u5e38\\u5f8b\\u5e08\\u5357\\u7530\\u5357",
+          "\\u5bb6\\u5728\\u6fb3\\u95e8",
+          "\\u6b22\\u4e50\\u96c6\\u7ed3\\u53f7",
+          "\\u4f60\\u6700\\u60f3\\u505a\\u7684\\u4e8b"
         ]
       },
-      "_success_rate": 0.9821
+      "_success_rate": 0.9825
     },
     {
       "name": "麒麟资源",
@@ -634,14 +634,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 283.62,
+        "response_time_ms": 209.14,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://www.qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 712.99,
+        "response_time_ms": 701.69,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -679,30 +679,30 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 374.95,
+        "response_time_ms": 334.88,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 422.69,
+        "response_time_ms": 327.3,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "一年一度笑声大会",
-          "艾在归途 第2季",
-          "和平精英：加油特种兵",
-          "帝心难藏",
-          "紫色大丽花",
-          "听见你的爱",
-          "两个她",
-          "新聊斋婴宁狐笑倾心"
+          "一把杀猪刀，圆了上学梦",
+          "社恐的我，被迫娶了国民女神",
+          "顾总，您的暗恋已掉马",
+          "回到大婚日，我退婚嫁竹马",
+          "婚书未赴，情自相逢",
+          "川渝辣媳，成了婆家话事人",
+          "火团团之炽焰少年行",
+          "一枕重回十六春"
         ]
       },
-      "_success_rate": 0.9821
+      "_success_rate": 0.9825
     },
     {
       "name": "黑料资源站",
@@ -732,27 +732,27 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 700.89,
+        "response_time_ms": 837.33,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 907.76,
+        "response_time_ms": 1029.16,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
-          "厕拍真实偷窥各种极品入厕尿尿下集",
-          "超重磅黑贞女神有史以来最大尺度完美腰臀比美穴大长腿",
-          "厕所怼屁股偷拍尿尿系列",
-          "超有韵味的极品小少妇开档黑丝自慰抠逼诱惑",
-          "厕拍长白裙女老师偷拍探花李寻欢",
-          "061925001骑乘位时间挑战！堺希美1pondo061925001一本道堺希美",
-          "061825001猫图画书加勒比山岸るな",
-          "成都车展抄底抖音说车博主车展礼仪极品车模大神带你领略高端不一样的风景"
+          "百炼成神-天穹",
+          "百鬼二木家柳翔子中文字幕",
+          "糖糖应届毕业生遭面试官强行插入被操到双腿发软",
+          "糖糖月薪3000的服务员接待醉酒大哥陪睡后少干一年",
+          "糖糖丈夫去世小叔子来参加追悼竟把嫂子扑倒在床上无套内射",
+          "潮喷女神极品女神拿着大黑牛猛玩浪穴高潮喷水猛烈喷射",
+          "骚逼妹妹卫生间露出自拍2",
+          "骚逼被 男友鸡巴操爽了  享受精彩一夜"
         ]
       },
       "_success_rate": 1.0
