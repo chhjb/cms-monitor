@@ -231,6 +231,13 @@ COMMUNITY_FEEDS = [
     "https://gist.githubusercontent.com/GitHubLang/5f7978a2402f8ec95e10529f6c2ab9eb/raw/sources.json",
 ]
 
+# 直播源种子（LibreTV liveSources：M3U 列表）
+EXTRA_LIVE = [
+    {"name": "国内电视 · IPTV-org", "url": "https://iptv-org.github.io/iptv/countries/cn.m3u"},
+    {"name": "港澳台及海外 · YueChan", "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u"},
+    {"name": "IPTV-org 中国大陆", "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u"},
+]
+
 
 def normalize_api(url: str) -> str:
     """统一采集接口 URL，便于去重（协议/www/斜杠/from/at 差异合并）。"""
@@ -290,41 +297,133 @@ def host_key(url: str) -> str:
 
 def fetch_community_sources() -> list[dict]:
     """从公开订阅中提取 MacCMS 风格接口，返回 [{name, api, link}]。"""
+    vod, _lives = fetch_community_catalog()
+    return vod
+
+
+def fetch_community_catalog() -> tuple[list[dict], list[dict]]:
+    """拉取社区订阅：点播接口 + 直播 M3U。"""
     found = {}
+    lives = {}
     for feed in COMMUNITY_FEEDS:
         try:
             resp = http_get(feed, headers={"Accept": "application/json"}, timeout=12, retries=1)
             resp.raise_for_status()
             data = resp.json()
             items = data if isinstance(data, list) else (data.get("sources") or data.get("sites") or [])
-            if not isinstance(items, list):
-                continue
-            for s in items:
-                if not isinstance(s, dict):
-                    continue
-                api = normalize_api(s.get("url") or s.get("api") or "")
-                if not api.startswith("http"):
-                    continue
-                # 只要像采集接口的
-                low = api.lower()
-                if not any(k in low for k in ("provide/vod", "api.php", "apijson", "/inc/api")):
-                    continue
-                name = (s.get("name") or api).strip()
-                # 去掉已有黄绿标注
-                name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", name).strip()
-                link = (s.get("detail") or s.get("link") or "").strip()
-                key = api.lower()
-                if key not in found:
-                    found[key] = {"name": name, "api": api, "link": link}
-            print(f"[INFO] 社区订阅 {feed.split('/')[-1]}: 解析到 {len(items)} 条")
+            if isinstance(items, list):
+                for s in items:
+                    if not isinstance(s, dict):
+                        continue
+                    api = normalize_api(s.get("url") or s.get("api") or "")
+                    if not api.startswith("http"):
+                        continue
+                    low = api.lower()
+                    if not any(k in low for k in ("provide/vod", "api.php", "apijson", "/inc/api")):
+                        continue
+                    name = (s.get("name") or api).strip()
+                    name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", name).strip()
+                    link = (s.get("detail") or s.get("link") or "").strip()
+                    key = api.lower()
+                    if key not in found:
+                        found[key] = {"name": name, "api": api, "link": link}
+            live_items = data.get("liveSources") if isinstance(data, dict) else None
+            if isinstance(live_items, list):
+                for s in live_items:
+                    if not isinstance(s, dict):
+                        continue
+                    url = (s.get("url") or "").strip()
+                    if not url.startswith("http"):
+                        continue
+                    if not any(x in url.lower() for x in (".m3u", "iptv", "live")):
+                        # 仍接受显式 liveSources 条目
+                        pass
+                    name = (s.get("name") or url).strip()
+                    key = url.split("?")[0].rstrip("/").lower()
+                    if key not in lives:
+                        lives[key] = {"name": name, "url": url}
+            print(f"[INFO] 社区订阅 {feed.split('/')[-1]}: 点播候选 {len(items) if isinstance(items, list) else 0}, 直播 {len(live_items or [])}")
         except Exception as e:
             print(f"[WARN] 社区订阅拉取失败 {feed}: {e}")
-    print(f"[INFO] 社区公开源去重后 {len(found)} 个接口")
-    return list(found.values())
+    print(f"[INFO] 社区公开源去重后 点播 {len(found)} / 直播 {len(lives)}")
+    return list(found.values()), list(lives.values())
+
+
+def probe_live_m3u(url: str) -> dict:
+    """轻量探测 M3U：能拉到 #EXTM3U 即视为可用。"""
+    result = {"url": url or "", "is_alive": False, "response_time_ms": None, "error": None, "channels_est": 0}
+    if not (url or "").startswith("http"):
+        result["error"] = "No URL"
+        return result
+    try:
+        start = time.time()
+        resp = http_get(url, timeout=12, stream=True, retries=1)
+        chunks = []
+        size = 0
+        for chunk in resp.iter_content(2048):
+            if not chunk:
+                continue
+            chunks.append(chunk)
+            size += len(chunk)
+            if size >= 16000:
+                break
+        text = b"".join(chunks).decode("utf-8", "replace")
+        result["response_time_ms"] = round((time.time() - start) * 1000, 2)
+        result["status_code"] = resp.status_code
+        if resp.status_code >= 400:
+            result["error"] = f"HTTP {resp.status_code}"
+            return result
+        if "#EXTM3U" in text or "#EXTINF" in text:
+            result["is_alive"] = True
+            result["channels_est"] = text.count("#EXTINF")
+        else:
+            result["error"] = "not-m3u"
+    except Exception as e:
+        result["error"] = str(e)[:120]
+    return result
+
+
+def collect_live_sources() -> list[dict]:
+    """种子 + 社区直播，探测后返回可用 liveSources。"""
+    pool = {}
+    for item in EXTRA_LIVE:
+        url = (item.get("url") or "").strip()
+        if url.startswith("http"):
+            pool[url.split("?")[0].rstrip("/").lower()] = {"name": item.get("name") or url, "url": url}
+    try:
+        _vod, lives = fetch_community_catalog()
+        for item in lives:
+            url = (item.get("url") or "").strip()
+            if url.startswith("http"):
+                key = url.split("?")[0].rstrip("/").lower()
+                if key not in pool:
+                    pool[key] = item
+    except Exception as e:
+        print(f"[WARN] 社区直播合并失败: {e}")
+
+    alive = []
+    print(f"[INFO] 直播候选 {len(pool)}，开始探测…")
+    for item in pool.values():
+        h = probe_live_m3u(item["url"])
+        status = "可用" if h.get("is_alive") else f"不可用({h.get('error')})"
+        print(f"  [live] {item.get('name')}: {status}")
+        if h.get("is_alive"):
+            alive.append({
+                "name": item.get("name") or item["url"],
+                "url": item["url"],
+                "_latency": float(h.get("response_time_ms") or 99999),
+                "_channels": int(h.get("channels_est") or 0),
+            })
+    alive.sort(key=lambda x: (x["_latency"], -x["_channels"]))
+    for a in alive:
+        a.pop("_latency", None)
+        a.pop("_channels", None)
+    print(f"[INFO] 直播可用 {len(alive)}")
+    return alive
 
 
 
-def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str = "docs/data"):
+def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str = "docs/data", live_list: list | None = None):
     """根据在线/接口可用的资源站生成主流播放器订阅文件。
 
     输出:
@@ -444,12 +543,15 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             n = 0
         print(f"[INFO] 已生成订阅: {filename} ({n} 条)")
 
+    live_list = live_list or []
+
     # LibreTV 完整
     _write("libretv-sources.json", {
         "name": "在线可用源",
         "version": 2,
         "updated": timestamp,
         "sources": sources,
+        "liveSources": live_list,
     })
 
     # 净版
@@ -459,6 +561,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "version": 2,
         "updated": timestamp,
         "sources": clean,
+        "liveSources": live_list,
     })
 
     # TVBox 完整
@@ -476,9 +579,11 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             for i, s in enumerate(src_list)
         ]
 
+    tv_lives = [{"name": x["name"], "url": x["url"], "type": 0} for x in live_list]
+
     _write("tvbox-sites.json", {
         "sites": to_tvbox(sources),
-        "lives": [],
+        "lives": tv_lives,
         "parses": [],
         "flags": [],
         "ijk": [],
@@ -488,7 +593,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     # TVBox 净版
     _write("tvbox-sites-clean.json", {
         "sites": to_tvbox(clean, prefix="zyc"),
-        "lives": [],
+        "lives": tv_lives,
         "parses": [],
         "flags": [],
         "ijk": [],
@@ -504,6 +609,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "total": len(sources),
         "clean": len(clean),
         "adult": len(sources) - len(clean),
+        "live": len(live_list),
         "feeds": {
             "libretv": "data/libretv-sources.json",
             "libretv_clean": "data/libretv-sources-clean.json",
@@ -1379,16 +1485,27 @@ def main():
             with open(old_path, "r", encoding="utf-8") as f:
                 old_obj = json.load(f)
             old_sub = old_obj.get("sources") or []
+        live_list = []
+        try:
+            live_list = collect_live_sources()
+        except Exception as le:
+            print(f"[WARN] 直播源收集失败: {le}")
         if should_replace_sources(playable_list, old_sub):
-            generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
+            generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data", live_list=live_list)
         else:
             print(
-                f"[WARN] 跳过订阅写回：新可用 {len(playable_list)} 相对旧订阅 {len(old_sub)} 过少，"
-                "保留上一轮订阅文件"
+                f"[WARN] 跳过点播订阅写回：新可用 {len(playable_list)} 相对旧订阅 {len(old_sub)} 过少，"
+                "保留上一轮点播；仍更新直播"
             )
+            # 点播保留时仍刷新 liveSources（若文件存在则合并写入较复杂，直接尝试全量生成更稳）
+            generate_subscription_feeds(playable_list if playable_list else old_sub, timestamp, data_dir="docs/data", live_list=live_list)
     except Exception as e:
         print(f"[WARN] 订阅写回保护异常，仍尝试生成: {e}")
-        generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
+        try:
+            live_list = collect_live_sources()
+        except Exception:
+            live_list = []
+        generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data", live_list=live_list)
 
     save_json({
         "timestamp": timestamp,
