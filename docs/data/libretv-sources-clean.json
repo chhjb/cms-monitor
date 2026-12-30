@@ -1,32 +1,30 @@
 {
   "name": "净版可用源",
   "version": 2,
-  "updated": "2026-12-30 15:50:37",
+  "updated": "2026-12-30 15:57:06",
   "sources": [
-    {
-      "name": "🎬电影天堂【绿】",
-      "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
-      "detail": "http://caiji.dyttzyapi.com",
-      "isAdult": false,
-      "_latency": 24.39,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "影视 | 非凡[直连]【绿】",
-      "url": "http://ffzy.tv/api.php/provide/vod",
-      "detail": "",
-      "isAdult": false,
-      "_latency": 38.24,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
     {
       "name": "U酷资源备用【绿】",
       "url": "https://api.ukuapi88.com/api.php/provide/vod",
       "detail": "https://api.ukuapi88.com",
       "isAdult": false,
-      "_latency": 39.85,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "_latency": 56.27,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "🎬电影天堂【绿】",
+      "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "detail": "http://caiji.dyttzyapi.com",
+      "isAdult": false,
+      "tags": [
+        "movie"
+      ],
+      "_latency": 59.29,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -35,25 +33,11 @@
       "url": "https://api.ukuapi.com/api.php/provide/vod",
       "detail": "https://api.ukuapi.com",
       "isAdult": false,
-      "_latency": 56.86,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "🎬无广1线 (非凡)【绿】",
-      "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod",
-      "detail": "https://yonghu.ffzyapi8.com",
-      "isAdult": false,
-      "_latency": 74.73,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "🎬魔都动漫【绿】",
-      "url": "https://caiji.moduapi.cc/api.php/provide/vod",
-      "detail": "https://caiji.moduapi.cc",
-      "isAdult": false,
-      "_latency": 81.64,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "_latency": 69.43,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -62,16 +46,34 @@
       "url": "https://ikunzyapi.com/api.php/provide/vod",
       "detail": "https://ikunzyapi.com",
       "isAdult": false,
-      "_latency": 100.57,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 84.2,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
     {
-      "name": "牛牛资源【绿】",
-      "url": "https://api.niuniuzy.me/api.php/provide/vod",
-      "detail": "https://api.niuniuzy.me",
+      "name": "最大资源备用【绿】",
+      "url": "https://zuidazy.me/api.php/provide/vod",
+      "detail": "https://zuidazy.me",
       "isAdult": false,
-      "_latency": 131.7,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 103.89,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "影视 | 非凡[直连]【绿】",
+      "url": "http://ffzy.tv/api.php/provide/vod",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 126.43,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -80,106 +82,22 @@
       "url": "https://tyyszyapi.com/api.php/provide/vod",
       "detail": "https://tyyszyapi.com",
       "isAdult": false,
-      "_latency": 143.51,
+      "tags": [
+        "anime"
+      ],
+      "_latency": 142.63,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
     {
-      "name": "闪电资源【绿】",
-      "url": "http://sdzyapi.com/api.php/provide/vod",
-      "detail": "",
+      "name": "牛牛资源【绿】",
+      "url": "https://api.niuniuzy.me/api.php/provide/vod",
+      "detail": "https://api.niuniuzy.me",
       "isAdult": false,
-      "_latency": 147.4,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "🎬360 资源【绿】",
-      "url": "https://360zyzz.com/api.php/provide/vod",
-      "detail": "https://360zy.com",
-      "isAdult": false,
-      "_latency": 190.78,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "优质资源【绿】",
-      "url": "https://api.yzzy-api.com/inc/api_mac10.php",
-      "detail": "https://api.yzzy-api.com",
-      "isAdult": false,
-      "_latency": 210.59,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "itv_04【绿】",
-      "url": "https://lzizy8.com/api.php/provide/vod",
-      "detail": "",
-      "isAdult": false,
-      "_latency": 331.77,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "量子資源【绿】",
-      "url": "http://cj.lziapi.com/api.php/provide/vod",
-      "detail": "https://www.ziyuanzu.com/source/liangziziyuan",
-      "isAdult": false,
-      "_latency": 369.63,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "🎬暴风资源【绿】",
-      "url": "https://bfzy2.tv/api.php/provide/vod",
-      "detail": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-      "isAdult": false,
-      "_latency": 383.79,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "🎬暴风资源【绿】",
-      "url": "https://bfzyapi.com/api.php/provide/vod",
-      "detail": "https://bfzy.tv",
-      "isAdult": false,
-      "_latency": 406.75,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "麻花资源【绿】",
-      "url": "https://api.1080zyku.com/inc/api_mac10.php",
-      "detail": "",
-      "isAdult": false,
-      "_latency": 410.67,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "非凡资源备用【绿】",
-      "url": "https://api.ffzyapi.com/api.php/provide/vod",
-      "detail": "https://api.ffzyapi.com",
-      "isAdult": false,
-      "_latency": 522.69,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "360资源【绿】",
-      "url": "https://360zy.com/api.php/seaxml/vod",
-      "detail": "",
-      "isAdult": false,
-      "_latency": 623.11,
-      "_rating": 0.0,
-      "_success_rate": 1.0
-    },
-    {
-      "name": "非凡资源【绿】",
-      "url": "https://cj.ffzyapi.com/api.php/provide/vod",
-      "detail": "https://cj.ffzyapi.com",
-      "isAdult": false,
-      "_latency": 641.74,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 151.52,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -188,16 +106,118 @@
       "url": "https://ffzy5.tv/api.php/provide/vod",
       "detail": "https://ffzy5.tv",
       "isAdult": false,
-      "_latency": 666.21,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 186.26,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
     {
-      "name": "茅台资源【绿】",
-      "url": "https://caiji.maotaizy.cc/api.php/provide/vod",
-      "detail": "https://caiji.maotaizy.cc",
+      "name": "优质资源【绿】",
+      "url": "https://api.yzzy-api.com/inc/api_mac10.php",
+      "detail": "https://api.yzzy-api.com",
       "isAdult": false,
-      "_latency": 873.52,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 198.5,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "闪电资源【绿】",
+      "url": "http://sdzyapi.com/api.php/provide/vod",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 212.58,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "优质资源【绿】",
+      "url": "https://api.yyzy-tv.vip/inc/api_mac10.php",
+      "detail": "https://api.yyzy-tv.vip",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 240.17,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "🎬360 资源【绿】",
+      "url": "https://360zyzz.com/api.php/provide/vod",
+      "detail": "https://360zy.com",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 266.44,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "🎬暴风资源【绿】",
+      "url": "https://bfzy2.tv/api.php/provide/vod",
+      "detail": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 282.81,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "360资源【绿】",
+      "url": "https://360zy.com/api.php/seaxml/vod",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 334.16,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "🎬暴风资源【绿】",
+      "url": "https://bfzyapi.com/api.php/provide/vod",
+      "detail": "https://bfzy.tv",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 419.31,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "非凡资源备用【绿】",
+      "url": "https://api.ffzyapi.com/api.php/provide/vod",
+      "detail": "https://api.ffzyapi.com",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 456.98,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "非凡资源【绿】",
+      "url": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "detail": "https://cj.ffzyapi.com",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 465.04,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -206,25 +226,59 @@
       "url": "https://api.juliang.live/api/provide/vod",
       "detail": "https://api.juliang.live",
       "isAdult": false,
-      "_latency": 888.39,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "_latency": 524.5,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
     {
-      "name": "itv_09【绿】",
-      "url": "https://dd.jzcbed.xyz/api.php/provide/vod",
-      "detail": "",
+      "name": "量子资源【绿】",
+      "url": "https://cj.lziapi.com/api.php/provide/vod",
+      "detail": "https://cj.lziapi.com",
       "isAdult": false,
-      "_latency": 987.4,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 567.39,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
     {
-      "name": "itv_08【绿】",
-      "url": "http://dyttzy5.tv/api.php/provide/vod",
+      "name": "🎬无广1线 (非凡)【绿】",
+      "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod",
+      "detail": "https://yonghu.ffzyapi8.com",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 692.54,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "🎬魔都动漫【绿】",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "detail": "https://caiji.moduapi.cc",
+      "isAdult": false,
+      "tags": [
+        "anime"
+      ],
+      "_latency": 708.05,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "itv_04【绿】",
+      "url": "https://lzizy8.com/api.php/provide/vod",
       "detail": "",
       "isAdult": false,
-      "_latency": 1026.62,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 869.36,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -233,7 +287,58 @@
       "url": "http://caiji.jjzyapi.com/api.php/provide/vod",
       "detail": "",
       "isAdult": false,
-      "_latency": 1115.84,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 916.81,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "itv_09【绿】",
+      "url": "https://dd.jzcbed.xyz/api.php/provide/vod",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "short"
+      ],
+      "_latency": 1046.21,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "麻花资源【绿】",
+      "url": "https://api.1080zyku.com/inc/api_mac10.php",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 1107.3,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "itv_08【绿】",
+      "url": "http://dyttzy5.tv/api.php/provide/vod",
+      "detail": "",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 1133.6,
+      "_rating": 0.0,
+      "_success_rate": 1.0
+    },
+    {
+      "name": "茅台资源【绿】",
+      "url": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "detail": "https://caiji.maotaizy.cc",
+      "isAdult": false,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 1180.83,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -242,7 +347,10 @@
       "url": "https://mtzy5.com/api.php/provide/vod",
       "detail": "https://mtzy5.com",
       "isAdult": false,
-      "_latency": 1359.23,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 1227.92,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -251,7 +359,10 @@
       "url": "https://api.zeqaht.com/api.php/provide/vod",
       "detail": "",
       "isAdult": false,
-      "_latency": 2008.99,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 2153.85,
       "_rating": 0.0,
       "_success_rate": 1.0
     },
@@ -260,81 +371,84 @@
       "url": "https://cj.yayazy.net/api.php/provide/vod",
       "detail": "https://cj.yayazy.net",
       "isAdult": false,
-      "_latency": 102.47,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 140.25,
       "_rating": 0.0,
-      "_success_rate": 0.9853
+      "_success_rate": 0.9855
     },
     {
       "name": "樱花资源站【绿】",
       "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "detail": "https://m3u8.apiyhzy.com",
       "isAdult": false,
-      "_latency": 237.27,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 246.24,
       "_rating": 0.0,
-      "_success_rate": 0.9853
+      "_success_rate": 0.9855
     },
     {
       "name": "量子资源备用【绿】",
       "url": "https://cj.lzcaiji.com/api.php/provide/vod",
       "detail": "https://cj.lzcaiji.com",
       "isAdult": false,
-      "_latency": 597.26,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 555.34,
       "_rating": 0.0,
-      "_success_rate": 0.9853
+      "_success_rate": 0.9855
     },
     {
       "name": "如意资源【绿】",
       "url": "https://cj.rycjapi.com/api.php/provide/vod",
       "detail": "https://cj.rycjapi.com",
       "isAdult": false,
-      "_latency": 847.34,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 852.69,
       "_rating": 0.0,
-      "_success_rate": 0.9853
+      "_success_rate": 0.9855
     },
     {
       "name": "🎬-爱奇艺-【绿】",
       "url": "https://iqiyizyapi.com/api.php/provide/vod",
       "detail": "https://iqiyizyapi.com",
       "isAdult": false,
-      "_latency": 1371.35,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 1228.43,
       "_rating": 0.0,
-      "_success_rate": 0.9853
-    },
-    {
-      "name": "优质资源【绿】",
-      "url": "https://api.yyzy-tv.vip/inc/apijson.php",
-      "detail": "https://www.ziyuanzu.com/source/youzhiziyuan",
-      "isAdult": false,
-      "_latency": 1865.53,
-      "_rating": 0.0,
-      "_success_rate": 0.9853
+      "_success_rate": 0.9855
     },
     {
       "name": "最大资源【绿】",
       "url": "https://api.zuidapi.com/api.php/provide/vod",
       "detail": "https://api.zuidapi.com",
       "isAdult": false,
-      "_latency": 17.96,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 16.36,
       "_rating": 0.0,
-      "_success_rate": 0.9706
-    },
-    {
-      "name": "最大资源备用【绿】",
-      "url": "http://zuidazy.me/api.php/provide/vod",
-      "detail": "http://zuidazy.me",
-      "isAdult": false,
-      "_latency": 75.08,
-      "_rating": 0.0,
-      "_success_rate": 0.9706
+      "_success_rate": 0.971
     },
     {
       "name": "百度资源【绿】",
       "url": "https://api.apibdzy.com/api.php/provide/vod",
       "detail": "https://api.apibdzy.com",
       "isAdult": false,
-      "_latency": 137.01,
+      "tags": [
+        "vod"
+      ],
+      "_latency": 121.37,
       "_rating": 0.0,
-      "_success_rate": 0.9265
+      "_success_rate": 0.9275
     }
   ],
   "liveSources": [
@@ -347,21 +461,21 @@
       "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u"
     },
     {
+      "name": "IPTV-ORG 新闻台",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u"
+    },
+    {
       "name": "IPTV-ORG 中文台",
       "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
-      "name": "IPTV-ORG 全球台",
+      "name": "IPTV-org Global",
       "url": "https://iptv-org.github.io/iptv/index.m3u"
     },
     {
-      "name": "国内电视 · IPTV-org",
-      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u"
-    },
-    {
-      "name": "IPTV-ORG 新闻台",
-      "url": "https://iptv-org.github.io/iptv/categories/news.m3u"
+      "name": "中国大陆 · fanmingming",
+      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u"
     },
     {
       "name": "国产直播 (xykt)",
@@ -371,6 +485,10 @@
       "name": "聚合全部",
       "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
       "epg": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/epg/e.xml"
+    },
+    {
+      "name": "EPG demo",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u"
     }
   ]
 }
