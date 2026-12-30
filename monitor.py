@@ -207,6 +207,13 @@ EXTRA_SOURCES = [
     {"name": "如意资源", "api": "https://cj.rycjapi.com/api.php/provide/vod", "link": "https://cj.rycjapi.com"},
     {"name": "飘零资源", "api": "https://p2100.net/api.php/provide/vod", "link": "https://p2100.net"},
     {"name": "豪华资源备用", "api": "https://hhzyapi.com/api.php/provide/vod", "link": "https://hhzyapi.com"},
+    {"name": "暴风资源", "api": "https://bfzyapi.com/api.php/provide/vod", "link": "https://bfzyapi.com"},
+    {"name": "优质资源", "api": "https://api.yzzy-api.com/inc/api_mac10.php", "link": "https://api.yzzy-api.com"},
+    {"name": "金鹰资源标准", "api": "https://jyzyapi.com/api.php/provide/vod", "link": "https://jyzyapi.com"},
+    {"name": "卧龙资源采集", "api": "https://collect.wolongzyw.com/api.php/provide/vod", "link": "https://collect.wolongzyw.com"},
+    {"name": "樱花资源", "api": "https://m3u8.apiyhzy.com/api.php/provide/vod", "link": "https://m3u8.apiyhzy.com"},
+    {"name": "360资源", "api": "https://360zy.com/api.php/provide/vod", "link": "https://360zy.com"},
+    {"name": "非凡官方", "api": "https://www.ffzy.tv/api.php/provide/vod", "link": "https://www.ffzy.tv"},
 ]
 
 
@@ -216,23 +223,69 @@ EXTRA_SOURCES = [
 # 社区公开订阅（自动发现：拉取后提取 provide/vod 接口，去重合并）
 COMMUNITY_FEEDS = [
     "https://raw.githubusercontent.com/haojun19980728-prog/libretv-source-list/main/libretv-sources.json",
+    "https://cdn.jsdelivr.net/gh/haojun19980728-prog/libretv-source-list@main/libretv-sources.json",
     "https://raw.githubusercontent.com/ljfbin2/tv-sources/main/sources.json",
+    "https://cdn.jsdelivr.net/gh/ljfbin2/tv-sources@main/sources.json",
+    "https://raw.githubusercontent.com/Y-Z-Z-BEST/libretv-sources/main/sources-1.json",
+    "https://cdn.jsdelivr.net/gh/Y-Z-Z-BEST/libretv-sources@main/sources-1.json",
     "https://gist.githubusercontent.com/GitHubLang/5f7978a2402f8ec95e10529f6c2ab9eb/raw/sources.json",
 ]
 
 
 def normalize_api(url: str) -> str:
-    """统一采集接口 URL，便于去重。"""
+    """统一采集接口 URL，便于去重（协议/www/斜杠/from/at 差异合并）。"""
     if not url:
         return ""
     u = url.strip()
-    # 去掉末尾斜杠和常见无用后缀
+    if "?" in u:
+        u = u.split("?", 1)[0]
+    if "#" in u:
+        u = u.split("#", 1)[0]
     u = u.rstrip("/")
-    for suffix in ("/at/json", "/at/xml", "/from/lzm3u8", "/from/ffm3u8", "/from/hnm3u8", "/from/gsm3u8"):
-        if u.lower().endswith(suffix):
-            u = u[: -len(suffix)]
-            break
+    low = u.lower()
+    changed = True
+    while changed:
+        changed = False
+        for suffix in (
+            "/at/json", "/at/xml",
+            "/from/lzm3u8", "/from/ffm3u8", "/from/hnm3u8", "/from/gsm3u8",
+            "/from/jinyingm3u8", "/from/snm3u8", "/from/bjm3u8", "/from/wjm3u8",
+            "/from/ukm3u8", "/from/dbm3u8", "/from/mtm3u8",
+        ):
+            if low.endswith(suffix):
+                u = u[: -len(suffix)].rstrip("/")
+                low = u.lower()
+                changed = True
+                break
+    try:
+        from urllib.parse import urlsplit, urlunsplit
+        parts = urlsplit(u)
+        host = (parts.hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        netloc = host
+        if parts.port and parts.port not in (80, 443):
+            netloc = f"{host}:{parts.port}"
+        scheme = (parts.scheme or "https").lower()
+        if scheme not in ("http", "https"):
+            scheme = "https"
+        path = (parts.path or "").rstrip("/")
+        u = urlunsplit((scheme, netloc, path, "", ""))
+    except Exception:
+        pass
     return u.rstrip("/")
+
+
+def host_key(url: str) -> str:
+    """同站多镜像去重用的主机键。"""
+    try:
+        from urllib.parse import urlsplit
+        h = (urlsplit(url).hostname or "").lower()
+        if h.startswith("www."):
+            h = h[4:]
+        return h
+    except Exception:
+        return ""
 
 
 def fetch_community_sources() -> list[dict]:
@@ -240,7 +293,7 @@ def fetch_community_sources() -> list[dict]:
     found = {}
     for feed in COMMUNITY_FEEDS:
         try:
-            resp = requests.get(feed, headers={**HEADERS, "Accept": "application/json"}, timeout=12)
+            resp = http_get(feed, headers={"Accept": "application/json"}, timeout=12, retries=1)
             resp.raise_for_status()
             data = resp.json()
             items = data if isinstance(data, list) else (data.get("sources") or data.get("sites") or [])
@@ -355,6 +408,15 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "_rating": rating_f,
             "_success_rate": success_rate,
         })
+
+    # 同主机只留延迟最低的一条（减少金鹰/光速多镜像刷屏）
+    by_host = {}
+    for s in sources:
+        hk = host_key(s.get("url") or "") or (s.get("url") or "").lower()
+        prev = by_host.get(hk)
+        if prev is None or s["_latency"] < prev["_latency"]:
+            by_host[hk] = s
+    sources = list(by_host.values())
 
     # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
     sources.sort(key=lambda s: (1 if s["isAdult"] else 0, -s["_success_rate"], s["_latency"], -s["_rating"]))
@@ -1137,9 +1199,15 @@ def main():
             seen[key] = r
         else:
             existing = seen[key]
-            if as_number(r.get("rating")) > as_number(existing.get("rating")):
-                seen[key] = r
-            elif r.get("status") == "ok" and existing.get("status") != "ok":
+            def _pick_score(item):
+                api = (item.get("api") or "")
+                return (
+                    as_number(item.get("rating")),
+                    1 if item.get("status") == "ok" else 0,
+                    1 if api.startswith("https://") else 0,
+                    -len(api),
+                )
+            if _pick_score(r) > _pick_score(existing):
                 seen[key] = r
     api_resources = list(seen.values())
     print(f"[INFO] 按接口去重后 {len(api_resources)} 个")
