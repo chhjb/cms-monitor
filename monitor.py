@@ -10,6 +10,8 @@ import time
 from datetime import datetime
 from urllib.parse import urljoin
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
 import requests
 
 try:
@@ -565,26 +567,31 @@ def collect_live_sources() -> list[dict]:
     except Exception as e:
         print(f"[WARN] 社区直播合并失败: {e}")
 
+    candidates = list(pool.values())
     alive = []
-    print(f"[INFO] 直播候选 {len(pool)}，开始探测…")
-    for item in pool.values():
-        h = probe_live_m3u(item["url"])
-        status = "可用" if h.get("is_alive") else f"不可用({h.get('error')})"
-        print(f"  [live] {item.get('name')}: {status}")
-        if h.get("is_alive"):
-            entry = {
-                "name": item.get("name") or item["url"],
-                "url": item["url"],
-                "_latency": float(h.get("response_time_ms") or 99999),
-                "_channels": int(h.get("channels_est") or 0),
-            }
-            if item.get("epg"):
-                entry["epg"] = item["epg"]
-            alive.append(entry)
-    alive.sort(key=lambda x: (x["_latency"], -x["_channels"]))
-    for a in alive:
-        a.pop("_latency", None)
-        a.pop("_channels", None)
+    print(f"[INFO] 直播候选 {len(candidates)}，并发探测…")
+    workers = min(8, max(2, len(candidates) or 2))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(probe_live_m3u, it["url"]): it for it in candidates}
+        for fut in as_completed(futs):
+            it = futs[fut]
+            try:
+                h = fut.result()
+            except Exception as e:
+                h = {"is_alive": False, "error": str(e)[:80], "response_time_ms": None, "channels_est": 0}
+            status = "可用" if h.get("is_alive") else f"不可用({h.get('error')})"
+            print(f"  [live] {it.get('name')}: {status}")
+            if h.get("is_alive"):
+                entry = {
+                    "name": it.get("name") or it["url"],
+                    "url": it["url"],
+                    "latency_ms": float(h.get("response_time_ms") or 99999),
+                    "channels_est": int(h.get("channels_est") or 0),
+                }
+                if it.get("epg"):
+                    entry["epg"] = it["epg"]
+                alive.append(entry)
+    alive.sort(key=lambda x: (x.get("latency_ms") or 99999, -(x.get("channels_est") or 0)))
     print(f"[INFO] 直播可用 {len(alive)}")
     return alive
 
@@ -613,6 +620,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "搜av", "白嫖", "美少女", "香x", "香X", "水机", "老色", "精品x",
         "精品X", "细胞", "鲨鱼", "桃花", "玉兔", "森林", "百花", "乐播",
         "奥斯卡", "奶香", "辣椒", "黑料", "色猫", "黄av", "大x", "jkun",
+        "黄果", "禁果", "野果", "jp98", "AI短剧", "ai短剧",
     }
 
     sources = []
@@ -797,11 +805,33 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "lives": live_list or [],
     }
     _write("endpoints.json", core_doc)
-    clean_eps = [e for e in endpoints if not e["adult"]]
+    # 按标签切片，方便壳子只订短剧/成人/净版
+    short_eps = [e for e in endpoints if "short" in (e.get("tags") or [])]
+    adult_eps = [e for e in endpoints if e.get("adult")]
+    clean_eps = [e for e in endpoints if not e.get("adult")]
+    _write("endpoints-short.json", {
+        "schema": "cms-monitor.endpoints.v1.1",
+        "kind": "short",
+        "updatedAt": timestamp,
+        "count": len(short_eps),
+        "endpoints": short_eps,
+        "lives": core_doc.get("lives") or [],
+    })
+    _write("endpoints-adult.json", {
+        "schema": "cms-monitor.endpoints.v1.1",
+        "kind": "adult",
+        "updatedAt": timestamp,
+        "count": len(adult_eps),
+        "endpoints": adult_eps,
+        "lives": [],
+    })
     _write("endpoints-clean.json", {
-        **core_doc,
+        "schema": "cms-monitor.endpoints.v1.1",
+        "kind": "clean",
+        "updatedAt": timestamp,
         "count": len(clean_eps),
         "endpoints": clean_eps,
+        "lives": core_doc.get("lives") or [],
     })
 
     # 清理排序用内部字段（endpoints 已拷贝数值）
@@ -826,6 +856,8 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "feeds": {
             "endpoints": "data/endpoints.json",
             "endpoints_clean": "data/endpoints-clean.json",
+            "endpoints_short": "data/endpoints-short.json",
+            "endpoints_adult": "data/endpoints-adult.json",
             "array": "data/sources-array.json",
             "libretv": "data/libretv-sources.json",
             "libretv_clean": "data/libretv-sources-clean.json",
@@ -1906,6 +1938,10 @@ def main():
     print(f"  docs/data/tvbox-sites-clean.json     - TVBox 净版订阅")
     print(f"  docs/data/sources-array.json         - 纯数组订阅")
     print(f"  docs/data/subscription-meta.json     - 订阅元信息")
+    print(f"  docs/data/endpoints.json              - 通用 endpoints")
+    print(f"  docs/data/endpoints-short.json        - 短剧标签切片")
+    print(f"  docs/data/endpoints-clean.json        - 净版 endpoints")
+    print(f"  docs/data/endpoints-adult.json        - 成人 endpoints")
     print("=" * 50)
 
 
