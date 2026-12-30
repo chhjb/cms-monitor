@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30 14:26:49",
-  "total": 114,
+  "updated": "2026-12-30 14:40:10",
+  "total": 141,
   "sources": [
     {
       "name": "量子资源",
@@ -40,7 +40,7 @@
     },
     {
       "name": "红牛资源",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "api": "https://hongniuzy2.com/api.php/provide/vod",
       "link": "https://www.hongniuzy2.com",
       "source": "extra"
     },
@@ -82,7 +82,7 @@
     },
     {
       "name": "魔都资源",
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "api": "https://mdzyapi.com/api.php/provide/vod",
       "link": "https://www.mdzyapi.com",
       "source": "extra"
     },
@@ -118,7 +118,7 @@
     },
     {
       "name": "虎牙资源",
-      "api": "https://www.huyaapi.com/api.php/provide/vod",
+      "api": "https://huyaapi.com/api.php/provide/vod",
       "link": "https://www.huyaapi.com",
       "source": "extra"
     },
@@ -256,14 +256,8 @@
     },
     {
       "name": "🎬百度云zy",
-      "api": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
+      "api": "https://pz.v88.qzz.io",
       "link": "https://bdzy1.com",
-      "source": "community"
-    },
-    {
-      "name": "🎬艾旦影视",
-      "api": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod",
-      "link": "https://lovedan.net",
       "source": "community"
     },
     {
@@ -280,7 +274,7 @@
     },
     {
       "name": "金鹰资源",
-      "api": "http://jyzyapi.com/provide/vod/from/jinyingm3u8",
+      "api": "http://jyzyapi.com/provide/vod",
       "link": "https://www.ziyuanzu.com/source/jinyingziyuan",
       "source": "community"
     },
@@ -310,7 +304,7 @@
     },
     {
       "name": "麒麟资源",
-      "api": "https://www.qlys.cc/api.php/provide/vod",
+      "api": "https://qlys.cc/api.php/provide/vod",
       "link": "https://www.ziyuanzu.com/source/qilinziyuan",
       "source": "community"
     },
@@ -400,13 +394,13 @@
     },
     {
       "name": "精品X资源站",
-      "api": "https://www.jingpinx.com/api.php/provide/vod",
+      "api": "https://jingpinx.com/api.php/provide/vod",
       "link": "https://www.jingpinx.com",
       "source": "采集站"
     },
     {
       "name": "细胞网资源站",
-      "api": "https://www.xxibaozyw.com/api.php/provide/vod",
+      "api": "https://xxibaozyw.com/api.php/provide/vod",
       "link": "https://www.xxibaozyw.com",
       "source": "API"
     },
@@ -436,7 +430,7 @@
     },
     {
       "name": "速播资源站",
-      "api": "https://www.suboziyuan.net/api.php/provide/vod",
+      "api": "https://suboziyuan.net/api.php/provide/vod",
       "link": "https://www.suboziyuan.net",
       "source": "稳定"
     },
@@ -496,7 +490,7 @@
     },
     {
       "name": "香蕉资源站",
-      "api": "https://www.xiangjiaozyw.com/api.php/provide/vod",
+      "api": "https://xiangjiaozyw.com/api.php/provide/vod",
       "link": "https://www.xiangjiaozyw.com",
       "source": "稳定"
     },
@@ -652,13 +646,13 @@
     },
     {
       "name": "白嫖资源站",
-      "api": "https://www.kxgav.com/api/json.php",
+      "api": "https://kxgav.com/api/json.php",
       "link": "https://www.kxgav.com",
       "source": "成人"
     },
     {
       "name": "美少女资源站",
-      "api": "https://www.msnii.com/api/json.php",
+      "api": "https://msnii.com/api/json.php",
       "link": "https://www.msnii.com",
       "source": "成人"
     },
@@ -670,21 +664,189 @@
     },
     {
       "name": "黄av资源站",
-      "api": "https://www.pgxdy.com/api/json.php",
+      "api": "https://pgxdy.com/api/json.php",
       "link": "https://www.pgxdy.com",
       "source": "成人"
     },
     {
       "name": "X水机资源站",
-      "api": "https://www.xrbsp.com/api/json.php",
+      "api": "https://xrbsp.com/api/json.php",
       "link": "https://www.xrbsp.com",
       "source": "成人"
     },
     {
       "name": "香X儿资源站",
-      "api": "https://www.gdlsp.com/api/json.php",
+      "api": "https://gdlsp.com/api/json.php",
       "link": "https://www.gdlsp.com",
       "source": "成人"
+    },
+    {
+      "name": "优质资源",
+      "api": "https://api.yzzy-api.com/inc/api_mac10.php",
+      "link": "https://api.yzzy-api.com",
+      "source": "extra"
+    },
+    {
+      "name": "卧龙资源采集",
+      "api": "https://collect.wolongzyw.com/api.php/provide/vod",
+      "link": "https://collect.wolongzyw.com",
+      "source": "extra"
+    },
+    {
+      "name": "非凡官方",
+      "api": "https://ffzy.tv/api.php/provide/vod",
+      "link": "https://www.ffzy.tv",
+      "source": "extra"
+    },
+    {
+      "name": "🎬大地资源网络",
+      "api": "https://dadiapi.com/api.php/provide/vod",
+      "link": "https://dadiapi.com",
+      "source": "community"
+    },
+    {
+      "name": "🎬无广1线 (非凡)",
+      "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod",
+      "link": "https://yonghu.ffzyapi8.com",
+      "source": "community"
+    },
+    {
+      "name": "奥斯卡资源网",
+      "api": "http://aosikazy.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "360资源",
+      "api": "https://360zy.com/api.php/seaxml/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "巨量",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "link": "https://api.juliang.live",
+      "source": "community"
+    },
+    {
+      "name": "秒播资源",
+      "api": "https://api.zeqaht.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "金鹰资源",
+      "api": "http://jyzyapi.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "母鸡",
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "母鸡资源(镜像)",
+      "api": "https://mujiziyuan01.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "闪电资源",
+      "api": "http://sdzyapi.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "母鸡资源(主站)",
+      "api": "https://mujiziyuan.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "森林资源",
+      "api": "http://slapibf.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "闪电资源",
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "閃電資源",
+      "api": "http://sdzyapi.com/api.php/provide/vod/from/sdm3u8",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "影视 | 非凡[直连]",
+      "api": "http://ffzy.tv/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_05",
+      "api": "http://caiji.jjzyapi.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "hongniu3",
+      "api": "https://hongniuzy3.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_08",
+      "api": "http://dyttzy5.tv/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_10",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_09",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "wujincc",
+      "api": "https://api.wujinapi.cc/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_04",
+      "api": "https://lzizy8.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "ckzy采集",
+      "api": "https://ckzy.me/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "FreeOK",
+      "api": "https://freeokk.pro/api.php/provide/vod",
+      "link": "https://www.freeokk.pro",
+      "source": "community"
+    },
+    {
+      "name": "itv_06",
+      "api": "http://jisuziyuan.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
     }
   ]
 }
