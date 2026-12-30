@@ -1,8 +1,9 @@
 {
-  "timestamp": "2026-12-30 14:40:10",
-  "total": 85,
-  "clean": 39,
-  "adult": 46,
+  "timestamp": "2026-12-30 14:55:22",
+  "total": 86,
+  "clean": 38,
+  "adult": 48,
+  "live": 7,
   "feeds": {
     "libretv": "data/libretv-sources.json",
     "libretv_clean": "data/libretv-sources-clean.json",
