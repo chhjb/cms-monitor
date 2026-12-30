@@ -1,0 +1,227 @@
+{
+  "schema": "cms-monitor.endpoints.v1.1",
+  "kind": "short",
+  "updatedAt": "2026-12-30 16:09:34",
+  "count": 9,
+  "endpoints": [
+    {
+      "name": "U酷资源备用",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "detail": "https://api.ukuapi88.com",
+      "adult": false,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 99.82,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "U酷资源",
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "detail": "https://api.ukuapi.com",
+      "adult": false,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 136.28,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "巨量",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "detail": "https://api.juliang.live",
+      "adult": false,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 388.56,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "itv_09",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
+      "detail": "",
+      "adult": false,
+      "tags": [
+        "short",
+        "vod"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1121.75,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "精品X资源站",
+      "api": "https://jingpinx.com/api.php/provide/vod",
+      "detail": "https://www.jingpinx.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 925.46,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "桃花资源站",
+      "api": "https://thzy1.me/api.php/provide/vod",
+      "detail": "https://thzy1.me",
+      "adult": true,
+      "tags": [
+        "short",
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 955.39,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "母鸡资源(主站)",
+      "api": "https://mujiziyuan.com/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1137.04,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "母鸡",
+      "api": "https://mujiziyuan00.com/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1201.12,
+      "success_rate": 1.0,
+      "rating": 0.0
+    },
+    {
+      "name": "母鸡资源(镜像)",
+      "api": "https://mujiziyuan01.com/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1259.44,
+      "success_rate": 1.0,
+      "rating": 0.0
+    }
+  ],
+  "lives": [
+    {
+      "name": "Collect-IPTV 优选",
+      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
+      "latency_ms": 21.54,
+      "channels_est": 83
+    },
+    {
+      "name": "DailyIPTV A级",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
+      "latency_ms": 41.83,
+      "channels_est": 63
+    },
+    {
+      "name": "ChinaIPTV 自动更新",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
+      "latency_ms": 44.05,
+      "channels_est": 64
+    },
+    {
+      "name": "DailyIPTV 完整校验",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
+      "latency_ms": 44.1,
+      "channels_est": 71
+    },
+    {
+      "name": "IPTV-ORG 新闻台",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "latency_ms": 49.87,
+      "channels_est": 67
+    },
+    {
+      "name": "IPTV-org 中国大陆",
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
+      "latency_ms": 59.8,
+      "channels_est": 130
+    },
+    {
+      "name": "IPTV-org Global",
+      "url": "https://iptv-org.github.io/iptv/index.m3u",
+      "latency_ms": 68.17,
+      "channels_est": 82
+    },
+    {
+      "name": "港澳台及海外 · YueChan",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
+      "latency_ms": 78.46,
+      "channels_est": 82
+    },
+    {
+      "name": "IPTV-ORG 中文台",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "latency_ms": 96.45,
+      "channels_est": 85,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
+    },
+    {
+      "name": "国内电视 · IPTV-org",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "latency_ms": 109.36,
+      "channels_est": 85
+    },
+    {
+      "name": "聚合全部",
+      "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
+      "latency_ms": 121.18,
+      "channels_est": 99,
+      "epg": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/epg/e.xml"
+    },
+    {
+      "name": "国产直播 (xykt)",
+      "url": "https://xykt-fix.github.io/unf.m3u",
+      "latency_ms": 123.92,
+      "channels_est": 60
+    },
+    {
+      "name": "中国大陆 · fanmingming",
+      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+      "latency_ms": 252.55,
+      "channels_est": 48
+    },
+    {
+      "name": "zhi35 IPTV",
+      "url": "https://live.zhi35.com/iptv.m3u",
+      "latency_ms": 416.39,
+      "channels_est": 52
+    }
+  ]
+}

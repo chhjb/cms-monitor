@@ -1,25 +1,25 @@
 {
-  "timestamp": "2026-12-30 16:00:36",
+  "timestamp": "2026-12-30 16:09:34",
   "overview": {
-    "total": 422,
-    "alive": 327,
-    "offline": 95,
-    "onlineRate": 77.5,
+    "total": 502,
+    "alive": 394,
+    "offline": 108,
+    "onlineRate": 78.5,
     "apiAlive": 104,
-    "apiOffline": 318,
-    "apiOnlineRate": 24.6
+    "apiOffline": 398,
+    "apiOnlineRate": 20.7
   },
   "responseTime": {
-    "avg": 681.6,
-    "min": 44.33,
-    "max": 9219.63,
-    "median": 517.29
+    "avg": 680.2,
+    "min": 46.46,
+    "max": 15771.67,
+    "median": 517.26
   },
   "apiResponseTime": {
-    "avg": 367.7,
-    "min": 16.87,
-    "max": 14000.56,
-    "median": 193.0
+    "avg": 323.9,
+    "min": 17.31,
+    "max": 12688.23,
+    "median": 179.62
   },
   "ratingDistribution": {
     "4.5-5.0": 0,
@@ -27,16 +27,16 @@
     "3.5-4.0": 0,
     "3.0-3.5": 0,
     "below-3.0": 0,
-    "unscored": 422
+    "unscored": 502
   },
   "speedDistribution": {
-    "unknown": 342,
+    "unknown": 422,
     "-": 80
   },
   "playerCompatibility": {
-    "maccms": 283,
-    "libretv": 283,
-    "moontvplus": 283,
-    "unknown": 139
+    "maccms": 323,
+    "libretv": 323,
+    "moontvplus": 323,
+    "unknown": 179
   }
 }

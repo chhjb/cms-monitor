@@ -20,15 +20,6 @@
     },
     {
       "key": "zyc_3",
-      "name": "U酷资源【绿】",
-      "type": 1,
-      "api": "https://api.ukuapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_4",
       "name": "U酷资源备用【绿】",
       "type": 1,
       "api": "https://api.ukuapi88.com/api.php/provide/vod",
@@ -37,7 +28,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_5",
+      "key": "zyc_4",
       "name": "影视 | 非凡[直连]【绿】",
       "type": 1,
       "api": "http://ffzy.tv/api.php/provide/vod",
@@ -46,115 +37,16 @@
       "filterable": 1
     },
     {
+      "key": "zyc_5",
+      "name": "U酷资源【绿】",
+      "type": 1,
+      "api": "https://api.ukuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "zyc_6",
-      "name": "最大资源备用【绿】",
-      "type": 1,
-      "api": "https://zuidazy.me/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_7",
-      "name": "非凡资源备用2【绿】",
-      "type": 1,
-      "api": "https://ffzy5.tv/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_8",
-      "name": "快车资源org【绿】",
-      "type": 1,
-      "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_9",
-      "name": "牛牛资源【绿】",
-      "type": 1,
-      "api": "https://api.niuniuzy.me/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_10",
-      "name": "优质资源【绿】",
-      "type": 1,
-      "api": "https://api.yyzy-tv.vip/inc/api_mac10.php",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_11",
-      "name": "1080资源库【绿】",
-      "type": 1,
-      "api": "https://api.1080zyku.com/inc/apijson.php",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_12",
-      "name": "天涯影视资源站【绿】",
-      "type": 1,
-      "api": "https://tyyszyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_13",
-      "name": "优质资源【绿】",
-      "type": 1,
-      "api": "https://api.yzzy-api.com/inc/api_mac10.php",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_14",
-      "name": "爱坤资源【绿】",
-      "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_15",
-      "name": "🎬360 资源【绿】",
-      "type": 1,
-      "api": "https://360zyzz.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_16",
-      "name": "闪电资源【绿】",
-      "type": 1,
-      "api": "http://sdzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_17",
-      "name": "非凡资源【绿】",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_18",
       "name": "🎬魔都动漫【绿】",
       "type": 1,
       "api": "https://caiji.moduapi.cc/api.php/provide/vod",
@@ -163,7 +55,70 @@
       "filterable": 1
     },
     {
-      "key": "zyc_19",
+      "key": "zyc_7",
+      "name": "快车资源org【绿】",
+      "type": 1,
+      "api": "https://caiji.kuaichezy.org/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_8",
+      "name": "牛牛资源【绿】",
+      "type": 1,
+      "api": "https://api.niuniuzy.me/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_9",
+      "name": "爱坤资源【绿】",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_10",
+      "name": "非凡资源备用2【绿】",
+      "type": 1,
+      "api": "https://ffzy5.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_11",
+      "name": "天涯影视资源站【绿】",
+      "type": 1,
+      "api": "https://tyyszyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_12",
+      "name": "🎬360 资源【绿】",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_13",
+      "name": "闪电资源【绿】",
+      "type": 1,
+      "api": "http://sdzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_14",
       "name": "巨量【绿】",
       "type": 1,
       "api": "https://api.juliang.live/api/provide/vod",
@@ -172,7 +127,34 @@
       "filterable": 1
     },
     {
-      "key": "zyc_20",
+      "key": "zyc_15",
+      "name": "麻花资源【绿】",
+      "type": 1,
+      "api": "https://api.1080zyku.com/inc/api_mac10.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_16",
+      "name": "优质资源【绿】",
+      "type": 1,
+      "api": "https://api.yyzy-tv.vip/inc/api_mac10.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_17",
+      "name": "优质资源【绿】",
+      "type": 1,
+      "api": "https://api.yzzy-api.com/inc/api_mac10.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_18",
       "name": "量子資源【绿】",
       "type": 1,
       "api": "http://cj.lziapi.com/api.php/provide/vod",
@@ -181,34 +163,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_21",
-      "name": "🎬暴风资源【绿】",
-      "type": 1,
-      "api": "https://bfzy2.tv/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_22",
-      "name": "非凡资源备用【绿】",
-      "type": 1,
-      "api": "https://api.ffzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_23",
-      "name": "🎬暴风资源【绿】",
-      "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_24",
+      "key": "zyc_19",
       "name": "360【绿】",
       "type": 1,
       "api": "https://360zy.com/api.php/provide/vod",
@@ -217,7 +172,34 @@
       "filterable": 1
     },
     {
-      "key": "zyc_25",
+      "key": "zyc_20",
+      "name": "🎬暴风资源【绿】",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_21",
+      "name": "itv_04【绿】",
+      "type": 1,
+      "api": "https://lzizy8.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_22",
+      "name": "🎬暴风资源【绿】",
+      "type": 1,
+      "api": "https://bfzy2.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_23",
       "name": "茅台资源站【绿】",
       "type": 1,
       "api": "https://mtzy5.com/api.php/provide/vod",
@@ -226,16 +208,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_26",
-      "name": "茅台资源【绿】",
-      "type": 1,
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_27",
+      "key": "zyc_24",
       "name": "itv_05【绿】",
       "type": 1,
       "api": "http://caiji.jjzyapi.com/api.php/provide/vod",
@@ -244,19 +217,46 @@
       "filterable": 1
     },
     {
-      "key": "zyc_28",
-      "name": "itv_08【绿】",
+      "key": "zyc_25",
+      "name": "非凡资源【绿】",
       "type": 1,
-      "api": "http://dyttzy5.tv/api.php/provide/vod",
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_26",
+      "name": "非凡资源备用【绿】",
+      "type": 1,
+      "api": "https://api.ffzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_27",
+      "name": "茅台资源【绿】",
+      "type": 1,
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_28",
+      "name": "itv_09【绿】",
+      "type": 1,
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
     {
       "key": "zyc_29",
-      "name": "itv_09【绿】",
+      "name": "itv_08【绿】",
       "type": 1,
-      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
+      "api": "http://dyttzy5.tv/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -272,15 +272,6 @@
     },
     {
       "key": "zyc_31",
-      "name": "itv_04【绿】",
-      "type": 1,
-      "api": "https://lzizy8.com/api.php/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "zyc_32",
       "name": "鸭鸭资源站【绿】",
       "type": 1,
       "api": "https://cj.yayazy.net/api.php/provide/vod",
@@ -289,7 +280,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_33",
+      "key": "zyc_32",
       "name": "樱花资源站【绿】",
       "type": 1,
       "api": "https://m3u8.apiyhzy.com/api.php/provide/vod",
@@ -298,7 +289,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_34",
+      "key": "zyc_33",
       "name": "量子资源备用【绿】",
       "type": 1,
       "api": "https://cj.lzcaiji.com/api.php/provide/vod",
@@ -307,7 +298,7 @@
       "filterable": 1
     },
     {
-      "key": "zyc_35",
+      "key": "zyc_34",
       "name": "如意资源【绿】",
       "type": 1,
       "api": "https://cj.rycjapi.com/api.php/provide/vod",
@@ -316,10 +307,19 @@
       "filterable": 1
     },
     {
-      "key": "zyc_36",
+      "key": "zyc_35",
       "name": "🎬-爱奇艺-【绿】",
       "type": 1,
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "zyc_36",
+      "name": "最大资源备用【绿】",
+      "type": 1,
+      "api": "http://zuidazy.me/api.php/provide/vod",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -341,46 +341,12 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
-    },
-    {
-      "key": "zyc_39",
-      "name": "小鸡资源站【绿】",
-      "type": 1,
-      "api": "https://api.xiaojizy.live/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
     }
   ],
   "lives": [
     {
-      "name": "IPTV-org Global",
-      "url": "https://iptv-org.github.io/iptv/index.m3u",
-      "type": 0
-    },
-    {
-      "name": "IPTV-ORG 新闻台",
-      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
-      "type": 0
-    },
-    {
-      "name": "港澳台及海外 · YueChan",
-      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
-      "type": 0
-    },
-    {
-      "name": "IPTV-org 中国大陆",
-      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
-      "type": 0
-    },
-    {
       "name": "Collect-IPTV 优选",
       "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
-      "type": 0
-    },
-    {
-      "name": "IPTV-ORG 中文台",
-      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
       "type": 0
     },
     {
@@ -389,18 +355,8 @@
       "type": 0
     },
     {
-      "name": "国产直播 (xykt)",
-      "url": "https://xykt-fix.github.io/unf.m3u",
-      "type": 0
-    },
-    {
-      "name": "国内电视 · IPTV-org",
-      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "type": 0
-    },
-    {
-      "name": "中国大陆 · fanmingming",
-      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+      "name": "ChinaIPTV 自动更新",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
       "type": 0
     },
     {
@@ -409,13 +365,48 @@
       "type": 0
     },
     {
-      "name": "ChinaIPTV 自动更新",
-      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
+      "name": "IPTV-ORG 新闻台",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "type": 0
+    },
+    {
+      "name": "IPTV-org 中国大陆",
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
+      "type": 0
+    },
+    {
+      "name": "IPTV-org Global",
+      "url": "https://iptv-org.github.io/iptv/index.m3u",
+      "type": 0
+    },
+    {
+      "name": "港澳台及海外 · YueChan",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
+      "type": 0
+    },
+    {
+      "name": "IPTV-ORG 中文台",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "type": 0
+    },
+    {
+      "name": "国内电视 · IPTV-org",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "type": 0
     },
     {
       "name": "聚合全部",
       "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
+      "type": 0
+    },
+    {
+      "name": "国产直播 (xykt)",
+      "url": "https://xykt-fix.github.io/unf.m3u",
+      "type": 0
+    },
+    {
+      "name": "中国大陆 · fanmingming",
+      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
       "type": 0
     },
     {
