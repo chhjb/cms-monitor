@@ -54,7 +54,40 @@ HEADERS = {
     "Referer": "https://www.google.com/",
 }
 
+# 并发探测共用 Session，减少连接开销；单次失败自动短重试一次
+_SESSION = None
 
+
+def http_session():
+    global _SESSION
+    if _SESSION is None:
+        s = requests.Session()
+        s.headers.update(HEADERS)
+        _SESSION = s
+    return _SESSION
+
+
+def http_get(url: str, *, timeout=TIMEOUT, headers=None, stream=False, allow_redirects=True, retries=1):
+    """GET with one short retry on timeout / connection errors."""
+    last_err = None
+    hdrs = headers
+    for attempt in range(retries + 1):
+        try:
+            return http_session().get(
+                url,
+                timeout=timeout,
+                headers=hdrs,
+                stream=stream,
+                allow_redirects=allow_redirects,
+            )
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep(0.6 + attempt * 0.4)
+                continue
+            raise
+    if last_err:
+        raise last_err
 
 
 def as_number(value, default=0.0) -> float:
@@ -704,7 +737,7 @@ def check_site_health(url: str) -> dict:
     }
     try:
         start = time.time()
-        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+        resp = http_get(url, timeout=TIMEOUT, allow_redirects=True, retries=1)
         elapsed = (time.time() - start) * 1000
         result["status_code"] = resp.status_code
         result["response_time_ms"] = round(elapsed, 2)
@@ -809,12 +842,13 @@ def probe_api(api: str) -> dict:
     resp = None
     try:
         start = time.time()
-        resp = requests.get(
+        resp = http_get(
             target,
-            headers={**HEADERS, "Accept": "application/json, application/xml, text/xml, */*"},
+            headers={"Accept": "application/json, application/xml, text/xml, */*"},
             timeout=12,
             allow_redirects=True,
             stream=True,
+            retries=1,
         )
         elapsed = (time.time() - start) * 1000
         chunks = []
@@ -1157,7 +1191,7 @@ def main():
         r["api_health"] = probe_api(r.get("api") or "")
         return idx, r, health
 
-    with ThreadPoolExecutor(max_workers=20) as executor:
+    with ThreadPoolExecutor(max_workers=12) as executor:
         futures = {executor.submit(check_one, (i, r)): i for i, r in enumerate(resources)}
         for future in as_completed(futures):
             idx, r, health = future.result()
@@ -1189,7 +1223,7 @@ def main():
 
     data = {
         "timestamp": timestamp,
-        "source": REMOTE_DIR_SITE,
+        "source": PROJECT_NAME if not ENABLE_REMOTE_DIR else REMOTE_DIR_SITE,
         "resources": resources,
         "stats": {
             "total": len(resources),
@@ -1269,7 +1303,24 @@ def main():
         for r in playable_list:
             r["_success_rate"] = 0.0
 
-    generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
+    # 防止偶发大面积探测失败把好用订阅冲成空/极少
+    try:
+        old_sub = []
+        old_path = os.path.join("docs", "data", "libretv-sources.json")
+        if os.path.isfile(old_path):
+            with open(old_path, "r", encoding="utf-8") as f:
+                old_obj = json.load(f)
+            old_sub = old_obj.get("sources") or []
+        if should_replace_sources(playable_list, old_sub):
+            generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
+        else:
+            print(
+                f"[WARN] 跳过订阅写回：新可用 {len(playable_list)} 相对旧订阅 {len(old_sub)} 过少，"
+                "保留上一轮订阅文件"
+            )
+    except Exception as e:
+        print(f"[WARN] 订阅写回保护异常，仍尝试生成: {e}")
+        generate_subscription_feeds(playable_list, timestamp, data_dir="docs/data")
 
     save_json({
         "timestamp": timestamp,
@@ -1278,7 +1329,17 @@ def main():
     }, "docs/data/offline.json")
 
     # 统计数据
-    ratings = [r.get("rating", 0) for r in resources if isinstance(r.get("rating"), (int, float))]
+    ratings = []
+    for r in resources:
+        raw = r.get("rating")
+        if raw in (None, "", "-", "未知"):
+            continue
+        try:
+            val = float(raw)
+        except (TypeError, ValueError):
+            continue
+        if val > 0:
+            ratings.append(val)
     speed_dist = {}
     for r in resources:
         s = r.get("speed", "unknown")
@@ -1312,7 +1373,8 @@ def main():
             "4.0-4.5": sum(1 for r in ratings if 4.0 <= r < 4.5),
             "3.5-4.0": sum(1 for r in ratings if 3.5 <= r < 4.0),
             "3.0-3.5": sum(1 for r in ratings if 3.0 <= r < 3.5),
-            "below-3.0": sum(1 for r in ratings if r < 3.0),
+            "below-3.0": sum(1 for r in ratings if 0 < r < 3.0),
+            "unscored": max(0, len(resources) - len(ratings)),
         },
         "speedDistribution": speed_dist,
         "playerCompatibility": player_dist,
