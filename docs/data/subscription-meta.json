@@ -1,14 +1,17 @@
 {
-  "timestamp": "2026-12-30 14:55:22",
+  "timestamp": "2026-12-30 15:07:12",
   "total": 86,
-  "clean": 38,
-  "adult": 48,
+  "clean": 40,
+  "adult": 46,
   "live": 7,
   "feeds": {
+    "endpoints": "data/endpoints.json",
+    "endpoints_clean": "data/endpoints-clean.json",
+    "array": "data/sources-array.json",
     "libretv": "data/libretv-sources.json",
     "libretv_clean": "data/libretv-sources-clean.json",
     "tvbox": "data/tvbox-sites.json",
-    "tvbox_clean": "data/tvbox-sites-clean.json",
-    "array": "data/sources-array.json"
-  }
+    "tvbox_clean": "data/tvbox-sites-clean.json"
+  },
+  "note": "core=endpoints.*; libretv/tvbox are optional adapters"
 }
