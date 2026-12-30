@@ -41,6 +41,9 @@ PROJECT_TAGLINE = "通用 MacCMS/Provide 接口探活 · 目录与声誉 · 可�
 REMOTE_DIR_API = os.environ.get("REMOTE_DIR_API", "https://www.ziyuanzu.com/api/v1")
 REMOTE_DIR_SITE = os.environ.get("REMOTE_DIR_SITE", "https://www.ziyuanzu.com")
 ENABLE_REMOTE_DIR = os.environ.get("ENABLE_REMOTE_DIR", "0").strip() in ("1", "true", "True", "yes")
+EXPORT_ADAPTERS = os.environ.get("EXPORT_ADAPTERS", "1").strip() in ("1", "true", "True", "yes")
+REPLACE_RATIO = float(os.environ.get("REPLACE_RATIO", "0.5"))
+MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "12"))
 
 TIMEOUT = 15
 HEADERS = {
@@ -144,13 +147,14 @@ def classify_source(api, tags, api_type) -> tuple[str, list[str]]:
     return family, players
 
 
-def should_replace_sources(new_items, old_items) -> bool:
-    """拒绝明显残缺的 API 结果，避免一次故障把 sources.json 写成空名单。"""
+def should_replace_sources(new_items, old_items, min_ratio=None) -> bool:
+    """拒绝明显残缺的结果，避免一次故障把 endpoints 写成空名单。"""
+    ratio = REPLACE_RATIO if min_ratio is None else min_ratio
     if not new_items:
         return False
     if not old_items:
         return True
-    return len(new_items) >= max(1, int(len(old_items) * 0.5))
+    return len(new_items) >= max(1, int(len(old_items) * ratio))
 
 
 def page_is_repeat(batch, seen_ids: set) -> bool:
@@ -237,6 +241,53 @@ EXTRA_LIVE = [
     {"name": "港澳台及海外 · YueChan", "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u"},
     {"name": "IPTV-org 中国大陆", "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u"},
 ]
+
+# 已知品牌备用域名（轻量主动补缺，不依赖上游）
+BRAND_MIRRORS = {
+    "lziapi.com": ["cj.lziapi.com", "cj.lzcaiji.com"],
+    "ffzyapi.com": ["cj.ffzyapi.com", "api.ffzyapi.com", "ffzy5.tv"],
+    "wujinapi.com": ["api.wujinapi.com", "api.wujinapi.me"],
+    "zuidapi.com": ["api.zuidapi.com"],
+    "guangsuapi.com": ["api.guangsuapi.com"],
+    "hongniuzy": ["www.hongniuzy2.com"],
+    "jyzyapi.com": ["jyzyapi.com"],
+}
+
+
+def expand_brand_mirrors(pool: dict) -> int:
+    """对池中已有主机，补入同品牌备用域名。"""
+    added = 0
+    hosts_now = set()
+    for api in list(pool.keys()):
+        hk = host_key(api)
+        if hk:
+            hosts_now.add(hk)
+    candidates = []
+    for api, item in list(pool.items()):
+        hk = host_key(api) or ""
+        for brand_key, mirrors in BRAND_MIRRORS.items():
+            if brand_key not in hk and not any(m in hk for m in mirrors):
+                continue
+            for m in mirrors:
+                if m in hosts_now:
+                    continue
+                new_api = normalize_api(f"https://{m}/api.php/provide/vod")
+                key = new_api.lower()
+                if key and key not in pool:
+                    candidates.append((key, {
+                        "name": f"{(item.get('name') or m)}·镜像",
+                        "url": f"https://{m}",
+                        "api": new_api,
+                        "apiType": "provide/vod",
+                        "source": "brand-mirror",
+                    }))
+                    hosts_now.add(m)
+    for key, val in candidates:
+        if key not in pool:
+            pool[key] = val
+            added += 1
+    return added
+
 
 
 def normalize_api(url: str) -> str:
@@ -520,12 +571,6 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
     sources.sort(key=lambda s: (1 if s["isAdult"] else 0, -s["_success_rate"], s["_latency"], -s["_rating"]))
 
-    # 清理内部字段
-    for s in sources:
-        s.pop("_latency", None)
-        s.pop("_rating", None)
-        s.pop("_success_rate", None)
-
     os.makedirs(data_dir, exist_ok=True)
 
     def _write(filename, obj, count_key=None):
@@ -544,9 +589,10 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         print(f"[INFO] 已生成订阅: {filename} ({n} 条)")
 
     live_list = live_list or []
+    export_adapters = EXPORT_ADAPTERS
 
-    # LibreTV 完整
-    _write("libretv-sources.json", {
+    # LibreTV 完整（可选适配器）
+    export_adapters and _write("libretv-sources.json", {
         "name": "在线可用源",
         "version": 2,
         "updated": timestamp,
@@ -556,7 +602,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
 
     # 净版
     clean = [s for s in sources if not s["isAdult"]]
-    _write("libretv-sources-clean.json", {
+    export_adapters and _write("libretv-sources-clean.json", {
         "name": "净版可用源",
         "version": 2,
         "updated": timestamp,
@@ -581,7 +627,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
 
     tv_lives = [{"name": x["name"], "url": x["url"], "type": 0} for x in live_list]
 
-    _write("tvbox-sites.json", {
+    export_adapters and _write("tvbox-sites.json", {
         "sites": to_tvbox(sources),
         "lives": tv_lives,
         "parses": [],
@@ -591,7 +637,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     }, count_key="sites")
 
     # TVBox 净版
-    _write("tvbox-sites-clean.json", {
+    export_adapters and _write("tvbox-sites-clean.json", {
         "sites": to_tvbox(clean, prefix="zyc"),
         "lives": tv_lives,
         "parses": [],
@@ -606,27 +652,38 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     # —— 通用核心产物（不绑定任何播放器）——
     endpoints = []
     for s in sources:
+        clean_name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", s.get("name") or "").strip() or s.get("name")
         endpoints.append({
-            "name": re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", s.get("name") or "").strip() or s.get("name"),
+            "name": clean_name,
             "api": s.get("url"),
             "detail": s.get("detail") or "",
             "adult": bool(s.get("isAdult")),
             "protocol": "maccms-provide",
+            "latency_ms": s.get("_latency"),
+            "success_rate": s.get("_success_rate"),
+            "rating": s.get("_rating"),
         })
-    _write("endpoints.json", {
+    core_doc = {
         "schema": "cms-monitor.endpoints.v1",
         "updated": timestamp,
+        "project": PROJECT_NAME,
         "count": len(endpoints),
         "endpoints": endpoints,
         "lives": live_list or [],
-    })
+    }
+    _write("endpoints.json", core_doc)
+    clean_eps = [e for e in endpoints if not e["adult"]]
     _write("endpoints-clean.json", {
-        "schema": "cms-monitor.endpoints.v1",
-        "updated": timestamp,
-        "count": len([e for e in endpoints if not e["adult"]]),
-        "endpoints": [e for e in endpoints if not e["adult"]],
-        "lives": live_list or [],
+        **core_doc,
+        "count": len(clean_eps),
+        "endpoints": clean_eps,
     })
+
+    # 清理排序用内部字段（endpoints 已拷贝数值）
+    for s in sources:
+        s.pop("_latency", None)
+        s.pop("_rating", None)
+        s.pop("_success_rate", None)
 
     # 订阅元信息（便于面板/Agent 展示）
     _write("subscription-meta.json", {
@@ -876,8 +933,22 @@ def build_independent_pool() -> list[dict]:
                         rating=r.get("rating") or 0,
                     )
 
+    # 轻量主动：品牌镜像补缺
+    try:
+        n_mirror = expand_brand_mirrors(pool)
+        if n_mirror:
+            print(f"[INFO] 品牌镜像补入 {n_mirror} 个")
+    except Exception as e:
+        print(f"[WARN] 品牌镜像扩展失败: {e}")
+
     items = list(pool.values())
-    print(f"[INFO] 独立资源池合计 {len(items)} 个接口")
+    by_src = {}
+    for it in items:
+        s = it.get("source") or "unknown"
+        by_src[s] = by_src.get(s, 0) + 1
+    print(f"[INFO] 独立资源池合计 {len(items)} 个接口 | 来源分布 {by_src}")
+    if by_src.get("community", 0) == 0 and by_src.get("extra", 0) == 0:
+        print("[WARN] 上游/种子几乎为空，主要依赖 catalog 记忆")
     return items
 
 
@@ -1313,7 +1384,8 @@ def save_json(data: dict, output_path: str):
 
 def main():
     print("=" * 50)
-    print(f"{PROJECT_TITLE} · 多源监测")
+    print(f"{PROJECT_TITLE} · 通用 provide 探活")
+    print(f"adapters={EXPORT_ADAPTERS} workers={MAX_WORKERS} replace_ratio={REPLACE_RATIO}")
     print("=" * 50)
 
     # 1. 构建独立资源池（catalog + EXTRA + 社区 + 可选远程）
@@ -1393,7 +1465,7 @@ def main():
         r["api_health"] = probe_api(r.get("api") or "")
         return idx, r, health
 
-    with ThreadPoolExecutor(max_workers=12) as executor:
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         futures = {executor.submit(check_one, (i, r)): i for i, r in enumerate(resources)}
         for future in as_completed(futures):
             idx, r, health = future.result()
