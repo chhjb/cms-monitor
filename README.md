@@ -1,54 +1,56 @@
 # cms-monitor
 
-**通用**苹果 CMS / MacCMS `provide` 接口探活与目录维护。
+**通用** MacCMS / 苹果 CMS `provide` 接口探活与目录维护，并 **适配主流壳**：
 
-核心不是服务某个播放器，而是维护一份 **与客户端无关的接口目录 + 健康数据**。  
-LibreTV / TVBox 文件是可选适配器（`EXPORT_ADAPTERS=0` 可关闭）。
+| 壳 | 订阅文件 |
+|----|----------|
+| **通用程序** | `endpoints.json` |
+| **LibreTV / MoonTV+** | `libretv-sources.json`（SourceList v2 + liveSources） |
+| **TVBox 系** | `tvbox-sites.json`（`type:1` 直连 CMS） |
 
-## 核心产物
+## 订阅地址
 
-| 文件 | 说明 |
-|------|------|
-| **`endpoints.json`** | 主输出：`name/api/detail/adult/protocol/latency_ms/success_rate` + lives |
-| `endpoints-clean.json` | 过滤成人标注 |
-| `latest.json` | 完整探活快照 |
-| `online.json` / `offline.json` | 站点在线拆分 |
-| `catalog.json` | 跨次目录记忆（上游挂了仍可再探） |
-| `reputation.json` | 历史成功率 |
-| `stats.json` | 汇总 |
+| 用途 | URL |
+|------|-----|
+| 通用 | https://chhjb.github.io/cms-monitor/data/endpoints.json |
+| LibreTV | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
+| LibreTV 净版 | https://chhjb.github.io/cms-monitor/data/libretv-sources-clean.json |
+| TVBox | https://chhjb.github.io/cms-monitor/data/tvbox-sites.json |
+| TVBox 净版 | https://chhjb.github.io/cms-monitor/data/tvbox-sites-clean.json |
 
-- 主链：https://chhjb.github.io/cms-monitor/data/endpoints.json  
-- 备用：https://cdn.jsdelivr.net/gh/chhjb/cms-monitor@main/docs/data/endpoints.json  
-- 监控页：https://chhjb.github.io/cms-monitor/
+jsDelivr 备用：把路径换成  
+`https://cdn.jsdelivr.net/gh/chhjb/cms-monitor@main/docs/data/<文件名>`
 
-## 架构
+监控页：https://chhjb.github.io/cms-monitor/
+
+## 自主发现（不单靠上游）
 
 ```text
-种子 EXTRA + 社区多路上游（可失败）
-  + catalog 记忆
-  + 品牌镜像轻量补缺
-      → 归一去重 → provide 探活 → 声誉
-      → endpoints.json
-      → （可选）LibreTV / TVBox
+catalog 记忆
+  + EXTRA 种子
+  + 多路上游（LibreTV 列表 / 聚合仓 / MaccmsResources / yoyo…）
+  + DISCOVERY_HOSTS 公开域名种子
+  + 品牌镜像补缺
+  + 常见路径变体（有上限）
+      → 探活筛选 → endpoints + 壳适配
 ```
 
-| 环境变量 | 默认 | 含义 |
-|----------|------|------|
-| `EXPORT_ADAPTERS` | `1` | 是否写 libretv/tvbox |
-| `ENABLE_REMOTE_DIR` | `0` | 远程目录增强 |
+上游挂了：记忆 + 主机种子 + 路径发现仍继续工作。
+
+## 环境变量
+
+| 变量 | 默认 | 说明 |
+|------|------|------|
+| `EXPORT_ADAPTERS` | `1` | 写 LibreTV/TVBox；`0` 只写 endpoints |
 | `MAX_WORKERS` | `12` | 探活并发 |
-| `REPLACE_RATIO` | `0.5` | 可用数骤降时不覆盖旧 endpoints |
+| `REPLACE_RATIO` | `0.5` | 可用骤降不覆盖 |
+| `ENABLE_REMOTE_DIR` | `0` | 远程目录增强 |
 
 ## 本地
 
 ```bash
-pip install -r requirements.txt
-python monitor.py
-# 仅通用产物：
-EXPORT_ADAPTERS=0 python monitor.py
+pip install -r requirements.txt && python monitor.py
 ```
-
-协议参考： [MacCMS Provide API](https://maccms.club/docs/integrations/provide)
 
 ## 许可
 

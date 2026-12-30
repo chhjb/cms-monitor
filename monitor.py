@@ -233,6 +233,11 @@ COMMUNITY_FEEDS = [
     "https://raw.githubusercontent.com/Y-Z-Z-BEST/libretv-sources/main/sources-1.json",
     "https://cdn.jsdelivr.net/gh/Y-Z-Z-BEST/libretv-sources@main/sources-1.json",
     "https://gist.githubusercontent.com/GitHubLang/5f7978a2402f8ec95e10529f6c2ab9eb/raw/sources.json",
+    "https://cdn.jsdelivr.net/gh/xuy132/libretv-aggregate@main/dist/sources.json",
+    "https://raw.githubusercontent.com/xuy132/libretv-aggregate/main/dist/sources.json",
+    "https://cdn.jsdelivr.net/gh/ZhaoYunxiong/MaccmsResources@main/Site.json",
+    "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/Site.json",
+    "https://cdn.jsdelivr.net/gh/waifu-project/v1@latest/yoyo.json",
 ]
 
 # 直播源种子（LibreTV liveSources：M3U 列表）
@@ -288,6 +293,77 @@ def expand_brand_mirrors(pool: dict) -> int:
             added += 1
     return added
 
+
+
+CMS_PATH_CANDIDATES = [
+    "/api.php/provide/vod",
+    "/provide/vod",
+    "/inc/api.php",
+    "/inc/apijson.php",
+    "/inc/api_mac10.php",
+]
+
+DISCOVERY_HOSTS = [
+    "cj.lziapi.com", "cj.lzcaiji.com",
+    "cj.ffzyapi.com", "api.ffzyapi.com", "bfzyapi.com",
+    "api.wujinapi.com", "api.wujinapi.me",
+    "api.guangsuapi.com", "api.apibdzy.com",
+    "api.zuidapi.com", "suoniapi.com", "jszyapi.com",
+    "api.tiankongapi.com", "jyzyapi.com", "ikunzyapi.com",
+    "collect.wolongzyw.com", "m3u8.apiyhzy.com", "360zy.com",
+    "sdzyapi.com", "subocaiji.com", "caiji.dyttzyapi.com",
+    "www.hongniuzy2.com", "www.mdzyapi.com", "hhzyapi.com",
+    "api.ukuapi.com", "caiji.maotaizy.cc", "api.xinlangapi.com",
+]
+
+
+def seed_discovery_hosts(pool: dict) -> int:
+    """公开采集域名标准路径入池（自主发现底盘）。"""
+    added = 0
+    for host in DISCOVERY_HOSTS:
+        for path in ("/api.php/provide/vod", "/provide/vod"):
+            new_api = normalize_api(f"https://{host}{path}")
+            key = new_api.lower()
+            if key in pool:
+                continue
+            pool[key] = {
+                "name": host.split(".")[0],
+                "url": f"https://{host}",
+                "api": new_api,
+                "apiType": "provide/vod",
+                "source": "host-discover",
+            }
+            added += 1
+    return added
+
+
+def expand_path_variants(pool: dict, limit: int = 80) -> int:
+    """对池中主机补常见路径，最多 limit 条，避免 Actions 超时。"""
+    added = 0
+    hosts = {}
+    for api, item in list(pool.items()):
+        hk = host_key(api)
+        if hk:
+            hosts.setdefault(hk, item)
+    for hk, item in hosts.items():
+        if added >= limit:
+            break
+        for path in CMS_PATH_CANDIDATES:
+            if added >= limit:
+                break
+            new_api = normalize_api(f"https://{hk}{path.rstrip('/')}")
+            key = new_api.lower()
+            if key in pool:
+                continue
+            pool[key] = {
+                "name": item.get("name") or hk,
+                "url": f"https://{hk}",
+                "api": new_api,
+                "apiType": "provide/vod",
+                "source": "path-discover",
+            }
+            added += 1
+    return added
 
 
 def normalize_api(url: str) -> str:
@@ -353,7 +429,7 @@ def fetch_community_sources() -> list[dict]:
 
 
 def fetch_community_catalog() -> tuple[list[dict], list[dict]]:
-    """拉取社区订阅：点播接口 + 直播 M3U。"""
+    """拉取社区订阅：点播接口 + 直播 M3U。兼容多种上游 JSON 形态。"""
     found = {}
     lives = {}
     for feed in COMMUNITY_FEEDS:
@@ -361,18 +437,35 @@ def fetch_community_catalog() -> tuple[list[dict], list[dict]]:
             resp = http_get(feed, headers={"Accept": "application/json"}, timeout=12, retries=1)
             resp.raise_for_status()
             data = resp.json()
-            items = data if isinstance(data, list) else (data.get("sources") or data.get("sites") or [])
+            if isinstance(data, list):
+                items = data
+            elif isinstance(data, dict):
+                items = data.get("sources") or data.get("sites") or data.get("cms") or data.get("list") or []
+            else:
+                items = []
+            n_items = len(items) if isinstance(items, list) else 0
             if isinstance(items, list):
                 for s in items:
                     if not isinstance(s, dict):
                         continue
-                    api = normalize_api(s.get("url") or s.get("api") or "")
+                    if s.get("isActive") is False or s.get("enabled") is False:
+                        continue
+                    raw_api = s.get("api") or s.get("url") or s.get("base") or ""
+                    api = normalize_api(str(raw_api))
+                    if api.startswith("http") and "provide" not in api.lower() and "/inc/" not in api.lower() and "api.php" not in api.lower():
+                        from urllib.parse import urlsplit
+                        p = urlsplit(api)
+                        if p.path in ("", "/"):
+                            api = normalize_api(f"{p.scheme}://{p.netloc}/api.php/provide/vod")
                     if not api.startswith("http"):
                         continue
                     low = api.lower()
-                    if not any(k in low for k in ("provide/vod", "api.php", "apijson", "/inc/api")):
+                    if "csp_" in low or low.endswith(".js"):
                         continue
-                    name = (s.get("name") or api).strip()
+                    if not any(k in low for k in ("provide/vod", "api.php", "apijson", "/inc/api", "/inc/apijson", "mac10")):
+                        if "/api" not in low and "zy" not in low:
+                            continue
+                    name = (s.get("name") or s.get("key") or api).strip()
                     name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", name).strip()
                     link = (s.get("detail") or s.get("link") or "").strip()
                     key = api.lower()
@@ -386,14 +479,14 @@ def fetch_community_catalog() -> tuple[list[dict], list[dict]]:
                     url = (s.get("url") or "").strip()
                     if not url.startswith("http"):
                         continue
-                    if not any(x in url.lower() for x in (".m3u", "iptv", "live")):
-                        # 仍接受显式 liveSources 条目
-                        pass
                     name = (s.get("name") or url).strip()
                     key = url.split("?")[0].rstrip("/").lower()
                     if key not in lives:
-                        lives[key] = {"name": name, "url": url}
-            print(f"[INFO] 社区订阅 {feed.split('/')[-1]}: 点播候选 {len(items) if isinstance(items, list) else 0}, 直播 {len(live_items or [])}")
+                        entry = {"name": name, "url": url}
+                        if s.get("epg"):
+                            entry["epg"] = s["epg"]
+                        lives[key] = entry
+            print(f"[INFO] 社区订阅 {feed.split('/')[-1]}: 点播候选 {n_items}, 直播 {len(live_items or [])}")
         except Exception as e:
             print(f"[WARN] 社区订阅拉取失败 {feed}: {e}")
     print(f"[INFO] 社区公开源去重后 点播 {len(found)} / 直播 {len(lives)}")
@@ -459,12 +552,15 @@ def collect_live_sources() -> list[dict]:
         status = "可用" if h.get("is_alive") else f"不可用({h.get('error')})"
         print(f"  [live] {item.get('name')}: {status}")
         if h.get("is_alive"):
-            alive.append({
+            entry = {
                 "name": item.get("name") or item["url"],
                 "url": item["url"],
                 "_latency": float(h.get("response_time_ms") or 99999),
                 "_channels": int(h.get("channels_est") or 0),
-            })
+            }
+            if item.get("epg"):
+                entry["epg"] = item["epg"]
+            alive.append(entry)
     alive.sort(key=lambda x: (x["_latency"], -x["_channels"]))
     for a in alive:
         a.pop("_latency", None)
@@ -620,7 +716,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
                 "api": s["url"],
                 "searchable": 1,
                 "quickSearch": 1,
-                "filterable": 0,
+                "filterable": 1,
             }
             for i, s in enumerate(src_list)
         ]
@@ -933,13 +1029,25 @@ def build_independent_pool() -> list[dict]:
                         rating=r.get("rating") or 0,
                     )
 
-    # 轻量主动：品牌镜像补缺
+    # 自主发现：主机种子 → 品牌镜像 → 路径变体（有上限）
+    try:
+        n_host = seed_discovery_hosts(pool)
+        if n_host:
+            print(f"[INFO] 主机种子补入 {n_host} 个")
+    except Exception as e:
+        print(f"[WARN] 主机发现失败: {e}")
     try:
         n_mirror = expand_brand_mirrors(pool)
         if n_mirror:
             print(f"[INFO] 品牌镜像补入 {n_mirror} 个")
     except Exception as e:
         print(f"[WARN] 品牌镜像扩展失败: {e}")
+    try:
+        n_path = expand_path_variants(pool, limit=80)
+        if n_path:
+            print(f"[INFO] 路径变体补入 {n_path} 个（探活筛选）")
+    except Exception as e:
+        print(f"[WARN] 路径发现失败: {e}")
 
     items = list(pool.values())
     by_src = {}
