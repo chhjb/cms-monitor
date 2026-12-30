@@ -218,7 +218,11 @@ EXTRA_SOURCES = [
     {"name": "樱花资源", "api": "https://m3u8.apiyhzy.com/api.php/provide/vod", "link": "https://m3u8.apiyhzy.com"},
     {"name": "360资源", "api": "https://360zy.com/api.php/provide/vod", "link": "https://360zy.com"},
     {"name": "非凡官方", "api": "https://www.ffzy.tv/api.php/provide/vod", "link": "https://www.ffzy.tv"},
+    # 短剧向：多数仍走 provide/vod，靠站名/内容标签识别
+    {"name": "短剧综合·暴风", "api": "https://bfzyapi.com/api.php/provide/vod", "link": "https://bfzyapi.com", "tags": ["short", "vod"]},
+    {"name": "短剧综合·量子", "api": "https://cj.lziapi.com/api.php/provide/vod", "link": "https://cj.lziapi.com", "tags": ["short", "vod"]},
 ]
+
 
 
 
@@ -245,6 +249,9 @@ EXTRA_LIVE = [
     {"name": "国内电视 · IPTV-org", "url": "https://iptv-org.github.io/iptv/countries/cn.m3u"},
     {"name": "港澳台及海外 · YueChan", "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u"},
     {"name": "IPTV-org 中国大陆", "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u"},
+    {"name": "IPTV-org Global", "url": "https://iptv-org.github.io/iptv/index.m3u"},
+    {"name": "中国大陆 · fanmingming", "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u"},
+    {"name": "EPG demo", "url": "https://iptv-org.github.io/iptv/countries/cn.m3u", "epg": "https://iptv-org.github.io/epg/guides/cn/tv.cctv.com.epg.xml"},
 ]
 
 # 已知品牌备用域名（轻量主动补缺，不依赖上游）
@@ -645,11 +652,19 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
 
         success_rate = float(item.get("_success_rate") or 0.0)
 
+        samples = list(api_h.get("sample_titles") or [])
+        tags = infer_content_tags(name=raw_name, samples=samples, api=api)
+        if api_h.get("content_short") and "short" not in tags:
+            tags.insert(0, "short")
+        if is_adult and "adult" not in tags:
+            tags.append("adult")
+
         sources.append({
             "name": display,
             "url": api,
             "detail": link,
             "isAdult": is_adult,
+            "tags": tags,
             "_latency": latency if latency is not None else 99999.0,
             "_rating": rating_f,
             "_success_rate": success_rate,
@@ -754,6 +769,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "api": s.get("url"),
             "detail": s.get("detail") or "",
             "adult": bool(s.get("isAdult")),
+            "tags": list(s.get("tags") or ["vod"]),
             "protocol": "maccms-provide",
             "latency_ms": s.get("_latency"),
             "success_rate": s.get("_success_rate"),
@@ -788,6 +804,12 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "clean": len(clean),
         "adult": len(sources) - len(clean),
         "live": len(live_list),
+        "tags": {
+            "short": sum(1 for s in sources if "short" in (s.get("tags") or [])),
+            "anime": sum(1 for s in sources if "anime" in (s.get("tags") or [])),
+            "adult": sum(1 for s in sources if s.get("isAdult")),
+            "vod": sum(1 for s in sources if "vod" in (s.get("tags") or [])),
+        },
         "feeds": {
             "endpoints": "data/endpoints.json",
             "endpoints_clean": "data/endpoints-clean.json",
@@ -1158,6 +1180,33 @@ CONTENT_ADULT_RE = re.compile(
 )
 
 
+
+SHORT_RE = re.compile(r"短剧|竖屏|小短剧|short\s*drama|mini\s*drama|微短剧", re.I)
+ANIME_RE = re.compile(r"动漫|动画|番剧|里番|anime|comic", re.I)
+MOVIE_RE = re.compile(r"电影|剧场版|cinema|movie", re.I)
+TV_RE = re.compile(r"电视剧|连续剧|美剧|韩剧|日剧|港剧", re.I)
+VARIETY_RE = re.compile(r"综艺|晚会", re.I)
+
+
+def infer_content_tags(*, name: str = "", samples: list | None = None, api: str = "") -> list:
+    """从站名与抽样标题推断内容标签（弱标签，供通用 endpoints / 过滤用）。"""
+    blob = " ".join([name or "", " ".join(samples or []), api or ""])
+    tags = []
+    if SHORT_RE.search(blob):
+        tags.append("short")
+    if ANIME_RE.search(blob):
+        tags.append("anime")
+    if MOVIE_RE.search(blob):
+        tags.append("movie")
+    if TV_RE.search(blob):
+        tags.append("tv")
+    if VARIETY_RE.search(blob):
+        tags.append("variety")
+    if not tags:
+        tags.append("vod")
+    return tags
+
+
 def extract_catalog_signals(text: str) -> dict:
     """从 list 响应里抽样标题/分类，判断是否有片、是否偏成人。"""
     sample_titles = []
@@ -1190,10 +1239,12 @@ def extract_catalog_signals(text: str) -> dict:
     content_adult = adult_hits >= 2 or (adult_hits >= 1 and item_count <= 5)
     if not content_adult and CONTENT_ADULT_RE.search(joined):
         content_adult = True
+    content_short = bool(SHORT_RE.search(joined)) or sum(1 for t in sample_titles if SHORT_RE.search(t)) >= 2
     return {
         "item_count_est": item_count,
         "adult_title_hits": adult_hits,
         "content_adult": content_adult,
+        "content_short": content_short,
         "sample_titles": sample_titles[:8],
     }
 
@@ -1207,6 +1258,7 @@ def probe_api(api: str) -> dict:
         "is_alive": False,
         "error": None,
         "content_adult": False,
+        "content_short": False,
         "item_count_est": 0,
         "sample_titles": [],
     }
@@ -1240,6 +1292,7 @@ def probe_api(api: str) -> dict:
         result["response_time_ms"] = round(elapsed, 2)
         signals = extract_catalog_signals(text)
         result["content_adult"] = bool(signals.get("content_adult"))
+        result["content_short"] = bool(signals.get("content_short"))
         result["item_count_est"] = int(signals.get("item_count_est") or 0)
         result["sample_titles"] = signals.get("sample_titles") or []
         if resp.status_code in (401, 403):

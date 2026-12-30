@@ -1,50 +1,43 @@
 # cms-monitor
 
-**通用** MacCMS / 苹果 CMS `provide` 接口探活与目录维护，并 **适配主流壳**：
+**通用** MacCMS / 苹果 CMS `provide` 接口探活与目录维护，并适配主流壳。
 
-| 壳 | 订阅文件 |
-|----|----------|
-| **通用程序** | `endpoints.json` |
-| **LibreTV / MoonTV+** | `libretv-sources.json`（SourceList v2 + liveSources） |
-| **TVBox 系** | `tvbox-sites.json`（`type:1` 直连 CMS） |
+## 覆盖范围
 
-## 订阅地址
+| 品类 | 支持方式 |
+|------|----------|
+| 影视点播 | `provide/vod` 探活（主路径） |
+| **短剧** | 内容/站名弱标签 `tags:["short"]`（综合站分类 + 抽样标题） |
+| **直播** | `lives` / `liveSources`（M3U，含多路 IPTV 种子） |
+| 动漫/剧集等 | 弱标签 `anime` / `tv` / `movie` / `variety` |
+| 成人 | `adult` / `isAdult` + 净版订阅 |
 
-| 用途 | URL |
-|------|-----|
-| 通用 | https://chhjb.github.io/cms-monitor/data/endpoints.json |
-| LibreTV | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
+> 短剧多数与长视频共用 CMS 接口，本项目用**标签**区分，而不是单独协议。  
+> 小说/漫画/听书未纳入（非当前壳主路径）。
+
+## 订阅
+
+| 用途 | 地址 |
+|------|------|
+| **通用** | https://chhjb.github.io/cms-monitor/data/endpoints.json |
+| LibreTV / MoonTV+ | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
 | LibreTV 净版 | https://chhjb.github.io/cms-monitor/data/libretv-sources-clean.json |
 | TVBox | https://chhjb.github.io/cms-monitor/data/tvbox-sites.json |
 | TVBox 净版 | https://chhjb.github.io/cms-monitor/data/tvbox-sites-clean.json |
 
-jsDelivr 备用：把路径换成  
-`https://cdn.jsdelivr.net/gh/chhjb/cms-monitor@main/docs/data/<文件名>`
+jsDelivr：`https://cdn.jsdelivr.net/gh/chhjb/cms-monitor@main/docs/data/<文件>`
 
 监控页：https://chhjb.github.io/cms-monitor/
 
-## 自主发现（不单靠上游）
+`endpoints.json` 字段含：`name, api, detail, adult, tags, protocol, latency_ms, success_rate`。
 
-```text
-catalog 记忆
-  + EXTRA 种子
-  + 多路上游（LibreTV 列表 / 聚合仓 / MaccmsResources / yoyo…）
-  + DISCOVERY_HOSTS 公开域名种子
-  + 品牌镜像补缺
-  + 常见路径变体（有上限）
-      → 探活筛选 → endpoints + 壳适配
-```
+## 自主发现
 
-上游挂了：记忆 + 主机种子 + 路径发现仍继续工作。
+种子 + 多路上游 + catalog 记忆 + 公开主机种子 + 路径变体（有上限）→ 探活筛选。
 
 ## 环境变量
 
-| 变量 | 默认 | 说明 |
-|------|------|------|
-| `EXPORT_ADAPTERS` | `1` | 写 LibreTV/TVBox；`0` 只写 endpoints |
-| `MAX_WORKERS` | `12` | 探活并发 |
-| `REPLACE_RATIO` | `0.5` | 可用骤降不覆盖 |
-| `ENABLE_REMOTE_DIR` | `0` | 远程目录增强 |
+`EXPORT_ADAPTERS`（默认 1）、`MAX_WORKERS`、`REPLACE_RATIO`、`ENABLE_REMOTE_DIR`
 
 ## 本地
 
