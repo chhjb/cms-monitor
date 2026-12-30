@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-30 15:10:40",
-  "total": 53,
+  "timestamp": "2026-12-30 15:50:37",
+  "total": 71,
   "data": [
     {
       "name": "索尼资源",
@@ -30,27 +30,27 @@
       "health": {
         "url": "https://suoniapi.com",
         "status_code": 500,
-        "response_time_ms": 221.9,
+        "response_time_ms": 175.23,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://suoniapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 27.49,
+        "response_time_ms": 13.88,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "我的秘密男友",
-          "攻略我的女上司",
-          "广州风云",
-          "欢乐集结号",
-          "野兽游戏第三季",
-          "不小心撞到了卓柏卡布拉",
-          "只要有空第五季",
-          "粽邪4：坤蒂拉娜"
+          "12月30日 26-27赛季NBA常规赛 魔术VS黄蜂",
+          "12月30日 26-27赛季NBA常规赛 篮网VS开拓者",
+          "12月30日 26-27赛季NBA常规赛 火箭VS湖人",
+          "12月30日 26-27赛季NBA常规赛 76人VS国王",
+          "潜力玛尔塔",
+          "侦探已死第二季",
+          "罗刹伶心",
+          "我的秘密男友"
         ]
       },
       "_success_rate": 1.0
@@ -126,14 +126,14 @@
       "health": {
         "url": "https://api.maoyanapi.top",
         "status_code": 500,
-        "response_time_ms": 584.23,
+        "response_time_ms": 528.68,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.maoyanapi.top/api.php/provide/vod",
         "status_code": 500,
-        "response_time_ms": 604.76,
+        "response_time_ms": 1468.64,
         "is_alive": false,
         "error": "HTTP 500",
         "content_adult": false,
@@ -214,27 +214,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
         "status_code": 500,
-        "response_time_ms": 363.98,
+        "response_time_ms": 494.18,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://bfzy2.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 270.24,
+        "response_time_ms": 383.79,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "明日乐园",
+          "悠长假期2026",
+          "天命之战",
           "命运好好玩",
           "小摊食圣第三季",
           "百变智多星",
           "孤灯遇暖:把她心点亮",
-          "婚潮无眠之夜,她不装了",
-          "孤灯遇暖,把她养成傲娇大小姐",
-          "我在恐怖游戏里当摸鱼NPC",
-          "我在恐怖游戏里当摸鱼NPC第二季"
+          "婚潮无眠之夜,她不装了"
         ]
       },
       "_success_rate": 1.0
@@ -267,27 +267,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
         "status_code": 500,
-        "response_time_ms": 84.9,
+        "response_time_ms": 235.09,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://hongniuzy2.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 74.69,
+        "response_time_ms": 45.22,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
+          "侦探已死第二季",
+          "家庭关系证明书",
           "百分百性契合的女人们",
           "明日乐园",
           "2027科学跨年之夜",
           "柳周爱情内测中",
           "小姐不熙娣2026",
-          "心机",
-          "2026年MBC演艺大赏",
-          "机动战士高达桑"
+          "心机"
         ]
       },
       "_success_rate": 1.0
@@ -320,27 +320,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/liangziziyuan",
         "status_code": 500,
-        "response_time_ms": 147.51,
+        "response_time_ms": 103.54,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://cj.lziapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 525.94,
+        "response_time_ms": 369.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "从路边摊到厨神之巅，顾客追我十条街第三季",
-          "国运求生，我的技能有亿点多",
-          "变美系统：我靠游戏惊艳全网",
-          "兽世末日，裙下之臣",
-          "浮生一梦愿君归山海",
-          "双F废柴，五个S级却只听我的",
-          "一碗热面等天晴",
-          "女人我最大"
+          "天命之战",
+          "重逢已陌",
+          "王爷的佛珠又碎了",
+          "情起屋檐下：八年后的女儿来催婚2",
+          "情起屋檐下：八年后的女儿来催婚",
+          "零魔力少女的魔校学习指南",
+          "规则改写：万人迷女主换我当",
+          "重生机甲女王：机甲不是这么开的！"
         ]
       },
       "_success_rate": 1.0
@@ -373,14 +373,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
         "status_code": 500,
-        "response_time_ms": 73.55,
+        "response_time_ms": 106.19,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod",
         "status_code": 200,
-        "response_time_ms": 28.42,
+        "response_time_ms": 49.99,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -426,27 +426,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
         "status_code": 500,
-        "response_time_ms": 106.66,
+        "response_time_ms": 88.62,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 74.99,
+        "response_time_ms": 125.12,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
+          "侦探已死第二季",
+          "家庭关系证明书",
           "百分百性契合的女人们",
           "明日乐园",
           "2027科学跨年之夜",
           "柳周爱情内测中",
           "小姐不熙娣2026",
-          "心机",
-          "2026年MBC演艺大赏",
-          "机动战士高达桑"
+          "心机"
         ]
       },
       "_success_rate": 1.0
@@ -479,14 +479,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/aidanyingshi",
         "status_code": 500,
-        "response_time_ms": 250.95,
+        "response_time_ms": 88.18,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://lovedan.net/api.php/provide/vod",
         "status_code": 403,
-        "response_time_ms": 25.06,
+        "response_time_ms": 22.75,
         "is_alive": false,
         "error": "HTTP 403 (接口受限，不计入可用)",
         "content_adult": false,
@@ -524,27 +524,27 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/360",
         "status_code": 500,
-        "response_time_ms": 91.15,
+        "response_time_ms": 86.23,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://360zy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1112.68,
+        "response_time_ms": 672.89,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "攻略我的女上司",
           "我的秘密男友",
           "只要有空第五季",
           "警是个大佬粤语",
           "警是个大佬国语",
           "爱·回家之三代同糖粤语",
           "爱·回家之三代同糖国语",
-          "心机2026",
-          "野兽游戏第三季"
+          "心机2026"
         ]
       },
       "_success_rate": 1.0
@@ -573,30 +573,30 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/youzhiziyuan",
         "status_code": 500,
-        "response_time_ms": 62.1,
+        "response_time_ms": 288.52,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.yyzy-tv.vip/inc/apijson.php",
         "status_code": 200,
-        "response_time_ms": 785.53,
+        "response_time_ms": 1865.53,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "\\u6211\\u662f\\u8d28\\u5b50\\uff0c\\u4ea6\\u662f\\u4ed6\\u730e\\u7269",
-          "\\u6211\\u5bb6\\u6e29\\u826f\\u592b\\u541b\\u600e\\u4f1a\\u662f\\u5927\\u9b54\\u5934",
-          "\\u6211\\u5e26\\u4fe9\\u5a03\\u653b\\u7565\\u592a\\u5b50",
-          "\\u4e3a\\u537f\\u6298\\u7efe",
-          "\\u4e66\\u5c3d\\u8d74\\u4eba\\u95f4",
-          "\\u624b\\u63e1\\u4e09\\u5341\\u4e07\\u5927\\u519b\\uff0c\\u6211\\u786c\\u521a\\u5929\\u547d\\u5973\\u4e3b",
-          "\\u963f\\u59d0\\u4e07\\u5c81",
-          "\\u767e\\u53d8\\u667a\\u591a\\u661f"
+          "\\u7a7f\\u8d8a\\u540e\\u4ece\\u5199\\u68c0\\u8ba8\\u5f00\\u59cb\\u5c01\\u795e",
+          "\\u9738\\u738b\\u9f99\\u5c0f\\u59d0\\u59d03",
+          "\\u6267\\u6708\\u5f52\\u7b2c\\u4e8c\\u5b63",
+          "\\u5386\\u52ab\\u5f52\\u6765\\u738b\\u6bcd\\u91cd\\u6574\\u4e09\\u754c\\u7b2c\\u4e09\\u5b63",
+          "\\u5386\\u52ab\\u5f52\\u6765\\u738b\\u6bcd\\u91cd\\u6574\\u4e09\\u754c",
+          "\\u7a7f\\u6210\\u6076\\u6bd2\\u5973\\u914d\\u540e\\u7537\\u4e3b\\u4ed6\\u7231\\u75af\\u4e86\\u7b2c\\u4e8c\\u5b63",
+          "\\u7262\\u72f1\\u6e38\\u620f\\u7b2c\\u4e8c\\u5b63",
+          "\\u547d\\u4e2d\\u6ce8\\u5b9a\\u6211\\u603c\\u4f60\\u7b2c\\u56db\\u5b63"
         ]
       },
-      "_success_rate": 0.9851
+      "_success_rate": 0.9853
     },
     {
       "name": "麒麟资源",
@@ -626,14 +626,14 @@
       "health": {
         "url": "https://www.ziyuanzu.com/source/qilinziyuan",
         "status_code": 500,
-        "response_time_ms": 61.4,
+        "response_time_ms": 117.6,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://qlys.cc/api.php/provide/vod",
         "status_code": 404,
-        "response_time_ms": 1448.34,
+        "response_time_ms": 1088.19,
         "is_alive": false,
         "error": "HTTP 404",
         "content_adult": false,
@@ -671,14 +671,14 @@
       "health": {
         "url": "https://m3u8.apiyhzy.com",
         "status_code": 500,
-        "response_time_ms": 358.94,
+        "response_time_ms": 300.63,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://m3u8.apiyhzy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 384.32,
+        "response_time_ms": 237.27,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -694,7 +694,7 @@
           "境遇双生"
         ]
       },
-      "_success_rate": 0.9851
+      "_success_rate": 0.9853
     },
     {
       "name": "黑料资源站",
@@ -724,14 +724,14 @@
       "health": {
         "url": "https://heiliaozyapi.com",
         "status_code": 500,
-        "response_time_ms": 722.33,
+        "response_time_ms": 741.3,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://heiliaozyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 422.92,
+        "response_time_ms": 216.97,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -1472,7 +1472,7 @@
       "api_health": {
         "url": "http://aosikazy.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 549.82,
+        "response_time_ms": 188.07,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -1525,20 +1525,20 @@
       "api_health": {
         "url": "https://360zy.com/api.php/seaxml/vod",
         "status_code": 200,
-        "response_time_ms": 2602.14,
+        "response_time_ms": 623.11,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "攻略我的女上司",
           "我的秘密男友",
           "只要有空第五季",
           "警是个大佬粤语",
           "警是个大佬国语",
           "爱·回家之三代同糖粤语",
           "爱·回家之三代同糖国语",
-          "心机2026",
-          "野兽游戏第三季"
+          "心机2026"
         ]
       },
       "_success_rate": 1.0
@@ -1571,14 +1571,14 @@
       "health": {
         "url": "https://api.juliang.live",
         "status_code": 404,
-        "response_time_ms": 914.35,
+        "response_time_ms": 862.37,
         "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "https://api.juliang.live/api/provide/vod",
         "status_code": 200,
-        "response_time_ms": 361.3,
+        "response_time_ms": 888.39,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1631,7 +1631,7 @@
       "api_health": {
         "url": "https://api.zeqaht.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 2189.04,
+        "response_time_ms": 2008.99,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1684,7 +1684,7 @@
       "api_health": {
         "url": "http://jyzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 18.95,
+        "response_time_ms": 34.04,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -1737,7 +1737,7 @@
       "api_health": {
         "url": "https://mujiziyuan00.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1146.41,
+        "response_time_ms": 1035.71,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1790,7 +1790,7 @@
       "api_health": {
         "url": "https://mujiziyuan01.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1146.49,
+        "response_time_ms": 1043.59,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1843,7 +1843,7 @@
       "api_health": {
         "url": "http://sdzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 173.74,
+        "response_time_ms": 147.4,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1896,7 +1896,7 @@
       "api_health": {
         "url": "https://mujiziyuan.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1225.87,
+        "response_time_ms": 1063.08,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -1949,7 +1949,7 @@
       "api_health": {
         "url": "http://slapibf.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 215.55,
+        "response_time_ms": 222.97,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -2002,7 +2002,7 @@
       "api_health": {
         "url": "https://sdzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 197.57,
+        "response_time_ms": 257.38,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -2055,7 +2055,7 @@
       "api_health": {
         "url": "http://sdzyapi.com/api.php/provide/vod/from/sdm3u8",
         "status_code": 200,
-        "response_time_ms": 387.7,
+        "response_time_ms": 365.74,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -2108,20 +2108,20 @@
       "api_health": {
         "url": "http://ffzy.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 55.75,
+        "response_time_ms": 38.24,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "疯子的葬礼",
           "高智能方程式赛车国语",
           "人工智能2026",
           "我的秘密男友",
           "她的私心交易",
           "侦探已死第二季",
           "潜力玛尔塔",
-          "心机(台剧)",
-          "警是个大佬粤语"
+          "心机(台剧)"
         ]
       },
       "_success_rate": 1.0
@@ -2161,20 +2161,20 @@
       "api_health": {
         "url": "http://caiji.jjzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1253.39,
+        "response_time_ms": 1115.84,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "悠长假期2026",
+          "明日乐园",
+          "侦探已死第2季",
           "豆腐妈妈",
           "百家讲坛",
           "第三调解室",
           "WTO姐妹会",
-          "广州风云",
-          "暗渡长明",
-          "警是个大佬国语",
-          "爱·回家之三代同糖国语"
+          "广州风云"
         ]
       },
       "_success_rate": 1.0
@@ -2214,20 +2214,20 @@
       "api_health": {
         "url": "https://hongniuzy3.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 139.07,
+        "response_time_ms": 155.35,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
+          "侦探已死第二季",
+          "家庭关系证明书",
           "百分百性契合的女人们",
           "明日乐园",
           "2027科学跨年之夜",
           "柳周爱情内测中",
           "小姐不熙娣2026",
-          "心机",
-          "2026年MBC演艺大赏",
-          "机动战士高达桑"
+          "心机"
         ]
       },
       "_success_rate": 1.0
@@ -2267,20 +2267,20 @@
       "api_health": {
         "url": "http://dyttzy5.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1060.46,
+        "response_time_ms": 1026.62,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "美食新闻报道",
-          "美凤有约",
-          "女子推理社第三季",
-          "一年一度笑声大会",
-          "野兽游戏第三季",
-          "高智能方程式赛车国语",
-          "人工智能2026",
-          "侦探已死第二季"
+          "疯子的葬礼",
+          "天命之战",
+          "百变智多星",
+          "阿姐万岁",
+          "女人我最大",
+          "命运好好玩",
+          "娱乐百分百",
+          "型男大主厨"
         ]
       },
       "_success_rate": 1.0
@@ -2363,20 +2363,20 @@
       "api_health": {
         "url": "https://dd.jzcbed.xyz/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 1023.85,
+        "response_time_ms": 987.4,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "两家人共一本家账",
-          "老宅三餐暖",
-          "神奇闺女护爸爸",
-          "窄巷老塔吊",
-          "守住咱的养老钱",
-          "魔法学院的东方剑",
-          "十年亲笔题稿",
-          "哈哈哈哈哈第4季"
+          "疯子的葬礼",
+          "侦探已死第2季",
+          "家庭关系证明书",
+          "工地不能停",
+          "三块肉换命",
+          "青山不负赶山人",
+          "创始人站在门外",
+          "后院种椒做香皂"
         ]
       },
       "_success_rate": 1.0
@@ -2416,20 +2416,20 @@
       "api_health": {
         "url": "https://api.wujinapi.cc/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 131.17,
+        "response_time_ms": 158.18,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
+          "境遇双生",
           "12月30日 26-27赛季NBA常规赛 篮网VS开拓者",
           "12月30日 26-27赛季NBA常规赛 火箭VS湖人",
           "12月30日 26-27赛季NBA常规赛 76人VS国王",
           "12月30日 26-27赛季NBA常规赛 魔术VS黄蜂",
           "潜力玛尔塔",
           "侦探已死第二季",
-          "罗刹伶心",
-          "我的秘密男友"
+          "罗刹伶心"
         ]
       },
       "_success_rate": 1.0
@@ -2469,20 +2469,20 @@
       "api_health": {
         "url": "https://lzizy8.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 484.55,
+        "response_time_ms": 331.77,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "item_count_est": 40,
         "sample_titles": [
-          "从路边摊到厨神之巅，顾客追我十条街第三季",
-          "国运求生，我的技能有亿点多",
-          "变美系统：我靠游戏惊艳全网",
-          "兽世末日，裙下之臣",
-          "浮生一梦愿君归山海",
-          "双F废柴，五个S级却只听我的",
-          "一碗热面等天晴",
-          "女人我最大"
+          "天命之战",
+          "重逢已陌",
+          "王爷的佛珠又碎了",
+          "情起屋檐下：八年后的女儿来催婚2",
+          "情起屋檐下：八年后的女儿来催婚",
+          "零魔力少女的魔校学习指南",
+          "规则改写：万人迷女主换我当",
+          "重生机甲女王：机甲不是这么开的！"
         ]
       },
       "_success_rate": 1.0
@@ -2522,7 +2522,7 @@
       "api_health": {
         "url": "https://ckzy.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 161.93,
+        "response_time_ms": 149.9,
         "is_alive": true,
         "error": null,
         "content_adult": true,
@@ -2575,23 +2575,783 @@
       "api_health": {
         "url": "http://jisuziyuan.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 401.45,
+        "response_time_ms": 534.81,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "item_count_est": 40,
         "sample_titles": [
+          "侦探已死第二季",
+          "家庭关系证明书",
           "百分百性契合的女人们",
           "明日乐园",
           "2027科学跨年之夜",
           "柳周爱情内测中",
           "小姐不熙娣2026",
-          "心机",
-          "2026年MBC演艺大赏",
-          "机动战士高达桑"
+          "心机"
         ]
       },
       "_success_rate": 1.0
+    },
+    {
+      "name": "天空资源",
+      "link": "",
+      "source_url": "",
+      "api": "https://api.tiankongapi.com/api.php/provide/vod/at/xml/from/tkm3u8",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_142",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://api.tiankongapi.com/api.php/provide/vod/at/xml/from/tkm3u8",
+        "status_code": 200,
+        "response_time_ms": 65.98,
+        "is_alive": false,
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "welcome"
+        ]
+      }
+    },
+    {
+      "name": "飞速综合资源",
+      "link": "",
+      "source_url": "",
+      "api": "https://feisuzyapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_143",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://feisuzyapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 947.2,
+        "is_alive": false,
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "麻花资源",
+      "link": "",
+      "source_url": "",
+      "api": "https://api.1080zyku.com/inc/api_mac10.php",
+      "api_type": "provide/vod",
+      "family": "other",
+      "players": [],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_144",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://api.1080zyku.com/inc/api_mac10.php",
+        "status_code": 200,
+        "response_time_ms": 410.67,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "item_count_est": 40,
+        "sample_titles": [
+          "\\u7a7f\\u8d8a\\u540e\\u4ece\\u5199\\u68c0\\u8ba8\\u5f00\\u59cb\\u5c01\\u795e",
+          "\\u9738\\u738b\\u9f99\\u5c0f\\u59d0\\u59d03",
+          "\\u6267\\u6708\\u5f52\\u7b2c\\u4e8c\\u5b63",
+          "\\u5386\\u52ab\\u5f52\\u6765\\u738b\\u6bcd\\u91cd\\u6574\\u4e09\\u754c\\u7b2c\\u4e09\\u5b63",
+          "\\u5386\\u52ab\\u5f52\\u6765\\u738b\\u6bcd\\u91cd\\u6574\\u4e09\\u754c",
+          "\\u7a7f\\u6210\\u6076\\u6bd2\\u5973\\u914d\\u540e\\u7537\\u4e3b\\u4ed6\\u7231\\u75af\\u4e86\\u7b2c\\u4e8c\\u5b63",
+          "\\u7262\\u72f1\\u6e38\\u620f\\u7b2c\\u4e8c\\u5b63",
+          "\\u547d\\u4e2d\\u6ce8\\u5b9a\\u6211\\u603c\\u4f60\\u7b2c\\u56db\\u5b63"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "39影视",
+      "link": "",
+      "source_url": "",
+      "api": "https://39kan.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_145",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://39kan.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Timeout",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "酷点资源",
+      "link": "",
+      "source_url": "",
+      "api": "https://kudian8.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_146",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://kudian8.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "快播资源",
+      "link": "",
+      "source_url": "",
+      "api": "http://kuaibozy.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_147",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "http://kuaibozy.com/api.php/provide/vod",
+        "status_code": 403,
+        "response_time_ms": 292.34,
+        "is_alive": false,
+        "error": "HTTP 403 (接口受限，不计入可用)",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "Just a moment..."
+        ]
+      }
+    },
+    {
+      "name": "乐活影视",
+      "link": "",
+      "source_url": "",
+      "api": "https://lehootv.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_148",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://lehootv.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "鱼乐资源",
+      "link": "",
+      "source_url": "",
+      "api": "https://api.yulecj.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_149",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "https://api.yulecj.com/api.php/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "番茄影院",
+      "link": "",
+      "source_url": "",
+      "api": "http://api.fqzy.cc/api.php",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "community",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "community"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "community_150",
+      "health": {
+        "url": "",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "No URL"
+      },
+      "api_health": {
+        "url": "http://api.fqzy.cc/api.php",
+        "status_code": 200,
+        "response_time_ms": 468.78,
+        "is_alive": false,
+        "error": "HTTP 200 但不是采集接口",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "suoniapi",
+      "link": "https://suoniapi.com",
+      "source_url": "https://suoniapi.com",
+      "api": "https://suoniapi.com/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://suoniapi.com",
+        "status_code": 500,
+        "response_time_ms": 125.26,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://suoniapi.com/provide/vod",
+        "status_code": 404,
+        "response_time_ms": 124.92,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "System Error"
+        ]
+      }
+    },
+    {
+      "name": "m3u8",
+      "link": "https://m3u8.apiyhzy.com",
+      "source_url": "https://m3u8.apiyhzy.com",
+      "api": "https://m3u8.apiyhzy.com/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://m3u8.apiyhzy.com",
+        "status_code": 500,
+        "response_time_ms": 231.86,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://m3u8.apiyhzy.com/provide/vod",
+        "status_code": 404,
+        "response_time_ms": 164.98,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "404 Not Found"
+        ]
+      }
+    },
+    {
+      "name": "索尼资源",
+      "link": "https://suoniapi.com",
+      "source_url": "https://suoniapi.com",
+      "api": "https://suoniapi.com/inc/api.php",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://suoniapi.com",
+        "status_code": 500,
+        "response_time_ms": 147.31,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://suoniapi.com/inc/api.php",
+        "status_code": 404,
+        "response_time_ms": 55.97,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "404 Not Found"
+        ]
+      }
+    },
+    {
+      "name": "索尼资源",
+      "link": "https://suoniapi.com",
+      "source_url": "https://suoniapi.com",
+      "api": "https://suoniapi.com/inc/apijson.php",
+      "api_type": "provide/vod",
+      "family": "json",
+      "players": [],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://suoniapi.com",
+        "status_code": 500,
+        "response_time_ms": 132.03,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://suoniapi.com/inc/apijson.php",
+        "status_code": 404,
+        "response_time_ms": 64.81,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "404 Not Found"
+        ]
+      }
+    },
+    {
+      "name": "索尼资源",
+      "link": "https://suoniapi.com",
+      "source_url": "https://suoniapi.com",
+      "api": "https://suoniapi.com/inc/api_mac10.php",
+      "api_type": "provide/vod",
+      "family": "other",
+      "players": [],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://suoniapi.com",
+        "status_code": 500,
+        "response_time_ms": 194.37,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://suoniapi.com/inc/api_mac10.php",
+        "status_code": 404,
+        "response_time_ms": 74.7,
+        "is_alive": false,
+        "error": "HTTP 404",
+        "content_adult": false,
+        "item_count_est": 1,
+        "sample_titles": [
+          "404 Not Found"
+        ]
+      }
+    },
+    {
+      "name": "快车资源",
+      "link": "https://caiji.kczyapi.com",
+      "source_url": "https://caiji.kczyapi.com",
+      "api": "https://caiji.kczyapi.com/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://caiji.kczyapi.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error"
+      },
+      "api_health": {
+        "url": "https://caiji.kczyapi.com/provide/vod",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "快车资源",
+      "link": "https://caiji.kczyapi.com",
+      "source_url": "https://caiji.kczyapi.com",
+      "api": "https://caiji.kczyapi.com/inc/api.php",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://caiji.kczyapi.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error"
+      },
+      "api_health": {
+        "url": "https://caiji.kczyapi.com/inc/api.php",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "快车资源",
+      "link": "https://caiji.kczyapi.com",
+      "source_url": "https://caiji.kczyapi.com",
+      "api": "https://caiji.kczyapi.com/inc/apijson.php",
+      "api_type": "provide/vod",
+      "family": "json",
+      "players": [],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://caiji.kczyapi.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error"
+      },
+      "api_health": {
+        "url": "https://caiji.kczyapi.com/inc/apijson.php",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
+    },
+    {
+      "name": "快车资源",
+      "link": "https://caiji.kczyapi.com",
+      "source_url": "https://caiji.kczyapi.com",
+      "api": "https://caiji.kczyapi.com/inc/api_mac10.php",
+      "api_type": "provide/vod",
+      "family": "other",
+      "players": [],
+      "description": "",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": "-",
+      "tags": [],
+      "speed": "-",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": null,
+      "health": {
+        "url": "https://caiji.kczyapi.com",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error"
+      },
+      "api_health": {
+        "url": "https://caiji.kczyapi.com/inc/api_mac10.php",
+        "status_code": null,
+        "response_time_ms": null,
+        "is_alive": false,
+        "error": "Connection Error",
+        "content_adult": false,
+        "item_count_est": 0,
+        "sample_titles": []
+      }
     }
   ]
 }
