@@ -1,43 +1,31 @@
 # cms-monitor
 
-**通用** MacCMS / 苹果 CMS `provide` 接口探活与目录维护，并适配主流壳。
+**通用** MacCMS / 苹果 CMS `provide` 接口探活与目录维护，并适配 LibreTV / MoonTV+ / TVBox。
 
-## 覆盖范围
+## 覆盖与边界（调研结论）
 
-| 品类 | 支持方式 |
-|------|----------|
-| 影视点播 | `provide/vod` 探活（主路径） |
-| **短剧** | 内容/站名弱标签 `tags:["short"]`（综合站分类 + 抽样标题） |
-| **直播** | `lives` / `liveSources`（M3U，含多路 IPTV 种子） |
-| 动漫/剧集等 | 弱标签 `anime` / `tv` / `movie` / `variety` |
-| 成人 | `adult` / `isAdult` + 净版订阅 |
-
-> 短剧多数与长视频共用 CMS 接口，本项目用**标签**区分，而不是单独协议。  
-> 小说/漫画/听书未纳入（非当前壳主路径）。
+| 品类 | 本项目做法 | 说明 |
+|------|------------|------|
+| 影视点播 | `provide/vod` 主路径 | 行业主流壳共同协议 |
+| **短剧** | 同协议 + `tags:short` + `wd=短剧` 二次确认 | 公开生态多数仍是 CMS，不是红果私有 API |
+| **直播** | M3U `liveSources`/`lives` | 接入日更校验列表（DailyIPTV / zhi35 / Collect-IPTV 等） |
+| 红果/番茄等 App 私有源 | **不接入** | 需逆向/签名，和通用监测目标不符 |
+| 小说/漫画/听书 | **不接入** | 非 provide/vod 主路径 |
 
 ## 订阅
 
 | 用途 | 地址 |
 |------|------|
-| **通用** | https://chhjb.github.io/cms-monitor/data/endpoints.json |
-| LibreTV / MoonTV+ | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
+| 通用 `endpoints.json` | https://chhjb.github.io/cms-monitor/data/endpoints.json |
+| LibreTV | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
 | LibreTV 净版 | https://chhjb.github.io/cms-monitor/data/libretv-sources-clean.json |
 | TVBox | https://chhjb.github.io/cms-monitor/data/tvbox-sites.json |
-| TVBox 净版 | https://chhjb.github.io/cms-monitor/data/tvbox-sites-clean.json |
 
 jsDelivr：`https://cdn.jsdelivr.net/gh/chhjb/cms-monitor@main/docs/data/<文件>`
 
-监控页：https://chhjb.github.io/cms-monitor/
-
-`endpoints.json` 字段含：`name, api, detail, adult, tags, protocol, latency_ms, success_rate`。
-
 ## 自主发现
 
-种子 + 多路上游 + catalog 记忆 + 公开主机种子 + 路径变体（有上限）→ 探活筛选。
-
-## 环境变量
-
-`EXPORT_ADAPTERS`（默认 1）、`MAX_WORKERS`、`REPLACE_RATIO`、`ENABLE_REMOTE_DIR`
+catalog 记忆 · 多路上游 · 公开主机种子 · 路径变体 · 短剧搜索增强 · 直播 M3U 探活
 
 ## 本地
 

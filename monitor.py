@@ -221,7 +221,15 @@ EXTRA_SOURCES = [
     # 短剧向：多数仍走 provide/vod，靠站名/内容标签识别
     {"name": "短剧综合·暴风", "api": "https://bfzyapi.com/api.php/provide/vod", "link": "https://bfzyapi.com", "tags": ["short", "vod"]},
     {"name": "短剧综合·量子", "api": "https://cj.lziapi.com/api.php/provide/vod", "link": "https://cj.lziapi.com", "tags": ["short", "vod"]},
+    {"name": "种子短剧", "api": "https://zzdj.cc/api.php/provide/vod", "link": "https://zzdj.cc", "tags": ["short"]},
+    {"name": "黑木耳", "api": "https://json.heimuer.xyz/api.php/provide/vod", "link": "https://json.heimuer.xyz"},
+    {"name": "华为吧", "api": "https://hw8.live/api.php/provide/vod", "link": "https://hw8.live"},
+    {"name": "飞速资源", "api": "https://www.feisuzyapi.com/api.php/provide/vod", "link": "https://www.feisuzyapi.com"},
+    {"name": "牛牛资源", "api": "https://api.niuniuzy.me/api.php/provide/vod", "link": "https://api.niuniuzy.me"},
+    {"name": "快车资源org", "api": "https://caiji.kuaichezy.org/api.php/provide/vod", "link": "https://caiji.kuaichezy.org"},
+    {"name": "母鸡资源", "api": "https://mujiziyuan00.com/api.php/provide/vod", "link": "https://mujiziyuan00.com", "tags": ["short", "vod"]},
 ]
+
 
 
 
@@ -251,7 +259,12 @@ EXTRA_LIVE = [
     {"name": "IPTV-org 中国大陆", "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u"},
     {"name": "IPTV-org Global", "url": "https://iptv-org.github.io/iptv/index.m3u"},
     {"name": "中国大陆 · fanmingming", "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u"},
-    {"name": "EPG demo", "url": "https://iptv-org.github.io/iptv/countries/cn.m3u", "epg": "https://iptv-org.github.io/epg/guides/cn/tv.cctv.com.epg.xml"},
+    # 日更/校验类（社区实测较多）
+    {"name": "DailyIPTV A级", "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u"},
+    {"name": "DailyIPTV 完整校验", "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u"},
+    {"name": "zhi35 IPTV", "url": "https://live.zhi35.com/iptv.m3u"},
+    {"name": "Collect-IPTV 优选", "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u"},
+    {"name": "ChinaIPTV 自动更新", "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8"},
 ]
 
 # 已知品牌备用域名（轻量主动补缺，不依赖上游）
@@ -776,7 +789,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "rating": s.get("_rating"),
         })
     core_doc = {
-        "schema": "cms-monitor.endpoints.v1",
+        "schema": "cms-monitor.endpoints.v1.1",
         "updated": timestamp,
         "project": PROJECT_NAME,
         "count": len(endpoints),
@@ -1293,6 +1306,28 @@ def probe_api(api: str) -> dict:
         signals = extract_catalog_signals(text)
         result["content_adult"] = bool(signals.get("content_adult"))
         result["content_short"] = bool(signals.get("content_short"))
+        # 二次确认：搜索「短剧」看是否有分类/结果（弱增强，失败忽略）
+        if result.get("is_alive") and not result.get("content_short"):
+            try:
+                from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
+                parts = urlsplit(target)
+                q = dict(parse_qsl(parts.query, keep_blank_values=True))
+                q["ac"] = q.get("ac") or "list"
+                q["wd"] = "短剧"
+                q["pg"] = "1"
+                short_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
+                sr = http_get(short_url, timeout=8, retries=0,
+                              headers={"Accept": "application/json, application/xml, text/xml, */*"})
+                st = (sr.text or "")[:12000]
+                if SHORT_RE.search(st) and ("list" in st or "vod_name" in st or "<video>" in st.lower()):
+                    hits = len(SHORT_RE.findall(st))
+                    if hits >= 1 and len(st) > 200:
+                        result["content_short"] = True
+                        if not result.get("sample_titles"):
+                            result["sample_titles"] = ["短剧"]
+            except Exception:
+                pass
+
         result["item_count_est"] = int(signals.get("item_count_est") or 0)
         result["sample_titles"] = signals.get("sample_titles") or []
         if resp.status_code in (401, 403):
