@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""采集站可用性监测 + LibreTV/TVBox 订阅生成（自用）。"""
+"""通用苹果 CMS / MacCMS provide 接口探活与目录维护；可选导出播放器订阅格式。"""
 
 
 import html as html_lib
@@ -34,8 +34,8 @@ def generate_slug(name: str) -> str:
 
 # —— 项目标识（独立项目，非任何上游 fork 的延续产品名）——
 PROJECT_NAME = "cms-monitor"
-PROJECT_TITLE = "采集站监测"
-PROJECT_TAGLINE = "采集站监测 · 订阅生成"
+PROJECT_TITLE = "CMS 采集接口监测"
+PROJECT_TAGLINE = "通用 MacCMS/Provide 接口探活 · 目录与声誉 · 可选播放器适配"
 
 # 可选远程目录增强（默认关闭，彻底独立；需要时 export ENABLE_REMOTE_DIR=1）
 REMOTE_DIR_API = os.environ.get("REMOTE_DIR_API", "https://www.ziyuanzu.com/api/v1")
@@ -424,7 +424,7 @@ def collect_live_sources() -> list[dict]:
 
 
 def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str = "docs/data", live_list: list | None = None):
-    """根据在线/接口可用的资源站生成主流播放器订阅文件。
+    """生成通用 endpoints + 可选播放器适配（LibreTV/TVBox，可忽略）。
 
     输出:
       - libretv-sources.json        LibreTV / MoonTV+ 完整版（名称带【黄】/【绿】标注）
@@ -600,8 +600,33 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "ads": [],
     }, count_key="sites")
 
-    # 纯数组
+    # 纯数组（兼容旧字段名）
     _write("sources-array.json", [{"name": s["name"], "url": s["url"]} for s in sources])
+
+    # —— 通用核心产物（不绑定任何播放器）——
+    endpoints = []
+    for s in sources:
+        endpoints.append({
+            "name": re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", s.get("name") or "").strip() or s.get("name"),
+            "api": s.get("url"),
+            "detail": s.get("detail") or "",
+            "adult": bool(s.get("isAdult")),
+            "protocol": "maccms-provide",
+        })
+    _write("endpoints.json", {
+        "schema": "cms-monitor.endpoints.v1",
+        "updated": timestamp,
+        "count": len(endpoints),
+        "endpoints": endpoints,
+        "lives": live_list or [],
+    })
+    _write("endpoints-clean.json", {
+        "schema": "cms-monitor.endpoints.v1",
+        "updated": timestamp,
+        "count": len([e for e in endpoints if not e["adult"]]),
+        "endpoints": [e for e in endpoints if not e["adult"]],
+        "lives": live_list or [],
+    })
 
     # 订阅元信息（便于面板/Agent 展示）
     _write("subscription-meta.json", {
@@ -611,12 +636,15 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "adult": len(sources) - len(clean),
         "live": len(live_list),
         "feeds": {
+            "endpoints": "data/endpoints.json",
+            "endpoints_clean": "data/endpoints-clean.json",
+            "array": "data/sources-array.json",
             "libretv": "data/libretv-sources.json",
             "libretv_clean": "data/libretv-sources-clean.json",
             "tvbox": "data/tvbox-sites.json",
             "tvbox_clean": "data/tvbox-sites-clean.json",
-            "array": "data/sources-array.json",
         },
+        "note": "core=endpoints.*; libretv/tvbox are optional adapters",
     })
 
 
