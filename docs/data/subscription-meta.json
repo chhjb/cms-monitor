@@ -1,20 +1,22 @@
 {
-  "timestamp": "2026-12-31 03:58:09",
+  "timestamp": "2026-12-31 07:27:51",
   "total": 87,
-  "clean": 56,
-  "adult": 31,
+  "clean": 39,
+  "adult": 48,
   "live": 14,
   "tags": {
-    "short": 68,
-    "anime": 2,
-    "adult": 31,
-    "vod": 84
+    "short": 57,
+    "anime": 1,
+    "adult": 48,
+    "vod": 85
   },
   "feeds": {
     "endpoints": "data/endpoints.json",
     "endpoints_clean": "data/endpoints-clean.json",
     "endpoints_short": "data/endpoints-short.json",
     "endpoints_adult": "data/endpoints-adult.json",
+    "endpoints_searchable": "data/endpoints-searchable.json",
+    "live": "data/live.json",
     "array": "data/sources-array.json",
     "libretv": "data/libretv-sources.json",
     "libretv_clean": "data/libretv-sources-clean.json",

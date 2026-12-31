@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31 03:58:09",
+  "timestamp": "2026-12-31 07:27:51",
   "overview": {
     "total": 185,
     "alive": 155,
@@ -11,16 +11,16 @@
     "note": "apiOnlineRate=本轮探测池命中率；订阅以 apiAlive 去重后为准，死链会逐步剪枝"
   },
   "responseTime": {
-    "avg": 486.1,
-    "min": 36.35,
-    "max": 2589.14,
-    "median": 409.19
+    "avg": 593.9,
+    "min": 48.73,
+    "max": 3048.24,
+    "median": 525.23
   },
   "apiResponseTime": {
-    "avg": 285.8,
-    "min": 12.48,
-    "max": 2105.3,
-    "median": 149.6
+    "avg": 354.0,
+    "min": 15.18,
+    "max": 2256.67,
+    "median": 204.35
   },
   "ratingDistribution": {
     "4.5-5.0": 0,
