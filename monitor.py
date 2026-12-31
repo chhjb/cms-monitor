@@ -44,6 +44,7 @@ REMOTE_DIR_API = os.environ.get("REMOTE_DIR_API", "https://www.ziyuanzu.com/api/
 REMOTE_DIR_SITE = os.environ.get("REMOTE_DIR_SITE", "https://www.ziyuanzu.com")
 ENABLE_REMOTE_DIR = os.environ.get("ENABLE_REMOTE_DIR", "0").strip() in ("1", "true", "True", "yes")
 EXPORT_ADAPTERS = os.environ.get("EXPORT_ADAPTERS", "1").strip() in ("1", "true", "True", "yes")
+STRICT_SEARCH = os.environ.get("STRICT_SEARCH", "0").strip() in ("1", "true", "True", "yes")
 REPLACE_RATIO = float(os.environ.get("REPLACE_RATIO", "0.5"))
 MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "12"))
 QUIET = os.environ.get("QUIET", "0").strip() in ("1", "true", "True", "yes")
@@ -713,6 +714,10 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
 
     # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
     sources.sort(key=lambda s: (1 if s["isAdult"] else 0, 0 if s.get("_searchable") else 1, -s["_success_rate"], s["_latency"], -s["_rating"]))
+    if STRICT_SEARCH:
+        # 仅保留实测可搜索的接口（社区「能搜到结果」标准）
+        sources = [s for s in sources if s.get("_searchable") is True]
+
 
     os.makedirs(data_dir, exist_ok=True)
 
@@ -864,6 +869,23 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "lives": core_doc.get("lives") or [],
     })
 
+    searchable_eps = [e for e in endpoints if e.get("searchable") is True]
+    _write("endpoints-searchable.json", {
+        "schema": "cms-monitor.endpoints.v1.1",
+        "kind": "searchable",
+        "updatedAt": timestamp,
+        "count": len(searchable_eps),
+        "endpoints": searchable_eps,
+        "lives": core_doc.get("lives") or [],
+    })
+    # 独立直播清单（对齐社区 live.json 习惯）
+    _write("live.json", {
+        "name": "直播源",
+        "updated": timestamp,
+        "total": len(live_list or []),
+        "liveSources": list(live_list or []),
+    })
+
     # 清理排序用内部字段（endpoints 已拷贝数值）
     for s in sources:
         s.pop("_latency", None)
@@ -890,6 +912,8 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "endpoints_clean": "data/endpoints-clean.json",
             "endpoints_short": "data/endpoints-short.json",
             "endpoints_adult": "data/endpoints-adult.json",
+            "endpoints_searchable": "data/endpoints-searchable.json",
+            "live": "data/live.json",
             "array": "data/sources-array.json",
             "libretv": "data/libretv-sources.json",
             "libretv_clean": "data/libretv-sources-clean.json",
@@ -1427,6 +1451,8 @@ def probe_api(api: str) -> dict:
             from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
             parts = urlsplit(target)
             base_q = dict(parse_qsl(parts.query, keep_blank_values=True))
+            # 短剧标签：仅靠「搜短剧有结果」会把几乎所有站标成 short（误标）
+            # 需要：首页抽样标题命中，或搜索结果标题命中率够高
             if not result.get("content_short"):
                 try:
                     q = dict(base_q)
@@ -1436,9 +1462,14 @@ def probe_api(api: str) -> dict:
                     short_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
                     sr = http_get(short_url, timeout=6, retries=0,
                                   headers={"Accept": "application/json, application/xml, text/xml, */*"})
-                    st = (sr.text or "")[:12000]
-                    if SHORT_RE.search(st) and ("list" in st or "vod_name" in st or "<video>" in st.lower()) and len(st) > 200:
-                        result["content_short"] = True
+                    st = (sr.text or "")[:16000]
+                    sig = extract_catalog_signals(st)
+                    titles = sig.get("sample_titles") or []
+                    if titles:
+                        hit = sum(1 for t in titles if SHORT_RE.search(t))
+                        # 至少 40% 标题像短剧，且不少于 2 条
+                        if hit >= 2 and hit / max(1, len(titles)) >= 0.4:
+                            result["content_short"] = True
                 except Exception:
                     pass
             try:
@@ -1450,7 +1481,9 @@ def probe_api(api: str) -> dict:
                 sr = http_get(su, timeout=6, retries=0,
                               headers={"Accept": "application/json, application/xml, text/xml, */*"})
                 st = (sr.text or "")[:16000]
-                if response_looks_like_catalog(st) and ("vod_name" in st or "list" in st or "<video>" in st.lower()):
+                if any(x in st for x in ("暂不支持搜索", "不支持搜索", "关闭搜索", "search disabled")):
+                    result["searchable"] = False
+                elif response_looks_like_catalog(st) and ("vod_name" in st or "list" in st or "<video>" in st.lower()):
                     result["searchable"] = True
                 elif sr.status_code < 400 and len(st) > 80:
                     result["searchable"] = False

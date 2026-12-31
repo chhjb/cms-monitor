@@ -9,6 +9,8 @@
 | 通用 | https://chhjb.github.io/cms-monitor/data/endpoints.json |
 | 短剧标签 | https://chhjb.github.io/cms-monitor/data/endpoints-short.json |
 | 净版 | https://chhjb.github.io/cms-monitor/data/endpoints-clean.json |
+| 可搜索 | https://chhjb.github.io/cms-monitor/data/endpoints-searchable.json |
+| 直播 | https://chhjb.github.io/cms-monitor/data/live.json |
 | LibreTV | https://chhjb.github.io/cms-monitor/data/libretv-sources.json |
 | LibreTV 净版 | https://chhjb.github.io/cms-monitor/data/libretv-sources-clean.json |
 | TVBox | https://chhjb.github.io/cms-monitor/data/tvbox-sites.json |
@@ -24,7 +26,7 @@ pip install -r requirements.txt
 python monitor.py
 ```
 
-环境变量（可选）：`MAX_WORKERS`、`REPLACE_RATIO`、`EXPORT_ADAPTERS=0` 可只出 endpoints。
+环境变量（可选）：`MAX_WORKERS`、`REPLACE_RATIO`、`EXPORT_ADAPTERS=0`、`STRICT_SEARCH=1`（仅保留可搜索接口）。
 
 ## 许可
 
