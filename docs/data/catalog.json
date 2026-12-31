@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31 07:32:43",
-  "total": 183,
+  "updated": "2026-12-31 13:33:24",
+  "total": 240,
   "sources": [
     {
       "name": "量子资源",
@@ -1098,6 +1098,348 @@
       "name": "最大资源备用",
       "api": "https://zuidazy.me/inc/apijson.php",
       "link": "https://zuidazy.me",
+      "source": "merged"
+    },
+    {
+      "name": "🎬豆瓣资源",
+      "api": "https://caiji.dbzy5.com/api.php/provide/vod",
+      "link": "https://dbzy.tv",
+      "source": "community"
+    },
+    {
+      "name": "🎬百度云zy",
+      "api": "https://pz.v88.qzz.io/api.php/provide/vod",
+      "link": "https://bdzy1.com",
+      "source": "community"
+    },
+    {
+      "name": "麒麟资源",
+      "api": "https://qlys.cc/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "itv_10",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "FreeOK",
+      "api": "https://freeokk.pro/api.php/provide/vod",
+      "link": "https://www.freeokk.pro",
+      "source": "community"
+    },
+    {
+      "name": "细胞网资源站",
+      "api": "https://xxibaozyw.com/api.php/provide/vod",
+      "link": "https://www.xxibaozyw.com",
+      "source": "community"
+    },
+    {
+      "name": "香蕉资源站",
+      "api": "https://xiangjiaozyw.com/api.php/provide/vod",
+      "link": "https://www.xiangjiaozyw.com",
+      "source": "community"
+    },
+    {
+      "name": "湿乐园资源站",
+      "api": "https://xxavs.com/api.php/provide/vod",
+      "link": "https://xxavs.com",
+      "source": "community"
+    },
+    {
+      "name": "豆瓣资源站",
+      "api": "https://dbzy.tv/api.php/provide/vod",
+      "link": "https://dbzy.tv",
+      "source": "community"
+    },
+    {
+      "name": "搜av资源站",
+      "api": "https://api.souavzyw.net/api.php/provide/vod",
+      "link": "https://api.souavzyw.net",
+      "source": "community"
+    },
+    {
+      "name": "天空资源",
+      "api": "https://api.tiankongapi.com/api.php/provide/vod/at/xml/from/tkm3u8",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "39影视",
+      "api": "https://39kan.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "酷点资源",
+      "api": "https://kudian8.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "快播资源",
+      "api": "http://kuaibozy.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "乐活影视",
+      "api": "https://lehootv.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "鱼乐资源",
+      "api": "https://api.yulecj.com/api.php/provide/vod",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "番茄影院",
+      "api": "http://api.fqzy.cc/api.php",
+      "link": "",
+      "source": "community"
+    },
+    {
+      "name": "最大资源备用",
+      "api": "https://zuidazy.me/inc/api_mac10.php",
+      "link": "https://zuidazy.me",
+      "source": "merged"
+    },
+    {
+      "name": "魔都资源",
+      "api": "https://mdzyapi.com/inc/api.php",
+      "link": "https://mdzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "魔都资源",
+      "api": "https://mdzyapi.com/inc/apijson.php",
+      "link": "https://mdzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "魔都资源",
+      "api": "https://mdzyapi.com/inc/api_mac10.php",
+      "link": "https://mdzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/inc/api.php",
+      "link": "https://suoniapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/inc/apijson.php",
+      "link": "https://suoniapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/inc/api_mac10.php",
+      "link": "https://suoniapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "茅台资源",
+      "api": "https://caiji.maotaizy.cc/inc/api.php",
+      "link": "https://caiji.maotaizy.cc",
+      "source": "merged"
+    },
+    {
+      "name": "茅台资源",
+      "api": "https://caiji.maotaizy.cc/inc/apijson.php",
+      "link": "https://caiji.maotaizy.cc",
+      "source": "merged"
+    },
+    {
+      "name": "茅台资源",
+      "api": "https://caiji.maotaizy.cc/inc/api_mac10.php",
+      "link": "https://caiji.maotaizy.cc",
+      "source": "merged"
+    },
+    {
+      "name": "极速资源",
+      "api": "https://jszyapi.com/inc/api.php",
+      "link": "https://jszyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "极速资源",
+      "api": "https://jszyapi.com/inc/apijson.php",
+      "link": "https://jszyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "极速资源",
+      "api": "https://jszyapi.com/inc/api_mac10.php",
+      "link": "https://jszyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源",
+      "api": "https://subocaiji.com/inc/api.php",
+      "link": "https://subocaiji.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源",
+      "api": "https://subocaiji.com/inc/apijson.php",
+      "link": "https://subocaiji.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源",
+      "api": "https://subocaiji.com/inc/api_mac10.php",
+      "link": "https://subocaiji.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源备用",
+      "api": "https://subocj.com/provide/vod",
+      "link": "https://subocj.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源备用",
+      "api": "https://subocj.com/inc/api.php",
+      "link": "https://subocj.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源备用",
+      "api": "https://subocj.com/inc/apijson.php",
+      "link": "https://subocj.com",
+      "source": "merged"
+    },
+    {
+      "name": "速播资源备用",
+      "api": "https://subocj.com/inc/api_mac10.php",
+      "link": "https://subocj.com",
+      "source": "merged"
+    },
+    {
+      "name": "新浪资源",
+      "api": "https://api.xinlangapi.com/inc/api.php",
+      "link": "https://api.xinlangapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "新浪资源",
+      "api": "https://api.xinlangapi.com/inc/apijson.php",
+      "link": "https://api.xinlangapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "新浪资源",
+      "api": "https://api.xinlangapi.com/inc/api_mac10.php",
+      "link": "https://api.xinlangapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "金鹰资源",
+      "api": "https://jyzyapi.com/inc/api.php",
+      "link": "https://jyzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "金鹰资源",
+      "api": "https://jyzyapi.com/inc/apijson.php",
+      "link": "https://jyzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "金鹰资源",
+      "api": "https://jyzyapi.com/inc/api_mac10.php",
+      "link": "https://jyzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "1080资源库",
+      "api": "https://api.1080zyku.com/api.php/provide/vod",
+      "link": "https://api.1080zyku.com",
+      "source": "merged"
+    },
+    {
+      "name": "1080资源库",
+      "api": "https://api.1080zyku.com/provide/vod",
+      "link": "https://api.1080zyku.com",
+      "source": "merged"
+    },
+    {
+      "name": "1080资源库",
+      "api": "https://api.1080zyku.com/inc/api.php",
+      "link": "https://api.1080zyku.com",
+      "source": "merged"
+    },
+    {
+      "name": "艾旦资源",
+      "api": "https://lovedan.net/provide/vod",
+      "link": "https://lovedan.net",
+      "source": "merged"
+    },
+    {
+      "name": "艾旦资源",
+      "api": "https://lovedan.net/inc/api.php",
+      "link": "https://lovedan.net",
+      "source": "merged"
+    },
+    {
+      "name": "艾旦资源",
+      "api": "https://lovedan.net/inc/apijson.php",
+      "link": "https://lovedan.net",
+      "source": "merged"
+    },
+    {
+      "name": "艾旦资源",
+      "api": "https://lovedan.net/inc/api_mac10.php",
+      "link": "https://lovedan.net",
+      "source": "merged"
+    },
+    {
+      "name": "爱坤资源",
+      "api": "https://ikunzyapi.com/inc/api.php",
+      "link": "https://ikunzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "爱坤资源",
+      "api": "https://ikunzyapi.com/inc/apijson.php",
+      "link": "https://ikunzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "爱坤资源",
+      "api": "https://ikunzyapi.com/inc/api_mac10.php",
+      "link": "https://ikunzyapi.com",
+      "source": "merged"
+    },
+    {
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/provide/vod",
+      "link": "https://api.maoyanapi.top",
+      "source": "merged"
+    },
+    {
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/inc/api.php",
+      "link": "https://api.maoyanapi.top",
+      "source": "merged"
+    },
+    {
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/inc/apijson.php",
+      "link": "https://api.maoyanapi.top",
+      "source": "merged"
+    },
+    {
+      "name": "猫眼资源",
+      "api": "https://api.maoyanapi.top/inc/api_mac10.php",
+      "link": "https://api.maoyanapi.top",
       "source": "merged"
     }
   ]
