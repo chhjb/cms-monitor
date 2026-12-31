@@ -33,6 +33,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run monitor
+        env:
+          QUIET: "1"
         run: python monitor.py
       - name: Clean old history
         run: |

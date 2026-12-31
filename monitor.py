@@ -46,6 +46,13 @@ ENABLE_REMOTE_DIR = os.environ.get("ENABLE_REMOTE_DIR", "0").strip() in ("1", "t
 EXPORT_ADAPTERS = os.environ.get("EXPORT_ADAPTERS", "1").strip() in ("1", "true", "True", "yes")
 REPLACE_RATIO = float(os.environ.get("REPLACE_RATIO", "0.5"))
 MAX_WORKERS = int(os.environ.get("MAX_WORKERS", "12"))
+QUIET = os.environ.get("QUIET", "0").strip() in ("1", "true", "True", "yes")
+
+
+def log(*args, **kwargs):
+    if not QUIET:
+        print(*args, **kwargs)
+
 
 TIMEOUT = 15
 HEADERS = {
@@ -569,7 +576,7 @@ def collect_live_sources() -> list[dict]:
 
     candidates = list(pool.values())
     alive = []
-    print(f"[INFO] 直播候选 {len(candidates)}，并发探测…")
+    log(f"[INFO] 直播候选 {len(candidates)}，并发探测…")
     workers = min(8, max(2, len(candidates) or 2))
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = {ex.submit(probe_live_m3u, it["url"]): it for it in candidates}
@@ -580,7 +587,7 @@ def collect_live_sources() -> list[dict]:
             except Exception as e:
                 h = {"is_alive": False, "error": str(e)[:80], "response_time_ms": None, "channels_est": 0}
             status = "可用" if h.get("is_alive") else f"不可用({h.get('error')})"
-            print(f"  [live] {it.get('name')}: {status}")
+            log(f"  [live] {it.get('name')}: {status}")
             if h.get("is_alive"):
                 entry = {
                     "name": it.get("name") or it["url"],
@@ -592,7 +599,7 @@ def collect_live_sources() -> list[dict]:
                     entry["epg"] = it["epg"]
                 alive.append(entry)
     alive.sort(key=lambda x: (x.get("latency_ms") or 99999, -(x.get("channels_est") or 0)))
-    print(f"[INFO] 直播可用 {len(alive)}")
+    log(f"[INFO] 直播可用 {len(alive)}")
     return alive
 
 
@@ -723,22 +730,35 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     live_list = live_list or []
     export_adapters = EXPORT_ADAPTERS
 
+    def _for_libretv(src_list):
+        """LibreTV/MoonTV+ 只认 name/url/detail/isAdult，去掉 tags 等扩展字段。"""
+        return [
+            {
+                "name": s.get("name"),
+                "url": s.get("url"),
+                "detail": s.get("detail") or "",
+                "isAdult": bool(s.get("isAdult")),
+            }
+            for s in src_list
+        ]
+
+    clean = [s for s in sources if not s["isAdult"]]
+
     # LibreTV 完整（可选适配器）
     export_adapters and _write("libretv-sources.json", {
         "name": "在线可用源",
         "version": 2,
         "updated": timestamp,
-        "sources": sources,
+        "sources": _for_libretv(sources),
         "liveSources": live_list,
     })
 
     # 净版
-    clean = [s for s in sources if not s["isAdult"]]
     export_adapters and _write("libretv-sources-clean.json", {
         "name": "净版可用源",
         "version": 2,
         "updated": timestamp,
-        "sources": clean,
+        "sources": _for_libretv(clean),
         "liveSources": live_list,
     })
 
@@ -839,6 +859,8 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         s.pop("_latency", None)
         s.pop("_rating", None)
         s.pop("_success_rate", None)
+        # tags 仅 endpoints 需要；纯数组订阅保持壳兼容
+        s.pop("tags", None)
 
     # 订阅元信息（便于面板/Agent 展示）
     _write("subscription-meta.json", {
