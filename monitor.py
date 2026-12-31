@@ -685,7 +685,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         success_rate = float(item.get("_success_rate") or 0.0)
 
         samples = list(api_h.get("sample_titles") or [])
-        tags = infer_content_tags(name=raw_name, samples=samples, api=api)
+        tags = infer_content_tags(name=raw_name, samples=samples, api=api, content_short=bool(api_h.get("content_short")))
         if api_h.get("content_short") and "short" not in tags:
             tags.insert(0, "short")
         if is_adult and "adult" not in tags:
@@ -1052,6 +1052,14 @@ def update_reputation(resources: list[dict], rep: dict) -> dict:
         total = entry["success"] + entry["fail"]
         entry["success_rate"] = round(entry["success"] / total, 4) if total else 0.0
         rep[key] = entry
+    drop_keys = [
+        k for k, v in list(rep.items())
+        if isinstance(v, dict)
+        and int(v.get("success") or 0) == 0
+        and int(v.get("fail") or 0) >= 5
+    ]
+    for k in drop_keys:
+        rep.pop(k, None)
     path = reputation_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
@@ -1059,7 +1067,7 @@ def update_reputation(resources: list[dict], rep: dict) -> dict:
         json.dump(rep, f, ensure_ascii=False, indent=2)
         f.write("\n")
     os.replace(tmp, path)
-    print(f"[INFO] 已更新声誉库 reputation.json ({len(rep)} 条)")
+    print(f"[INFO] 已更新声誉库 reputation.json ({len(rep)} 条, 剪死键 {len(drop_keys)})")
     return rep
 
 
@@ -1323,19 +1331,20 @@ TV_RE = re.compile(r"电视剧|连续剧|美剧|韩剧|日剧|港剧", re.I)
 VARIETY_RE = re.compile(r"综艺|晚会", re.I)
 
 
-def infer_content_tags(*, name: str = "", samples: list | None = None, api: str = "") -> list:
-    """从站名与抽样标题推断内容标签（弱标签，供通用 endpoints / 过滤用）。"""
-    blob = " ".join([name or "", " ".join(samples or []), api or ""])
+def infer_content_tags(*, name: str = "", samples: list | None = None, api: str = "", content_short: bool = False) -> list:
+    """短剧优先用探活 content_short；站名命中也可。避免分类名误标。"""
+    name_blob = name or ""
+    sample_blob = " ".join(samples or [])
     tags = []
-    if SHORT_RE.search(blob):
+    if content_short or SHORT_RE.search(name_blob):
         tags.append("short")
-    if ANIME_RE.search(blob):
+    if ANIME_RE.search(name_blob) or ANIME_RE.search(sample_blob):
         tags.append("anime")
-    if MOVIE_RE.search(blob):
+    if MOVIE_RE.search(name_blob):
         tags.append("movie")
-    if TV_RE.search(blob):
+    if TV_RE.search(name_blob):
         tags.append("tv")
-    if VARIETY_RE.search(blob):
+    if VARIETY_RE.search(name_blob):
         tags.append("variety")
     if not tags:
         tags.append("vod")
@@ -1349,7 +1358,7 @@ def extract_catalog_signals(text: str) -> dict:
     adult_hits = 0
     blob = text or ""
     # JSON 常见字段
-    for key in ("vod_name", "name", "title", "vod_title", "type_name"):
+    for key in ("vod_name", "vod_title", "title", "name"):  # 不含 type_name，避免分类名「短剧」污染
         for m in re.finditer(rf'"{key}"\s*:\s*"([^"]{{2,120}})"', blob):
             val = m.group(1)
             sample_titles.append(val)
@@ -1360,8 +1369,18 @@ def extract_catalog_signals(text: str) -> dict:
                 break
         if len(sample_titles) >= 40:
             break
-    # XML 粗提取
+    # total / vod_id 辅助计数（列表很长时标题抽样有上限）
+    mt = re.search(r'"total"\s*:\s*(\d+)', blob)
+    if mt:
+        try:
+            item_count = max(item_count, int(mt.group(1)))
+        except ValueError:
+            pass
     if item_count < 3:
+        item_count = max(item_count, len(re.findall(r'"vod_id"\s*:', blob)))
+
+    # XML 粗提取
+    if item_count < 3 and len(sample_titles) < 3:
         for m in re.finditer(r"<(?:name|title|vod_name)>([^<]{2,120})</(?:name|title|vod_name)>", blob, re.I):
             val = m.group(1).strip()
             sample_titles.append(val)
@@ -1374,7 +1393,8 @@ def extract_catalog_signals(text: str) -> dict:
     content_adult = adult_hits >= 2 or (adult_hits >= 1 and item_count <= 5)
     if not content_adult and CONTENT_ADULT_RE.search(joined):
         content_adult = True
-    content_short = bool(SHORT_RE.search(joined)) or sum(1 for t in sample_titles if SHORT_RE.search(t)) >= 2
+    short_hits = sum(1 for t in sample_titles if SHORT_RE.search(t))
+    content_short = short_hits >= 2 and short_hits / max(1, len(sample_titles)) >= 0.35
     return {
         "item_count_est": item_count,
         "adult_title_hits": adult_hits,
@@ -1926,7 +1946,7 @@ def main():
         if (r.get("api_health") or {}).get("is_alive", False)
     ]
     if not playable_list:
-        playable_list = online_list  # 兜底
+        print("[WARN] 本轮无可用接口，订阅依赖 should_replace 守卫保留旧数据")
 
     # 附加声誉分到 playable，供排序（成功率优先）
     try:
@@ -1976,15 +1996,21 @@ def main():
 
     # 统计数据
     ratings = []
+    rep_for_stats = load_reputation()
     for r in resources:
         raw = r.get("rating")
-        if raw in (None, "", "-", "未知"):
-            continue
-        try:
-            val = float(raw)
-        except (TypeError, ValueError):
-            continue
-        if val > 0:
+        val = None
+        if raw not in (None, "", "-", "未知"):
+            try:
+                val = float(raw)
+            except (TypeError, ValueError):
+                val = None
+        if not val or val <= 0:
+            key = normalize_api(r.get("api") or "").lower()
+            sr = float((rep_for_stats.get(key) or {}).get("success_rate") or 0)
+            if sr > 0:
+                val = 1.0 + min(1.0, sr) * 4.0
+        if val and val > 0:
             ratings.append(val)
     speed_dist = {}
     for r in resources:
@@ -2001,7 +2027,9 @@ def main():
             "apiAlive": api_alive_count,
             "apiOffline": len(resources) - api_alive_count,
             "apiOnlineRate": round(api_alive_count / len(resources) * 100, 1) if resources else 0,
-            "note": "apiOnlineRate=本轮探测池命中率；订阅以 apiAlive 去重后为准，死链会逐步剪枝",
+            "subscriptionCount": len({normalize_api((r.get("api") or "")).lower() for r in resources if (r.get("api_health") or {}).get("is_alive")}),
+            "searchableCount": sum(1 for r in resources if (r.get("api_health") or {}).get("searchable") is True),
+            "note": "apiOnlineRate=本轮探测池命中率；subscriptionCount=去重可用接口",
         },
         "responseTime": {
             "avg": round(sum(resp_times) / len(resp_times), 1) if resp_times else 0,
