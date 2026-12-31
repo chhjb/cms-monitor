@@ -1029,7 +1029,32 @@ def update_reputation(resources: list[dict], rep: dict) -> dict:
     return rep
 
 
+def should_keep_in_pool(api: str, rep: dict, *, max_fail_no_success: int = 3) -> bool:
+    """连续失败且从未成功过的接口不再进探测池，避免 404 变体拖垮可用率。"""
+    key = normalize_api(api or "").lower()
+    if not key:
+        return False
+    entry = rep.get(key) or {}
+    success = int(entry.get("success") or 0)
+    fail = int(entry.get("fail") or 0)
+    if success == 0 and fail >= max_fail_no_success:
+        return False
+    if success > 0 and fail >= max(8, success * 6):
+        return False
+    return True
+
+
+def prune_catalog_entries(entries: list[dict], rep: dict) -> list[dict]:
+    """写回 catalog 时丢掉长期无效条目。"""
+    kept = []
+    for e in entries:
+        if should_keep_in_pool(e.get("api") or "", rep, max_fail_no_success=3):
+            kept.append(e)
+    return kept
+
+
 def build_independent_pool() -> list[dict]:
+
     """构建独立资源池：catalog + EXTRA + community +（可选远程目录）。"""
     pool: dict[str, dict] = {}
 
