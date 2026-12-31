@@ -1061,16 +1061,25 @@ def build_independent_pool() -> list[dict]:
             "_source": source,
         }
 
-    # 1) 本地独立目录
+    rep = load_reputation()
+    skipped = 0
+
+    # 1) 本地独立目录（过滤长期失败条目）
     for e in load_catalog():
+        if not should_keep_in_pool(e.get("api") or "", rep):
+            skipped += 1
+            continue
         upsert(e.get("name"), e.get("api"), e.get("link") or "", source=e.get("source") or "catalog")
 
-    # 2) 内置优质种子
+    # 2) 内置优质种子（始终保留）
     for e in EXTRA_SOURCES:
         upsert(e.get("name"), e.get("api"), e.get("link") or "", source="extra")
 
     # 3) 社区公开订阅自动发现
     for e in fetch_community_sources():
+        if not should_keep_in_pool(e.get("api") or "", rep, max_fail_no_success=4):
+            skipped += 1
+            continue
         upsert(e.get("name"), e.get("api"), e.get("link") or "", source="community")
 
     # 4) 可选远程目录（默认关闭，保证完全独立）
@@ -1549,9 +1558,9 @@ def generate_html(data: dict, output_path: str):
   <div class="stat-card total"><div class="number">{total}</div><div class="label">资源站</div></div>
   <div class="stat-card online"><div class="number">{site_alive}</div><div class="label">站点在线</div></div>
   <div class="stat-card offline"><div class="number">{total - site_alive}</div><div class="label">站点离线</div></div>
-  <div class="stat-card online"><div class="number">{api_alive}</div><div class="label">接口可用</div></div>
-  <div class="stat-card offline"><div class="number">{total - api_alive}</div><div class="label">接口不可用</div></div>
-  <div class="stat-card rate"><div class="number">{rate}%</div><div class="label">接口可用率</div></div>
+  <div class="stat-card online"><div class="number">{api_alive}</div><div class="label">接口可用（进订阅）</div></div>
+  <div class="stat-card offline"><div class="number">{total - api_alive}</div><div class="label">本轮探测失败</div></div>
+  <div class="stat-card rate"><div class="number">{rate}%</div><div class="label">本轮探测池可用率</div></div>
 </div>
 <div class="toolbar">
   <input id="q" type="search" placeholder="搜索名称、接口、标签" aria-label="搜索">
@@ -1793,12 +1802,26 @@ def main():
                 "link": r.get("link") or r.get("source_url") or "",
                 "source": (r.get("tags") or ["merged"])[0] if r.get("tags") else "merged",
             })
-        # 合并旧 catalog，避免探测失败导致目录缩水
+        # 合并旧 catalog，并用声誉库剪掉长期无效
         old_cat = load_catalog()
         by_api = {normalize_api(x.get("api") or "").lower(): x for x in old_cat}
         for e in catalog_entries:
-            by_api[e["api"].lower()] = e
-        save_catalog(list(by_api.values()))
+            by_api[normalize_api(e.get("api") or "").lower()] = e
+        # 本次接口可用的强制保留
+        for r in resources:
+            if (r.get("api_health") or {}).get("is_alive"):
+                api = normalize_api(r.get("api") or "")
+                if api:
+                    by_api[api.lower()] = {
+                        "name": r.get("name") or api,
+                        "api": api,
+                        "link": r.get("link") or r.get("source_url") or "",
+                        "source": "alive",
+                    }
+        rep_now = load_reputation()
+        pruned = prune_catalog_entries(list(by_api.values()), rep_now)
+        save_catalog(pruned)
+        print(f"[INFO] catalog 剪枝 {len(by_api)} → {len(pruned)}")
     except Exception as e:
         print(f"[WARN] 更新 catalog 失败: {e}")
 
@@ -1890,6 +1913,7 @@ def main():
             "apiAlive": api_alive_count,
             "apiOffline": len(resources) - api_alive_count,
             "apiOnlineRate": round(api_alive_count / len(resources) * 100, 1) if resources else 0,
+            "note": "apiOnlineRate=本轮探测池命中率；订阅以 apiAlive 去重后为准，死链会逐步剪枝",
         },
         "responseTime": {
             "avg": round(sum(resp_times) / len(resp_times), 1) if resp_times else 0,
