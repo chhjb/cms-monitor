@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-31 07:27:51",
-  "total": 87,
-  "clean": 39,
-  "adult": 48,
+  "timestamp": "2026-12-31 07:32:43",
+  "total": 86,
+  "clean": 36,
+  "adult": 50,
   "live": 14,
   "tags": {
-    "short": 57,
+    "short": 54,
     "anime": 1,
-    "adult": 48,
-    "vod": 85
+    "adult": 50,
+    "vod": 32
   },
   "feeds": {
     "endpoints": "data/endpoints.json",

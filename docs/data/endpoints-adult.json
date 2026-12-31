@@ -1,20 +1,20 @@
 {
   "schema": "cms-monitor.endpoints.v1.1",
   "kind": "adult",
-  "updatedAt": "2026-12-31 07:27:51",
-  "count": 48,
+  "updatedAt": "2026-12-31 07:32:43",
+  "count": 50,
   "endpoints": [
     {
-      "name": "155资源站",
-      "api": "https://155api.com/api.php/provide/vod",
-      "detail": "https://155api.com",
+      "name": "金鹰资源",
+      "api": "https://jyzyapi.com/api.php/provide/vod",
+      "detail": "https://jyzyapi.com",
       "adult": true,
       "tags": [
-        "vod",
+        "short",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 15.18,
+      "latency_ms": 38.42,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -30,103 +30,7 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 59.18,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "金鹰资源",
-      "api": "https://jyzyapi.com/api.php/provide/vod",
-      "detail": "https://jyzyapi.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 90.67,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "麻豆资源站",
-      "api": "https://91md.me/api.php/provide/vod",
-      "detail": "https://91md.me",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 104.73,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "玉兔资源站",
-      "api": "https://apiyutu.com/api.php/provide/vod",
-      "detail": "https://apiyutu.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 113.19,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "爱坤资源",
-      "api": "https://ikunzyapi.com/api.php/provide/vod",
-      "detail": "https://ikunzyapi.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 114.06,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "老色X资源站",
-      "api": "https://apilsbzy1.com/api.php/provide/vod",
-      "detail": "https://apilsbzy1.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 114.65,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "滴滴资源站",
-      "api": "https://api.ddapi.cc/api.php/provide/vod",
-      "detail": "https://api.ddapi.cc",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 136.08,
+      "latency_ms": 65.69,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -141,7 +45,82 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 148.74,
+      "latency_ms": 80.63,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "麻豆资源站",
+      "api": "https://91md.me/api.php/provide/vod",
+      "detail": "https://91md.me",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 95.12,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "最大资源备用",
+      "api": "https://zuidazy.me/api.php/provide/vod",
+      "detail": "https://zuidazy.me",
+      "adult": true,
+      "tags": [
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 123.9,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "玉兔资源站",
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "detail": "https://apiyutu.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 142.04,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "老色X资源站",
+      "api": "https://apilsbzy1.com/api.php/provide/vod",
+      "detail": "https://apilsbzy1.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 144.76,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "滴滴资源站",
+      "api": "https://api.ddapi.cc/api.php/provide/vod",
+      "detail": "https://api.ddapi.cc",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 147.67,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -153,11 +132,10 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 170.21,
+      "latency_ms": 168.45,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -169,151 +147,40 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 206.01,
+      "latency_ms": 186.43,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "非凡官方",
-      "api": "https://ffzy.tv/api.php/provide/vod",
-      "detail": "https://www.ffzy.tv",
+      "name": "爱坤资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "detail": "https://ikunzyapi.com",
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 223.25,
+      "latency_ms": 219.43,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "百花资源站",
-      "api": "https://bhziyuan.com/api.php/provide/vod",
-      "detail": "https://bhziyuan.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 243.7,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "森林资源站",
-      "api": "https://slapibf.com/api.php/provide/vod",
-      "detail": "https://slapibf.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 255.13,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "杏吧资源站",
-      "api": "https://json.xingba222.com/api.php/provide/vod",
-      "detail": "https://json.xingba222.com",
+      "name": "🎬无广1线 (非凡)",
+      "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod",
+      "detail": "https://yonghu.ffzyapi8.com",
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 269.71,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "乐播资源站",
-      "api": "https://lbapi9.com/api.php/provide/vod",
-      "detail": "https://lbapi9.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 325.05,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "番号资源站",
-      "api": "http://fhapi9.com/api.php/provide/vod",
-      "detail": "http://fhapi9.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 330.68,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "大X子资源站",
-      "api": "https://apidanaizi.com/api.php/provide/vod",
-      "detail": "https://apidanaizi.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 350.24,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "ckzy采集",
-      "api": "https://ckzy.me/api.php/provide/vod",
-      "detail": "",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 377.85,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "魔都资源",
-      "api": "https://mdzyapi.com/api.php/provide/vod",
-      "detail": "https://www.mdzyapi.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 405.58,
+      "latency_ms": 234.35,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -328,133 +195,82 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 419.55,
+      "latency_ms": 241.41,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "非凡资源备用",
-      "api": "https://api.ffzyapi.com/api.php/provide/vod",
-      "detail": "https://api.ffzyapi.com",
+      "name": "155资源站",
+      "api": "https://155api.com/api.php/provide/vod",
+      "detail": "https://155api.com",
       "adult": true,
       "tags": [
         "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 259.91,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "森林资源站",
+      "api": "https://slapibf.com/api.php/provide/vod",
+      "detail": "https://slapibf.com",
+      "adult": true,
+      "tags": [
         "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 492.26,
+      "latency_ms": 271.38,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "itv_04",
-      "api": "https://lzizy8.com/api.php/provide/vod",
+      "name": "乐播资源站",
+      "api": "https://lbapi9.com/api.php/provide/vod",
+      "detail": "https://lbapi9.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 287.65,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "ckzy采集",
+      "api": "https://ckzy.me/api.php/provide/vod",
       "detail": "",
       "adult": true,
       "tags": [
-        "short",
         "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 492.63,
+      "latency_ms": 298.04,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "非凡资源",
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
-      "detail": "https://cj.ffzyapi.com",
+      "name": "番号资源站",
+      "api": "http://fhapi9.com/api.php/provide/vod",
+      "detail": "http://fhapi9.com",
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 512.15,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "量子資源",
-      "api": "http://cj.lziapi.com/api.php/provide/vod",
-      "detail": "https://www.ziyuanzu.com/source/liangziziyuan",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 590.11,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "辣椒资源站",
-      "api": "https://apilj.com/api.php/provide/vod",
-      "detail": "https://apilj.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 824.16,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "精品X资源站",
-      "api": "https://jingpinx.com/api.php/provide/vod",
-      "detail": "https://www.jingpinx.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 885.18,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "🎬无广1线 (非凡)",
-      "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod",
-      "detail": "https://yonghu.ffzyapi8.com",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 925.97,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "鲨鱼资源站",
-      "api": "https://shayuapi.com/api.php/provide/vod",
-      "detail": "https://shayuapi.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 957.3,
+      "latency_ms": 320.63,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -469,7 +285,82 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 963.52,
+      "latency_ms": 336.1,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "大X子资源站",
+      "api": "https://apidanaizi.com/api.php/provide/vod",
+      "detail": "https://apidanaizi.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 345.66,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "非凡资源",
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+      "detail": "https://cj.ffzyapi.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 385.31,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "杏吧资源站",
+      "api": "https://json.xingba222.com/api.php/provide/vod",
+      "detail": "https://json.xingba222.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 445.23,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "非凡资源备用",
+      "api": "https://api.ffzyapi.com/api.php/provide/vod",
+      "detail": "https://api.ffzyapi.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 463.9,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "itv_04",
+      "api": "https://lzizy8.com/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 519.3,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -481,11 +372,100 @@
       "adult": true,
       "tags": [
         "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 568.06,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "量子資源",
+      "api": "http://cj.lziapi.com/api.php/provide/vod",
+      "detail": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 648.92,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "魔都资源",
+      "api": "https://mdzyapi.com/api.php/provide/vod",
+      "detail": "https://www.mdzyapi.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 665.8,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "百花资源站",
+      "api": "https://bhziyuan.com/api.php/provide/vod",
+      "detail": "https://bhziyuan.com",
+      "adult": true,
+      "tags": [
         "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 964.89,
+      "latency_ms": 755.25,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "辣椒资源站",
+      "api": "https://apilj.com/api.php/provide/vod",
+      "detail": "https://apilj.com",
+      "adult": true,
+      "tags": [
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 821.9,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "鲨鱼资源站",
+      "api": "https://shayuapi.com/api.php/provide/vod",
+      "detail": "https://shayuapi.com",
+      "adult": true,
+      "tags": [
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 935.88,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "精品X资源站",
+      "api": "https://jingpinx.com/api.php/provide/vod",
+      "detail": "https://www.jingpinx.com",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 942.27,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -497,27 +477,10 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 982.16,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "巨量",
-      "api": "https://api.juliang.live/api/provide/vod",
-      "detail": "https://api.juliang.live",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 1042.61,
+      "latency_ms": 1004.62,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -529,43 +492,25 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1047.36,
+      "latency_ms": 1054.8,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
     },
     {
-      "name": "itv_08",
-      "api": "http://dyttzy5.tv/api.php/provide/vod",
+      "name": "itv_09",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
       "detail": "",
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1153.3,
-      "success_rate": 1.0,
-      "searchable": true,
-      "rating": 5.0
-    },
-    {
-      "name": "母鸡资源(镜像)",
-      "api": "https://mujiziyuan01.com/api.php/provide/vod",
-      "detail": "",
-      "adult": true,
-      "tags": [
-        "short",
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 1188.06,
+      "latency_ms": 1150.84,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -577,11 +522,55 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1833.37,
+      "latency_ms": 1275.16,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "母鸡资源(镜像)",
+      "api": "https://mujiziyuan01.com/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1280.06,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "itv_08",
+      "api": "http://dyttzy5.tv/api.php/provide/vod",
+      "detail": "",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1340.89,
+      "success_rate": 1.0,
+      "searchable": true,
+      "rating": 5.0
+    },
+    {
+      "name": "巨量",
+      "api": "https://api.juliang.live/api/provide/vod",
+      "detail": "https://api.juliang.live",
+      "adult": true,
+      "tags": [
+        "short",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 1436.21,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -593,11 +582,10 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1873.29,
+      "latency_ms": 1947.56,
       "success_rate": 1.0,
       "searchable": true,
       "rating": 5.0
@@ -609,12 +597,11 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 667.29,
-      "success_rate": 0.987,
+      "latency_ms": 738.77,
+      "success_rate": 0.9872,
       "searchable": true,
       "rating": 4.95
     },
@@ -625,12 +612,11 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1013.66,
-      "success_rate": 0.987,
+      "latency_ms": 948.57,
+      "success_rate": 0.9872,
       "searchable": true,
       "rating": 4.95
     },
@@ -644,8 +630,23 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 64.36,
-      "success_rate": 0.974,
+      "latency_ms": 58.53,
+      "success_rate": 0.9744,
+      "searchable": true,
+      "rating": 4.9
+    },
+    {
+      "name": "最大资源",
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
+      "detail": "https://api.zuidapi.com",
+      "adult": true,
+      "tags": [
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 154.03,
+      "success_rate": 0.9744,
       "searchable": true,
       "rating": 4.9
     },
@@ -656,12 +657,11 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 364.56,
-      "success_rate": 0.974,
+      "latency_ms": 312.99,
+      "success_rate": 0.9744,
       "searchable": true,
       "rating": 4.9
     },
@@ -672,12 +672,11 @@
       "adult": true,
       "tags": [
         "short",
-        "vod",
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 51.58,
-      "success_rate": 0.9221,
+      "latency_ms": 50.26,
+      "success_rate": 0.9231,
       "searchable": true,
       "rating": 4.69
     },
@@ -691,10 +690,10 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 430.28,
-      "success_rate": 0.8571,
+      "latency_ms": 25.14,
+      "success_rate": 0.859,
       "searchable": true,
-      "rating": 4.43
+      "rating": 4.44
     },
     {
       "name": "牛牛资源",
@@ -706,25 +705,10 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 157.57,
+      "latency_ms": 128.33,
       "success_rate": 1.0,
       "searchable": false,
       "rating": 5.0
-    },
-    {
-      "name": "奥斯卡资源站",
-      "api": "https://aosikazy.com/api.php/provide/vod",
-      "detail": "https://aosikazy.com",
-      "adult": true,
-      "tags": [
-        "vod",
-        "adult"
-      ],
-      "protocol": "maccms-provide",
-      "latency_ms": 159.45,
-      "success_rate": 0.987,
-      "searchable": null,
-      "rating": 4.95
     },
     {
       "name": "鸭鸭资源站",
@@ -736,9 +720,24 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 175.09,
-      "success_rate": 0.987,
+      "latency_ms": 126.63,
+      "success_rate": 0.9872,
       "searchable": false,
+      "rating": 4.95
+    },
+    {
+      "name": "奥斯卡资源站",
+      "api": "https://aosikazy.com/api.php/provide/vod",
+      "detail": "https://aosikazy.com",
+      "adult": true,
+      "tags": [
+        "vod",
+        "adult"
+      ],
+      "protocol": "maccms-provide",
+      "latency_ms": 130.51,
+      "success_rate": 0.9872,
+      "searchable": null,
       "rating": 4.95
     },
     {
@@ -751,8 +750,8 @@
         "adult"
       ],
       "protocol": "maccms-provide",
-      "latency_ms": 1126.45,
-      "success_rate": 0.987,
+      "latency_ms": 1048.96,
+      "success_rate": 0.9872,
       "searchable": null,
       "rating": 4.95
     }
