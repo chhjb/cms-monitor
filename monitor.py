@@ -870,10 +870,10 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "adult": len(sources) - len(clean),
         "live": len(live_list),
         "tags": {
-            "short": sum(1 for s in sources if "short" in (s.get("tags") or [])),
-            "anime": sum(1 for s in sources if "anime" in (s.get("tags") or [])),
-            "adult": sum(1 for s in sources if s.get("isAdult")),
-            "vod": sum(1 for s in sources if "vod" in (s.get("tags") or [])),
+            "short": sum(1 for e in endpoints if "short" in (e.get("tags") or [])),
+            "anime": sum(1 for e in endpoints if "anime" in (e.get("tags") or [])),
+            "adult": sum(1 for e in endpoints if e.get("adult")),
+            "vod": sum(1 for e in endpoints if "vod" in (e.get("tags") or [])),
         },
         "feeds": {
             "endpoints": "data/endpoints.json",
@@ -1843,18 +1843,23 @@ def main():
                         "link": r.get("link") or r.get("source_url") or "",
                         "source": "alive",
                     }
-        rep_now = load_reputation()
+        # 先写声誉（含本轮成功/失败），再剪枝，同轮即可丢掉纯失败接口
+        try:
+            rep_now = load_reputation()
+            update_reputation(resources, rep_now)
+        except Exception as e:
+            print(f"[WARN] 更新 reputation 失败: {e}")
+            rep_now = load_reputation()
         pruned = prune_catalog_entries(list(by_api.values()), rep_now)
         save_catalog(pruned)
         print(f"[INFO] catalog 剪枝 {len(by_api)} → {len(pruned)}")
     except Exception as e:
         print(f"[WARN] 更新 catalog 失败: {e}")
-
-    try:
-        rep = load_reputation()
-        update_reputation(resources, rep)
-    except Exception as e:
-        print(f"[WARN] 更新 reputation 失败: {e}")
+        try:
+            rep = load_reputation()
+            update_reputation(resources, rep)
+        except Exception as e2:
+            print(f"[WARN] 更新 reputation 失败: {e2}")
 
     # 生成主流播放器订阅（LibreTV / MoonTV+ / TVBox）
     # 优先使用「接口可用」的列表，而不是仅站点首页在线
