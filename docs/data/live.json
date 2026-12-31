@@ -1,92 +1,92 @@
 {
   "name": "直播源",
-  "updated": "2026-12-31 13:33:24",
+  "updated": "2026-12-31 22:54:25",
   "total": 14,
   "liveSources": [
     {
       "name": "IPTV-org 中国大陆",
       "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
-      "latency_ms": 15.72,
+      "latency_ms": 13.83,
       "channels_est": 130
+    },
+    {
+      "name": "IPTV-ORG 新闻台",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "latency_ms": 17.54,
+      "channels_est": 67
     },
     {
       "name": "IPTV-org Global",
       "url": "https://iptv-org.github.io/iptv/index.m3u",
-      "latency_ms": 27.68,
+      "latency_ms": 37.27,
       "channels_est": 82
-    },
-    {
-      "name": "Collect-IPTV 优选",
-      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
-      "latency_ms": 29.16,
-      "channels_est": 84
-    },
-    {
-      "name": "DailyIPTV A级",
-      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
-      "latency_ms": 29.98,
-      "channels_est": 63
-    },
-    {
-      "name": "DailyIPTV 完整校验",
-      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
-      "latency_ms": 31.78,
-      "channels_est": 71
     },
     {
       "name": "国内电视 · IPTV-org",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "latency_ms": 33.78,
+      "latency_ms": 46.36,
       "channels_est": 85
     },
     {
       "name": "ChinaIPTV 自动更新",
       "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
-      "latency_ms": 36.8,
+      "latency_ms": 58.5,
       "channels_est": 61
+    },
+    {
+      "name": "Collect-IPTV 优选",
+      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
+      "latency_ms": 60.36,
+      "channels_est": 84
     },
     {
       "name": "港澳台及海外 · YueChan",
       "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
-      "latency_ms": 65.86,
+      "latency_ms": 69.42,
       "channels_est": 82
-    },
-    {
-      "name": "IPTV-ORG 新闻台",
-      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
-      "latency_ms": 90.71,
-      "channels_est": 67
     },
     {
       "name": "IPTV-ORG 中文台",
       "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
-      "latency_ms": 92.34,
+      "latency_ms": 87.0,
       "channels_est": 85,
       "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
       "name": "国产直播 (xykt)",
       "url": "https://xykt-fix.github.io/unf.m3u",
-      "latency_ms": 103.77,
+      "latency_ms": 87.28,
       "channels_est": 60
-    },
-    {
-      "name": "中国大陆 · fanmingming",
-      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
-      "latency_ms": 142.08,
-      "channels_est": 48
     },
     {
       "name": "聚合全部",
       "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
-      "latency_ms": 283.53,
-      "channels_est": 95,
+      "latency_ms": 116.03,
+      "channels_est": 94,
       "epg": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/epg/e.xml"
+    },
+    {
+      "name": "DailyIPTV 完整校验",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
+      "latency_ms": 153.89,
+      "channels_est": 71
+    },
+    {
+      "name": "中国大陆 · fanmingming",
+      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+      "latency_ms": 235.61,
+      "channels_est": 48
+    },
+    {
+      "name": "DailyIPTV A级",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
+      "latency_ms": 250.42,
+      "channels_est": 63
     },
     {
       "name": "zhi35 IPTV",
       "url": "https://live.zhi35.com/iptv.m3u",
-      "latency_ms": 488.79,
+      "latency_ms": 475.01,
       "channels_est": 52
     }
   ]
