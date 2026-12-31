@@ -259,7 +259,10 @@ COMMUNITY_FEEDS = [
     "https://cdn.jsdelivr.net/gh/ZhaoYunxiong/MaccmsResources@main/Site.json",
     "https://raw.githubusercontent.com/ZhaoYunxiong/MaccmsResources/main/Site.json",
     "https://cdn.jsdelivr.net/gh/waifu-project/v1@latest/yoyo.json",
+    "https://cdn.jsdelivr.net/gh/cms-player/vod-source@main/source.json",
+    "https://raw.githubusercontent.com/cms-player/vod-source/main/source.json",
 ]
+
 
 # 直播源种子（LibreTV liveSources：M3U 列表）
 EXTRA_LIVE = [
@@ -366,7 +369,7 @@ def seed_discovery_hosts(pool: dict) -> int:
     return added
 
 
-def expand_path_variants(pool: dict, limit: int = 80) -> int:
+def expand_path_variants(pool: dict, limit: int = 40) -> int:
     """对池中主机补常见路径，最多 limit 条，避免 Actions 超时。"""
     added = 0
     hosts = {}
@@ -696,6 +699,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "_latency": latency if latency is not None else 99999.0,
             "_rating": rating_f,
             "_success_rate": success_rate,
+            "_searchable": api_h.get("searchable"),
         })
 
     # 同主机只留延迟最低的一条（减少金鹰/光速多镜像刷屏）
@@ -708,7 +712,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     sources = list(by_host.values())
 
     # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
-    sources.sort(key=lambda s: (1 if s["isAdult"] else 0, -s["_success_rate"], s["_latency"], -s["_rating"]))
+    sources.sort(key=lambda s: (1 if s["isAdult"] else 0, 0 if s.get("_searchable") else 1, -s["_success_rate"], s["_latency"], -s["_rating"]))
 
     os.makedirs(data_dir, exist_ok=True)
 
@@ -805,6 +809,11 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     endpoints = []
     for s in sources:
         clean_name = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", s.get("name") or "").strip() or s.get("name")
+        sr = float(s.get("_success_rate") or 0)
+        if sr > 0:
+            rating_show = round(1.0 + min(1.0, sr) * 4.0, 2)
+        else:
+            rating_show = s.get("_rating") or 0
         endpoints.append({
             "name": clean_name,
             "api": s.get("url"),
@@ -814,7 +823,8 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "protocol": "maccms-provide",
             "latency_ms": s.get("_latency"),
             "success_rate": s.get("_success_rate"),
-            "rating": s.get("_rating"),
+            "searchable": s.get("_searchable"),
+            "rating": rating_show,
         })
     core_doc = {
         "schema": "cms-monitor.endpoints.v1.1",
@@ -1166,7 +1176,7 @@ def build_independent_pool() -> list[dict]:
     except Exception as e:
         print(f"[WARN] 品牌镜像扩展失败: {e}")
     try:
-        n_path = expand_path_variants(pool, limit=80)
+        n_path = expand_path_variants(pool, limit=40)
         if n_path:
             print(f"[INFO] 路径变体补入 {n_path} 个（探活筛选）")
     except Exception as e:
@@ -1360,6 +1370,7 @@ def probe_api(api: str) -> dict:
         "error": None,
         "content_adult": False,
         "content_short": False,
+        "searchable": None,
         "item_count_est": 0,
         "sample_titles": [],
     }
@@ -1394,36 +1405,13 @@ def probe_api(api: str) -> dict:
         signals = extract_catalog_signals(text)
         result["content_adult"] = bool(signals.get("content_adult"))
         result["content_short"] = bool(signals.get("content_short"))
-        # 二次确认：搜索「短剧」看是否有分类/结果（弱增强，失败忽略）
-        if result.get("is_alive") and not result.get("content_short"):
-            try:
-                from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
-                parts = urlsplit(target)
-                q = dict(parse_qsl(parts.query, keep_blank_values=True))
-                q["ac"] = q.get("ac") or "list"
-                q["wd"] = "短剧"
-                q["pg"] = "1"
-                short_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
-                sr = http_get(short_url, timeout=8, retries=0,
-                              headers={"Accept": "application/json, application/xml, text/xml, */*"})
-                st = (sr.text or "")[:12000]
-                if SHORT_RE.search(st) and ("list" in st or "vod_name" in st or "<video>" in st.lower()):
-                    hits = len(SHORT_RE.findall(st))
-                    if hits >= 1 and len(st) > 200:
-                        result["content_short"] = True
-                        if not result.get("sample_titles"):
-                            result["sample_titles"] = ["短剧"]
-            except Exception:
-                pass
-
         result["item_count_est"] = int(signals.get("item_count_est") or 0)
-        result["sample_titles"] = signals.get("sample_titles") or []
+        result["sample_titles"] = list(signals.get("sample_titles") or [])
+        result["searchable"] = None
         if resp.status_code in (401, 403):
-            # 受限接口：能连上但列表不可用，订阅里价值低 → 不标可用
             result["is_alive"] = False
             result["error"] = f"HTTP {resp.status_code} (接口受限，不计入可用)"
         elif resp.status_code < 400 and response_looks_like_catalog(text):
-            # 必须能看到条目，空壳目录不算可用
             if result["item_count_est"] <= 0:
                 result["is_alive"] = False
                 result["error"] = "接口像目录但无列表条目"
@@ -1433,6 +1421,41 @@ def probe_api(api: str) -> dict:
             result["error"] = f"HTTP {resp.status_code} 但不是采集接口"
         else:
             result["error"] = f"HTTP {resp.status_code}"
+
+        # 仅确认可用后再做短剧标签 + 可搜索性探测（借鉴社区「实测能搜」）
+        if result.get("is_alive"):
+            from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
+            parts = urlsplit(target)
+            base_q = dict(parse_qsl(parts.query, keep_blank_values=True))
+            if not result.get("content_short"):
+                try:
+                    q = dict(base_q)
+                    q["ac"] = q.get("ac") or "list"
+                    q["wd"] = "短剧"
+                    q["pg"] = "1"
+                    short_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
+                    sr = http_get(short_url, timeout=6, retries=0,
+                                  headers={"Accept": "application/json, application/xml, text/xml, */*"})
+                    st = (sr.text or "")[:12000]
+                    if SHORT_RE.search(st) and ("list" in st or "vod_name" in st or "<video>" in st.lower()) and len(st) > 200:
+                        result["content_short"] = True
+                except Exception:
+                    pass
+            try:
+                q = dict(base_q)
+                q["ac"] = q.get("ac") or "list"
+                q["wd"] = "电影"
+                q["pg"] = "1"
+                su = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
+                sr = http_get(su, timeout=6, retries=0,
+                              headers={"Accept": "application/json, application/xml, text/xml, */*"})
+                st = (sr.text or "")[:16000]
+                if response_looks_like_catalog(st) and ("vod_name" in st or "list" in st or "<video>" in st.lower()):
+                    result["searchable"] = True
+                elif sr.status_code < 400 and len(st) > 80:
+                    result["searchable"] = False
+            except Exception:
+                result["searchable"] = None
     except requests.exceptions.Timeout:
         result["error"] = "Timeout"
     except requests.exceptions.ConnectionError:
@@ -1471,6 +1494,7 @@ def generate_html(data: dict, output_path: str):
     total = len(resources)
     site_alive = sum(1 for r in resources if (r.get("health") or {}).get("is_alive"))
     api_alive = sum(1 for r in resources if (r.get("api_health") or {}).get("is_alive"))
+    sub_count = len({normalize_api((r.get("api") or "")).lower() for r in resources if (r.get("api_health") or {}).get("is_alive") and (r.get("api") or "")})
     rows = []
     for idx, r in enumerate(resources, 1):
         health = r.get("health") or {}
@@ -1583,7 +1607,8 @@ def generate_html(data: dict, output_path: str):
   <div class="stat-card total"><div class="number">{total}</div><div class="label">资源站</div></div>
   <div class="stat-card online"><div class="number">{site_alive}</div><div class="label">站点在线</div></div>
   <div class="stat-card offline"><div class="number">{total - site_alive}</div><div class="label">站点离线</div></div>
-  <div class="stat-card online"><div class="number">{api_alive}</div><div class="label">接口可用（进订阅）</div></div>
+  <div class="stat-card online"><div class="number">{api_alive}</div><div class="label">接口可用</div></div>
+  <div class="stat-card online"><div class="number">{sub_count}</div><div class="label">订阅接口(去重)</div></div>
   <div class="stat-card offline"><div class="number">{total - api_alive}</div><div class="label">本轮探测失败</div></div>
   <div class="stat-card rate"><div class="number">{rate}%</div><div class="label">本轮探测池可用率</div></div>
 </div>
