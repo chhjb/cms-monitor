@@ -1,54 +1,54 @@
 {
   "name": "直播源",
-  "updated": "2027-01-01 14:47:57",
+  "updated": "2027-01-01 16:06:45",
   "total": 8,
   "liveSources": [
     {
-      "name": "ChinaIPTV 自动更新",
-      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
-      "latency_ms": 29.89,
-      "channels_est": 60
-    },
-    {
       "name": "IPTV-org 中国大陆",
       "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
-      "latency_ms": 32.15,
+      "latency_ms": 15.48,
       "channels_est": 398
     },
     {
       "name": "Collect-IPTV 优选",
       "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
-      "latency_ms": 79.27,
+      "latency_ms": 41.22,
       "channels_est": 237
     },
     {
-      "name": "DailyIPTV 完整校验",
-      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
-      "latency_ms": 80.71,
-      "channels_est": 130
-    },
-    {
-      "name": "DailyIPTV A级",
-      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
-      "latency_ms": 82.22,
-      "channels_est": 63
+      "name": "ChinaIPTV 自动更新",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
+      "latency_ms": 42.31,
+      "channels_est": 60
     },
     {
       "name": "港澳台及海外 · YueChan",
       "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
-      "latency_ms": 95.86,
+      "latency_ms": 92.33,
       "channels_est": 160
+    },
+    {
+      "name": "DailyIPTV 完整校验",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
+      "latency_ms": 96.25,
+      "channels_est": 124
+    },
+    {
+      "name": "DailyIPTV A级",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
+      "latency_ms": 116.78,
+      "channels_est": 61
     },
     {
       "name": "国产直播 (xykt)",
       "url": "https://xykt-fix.github.io/unf.m3u",
-      "latency_ms": 143.63,
+      "latency_ms": 150.44,
       "channels_est": 71
     },
     {
       "name": "中国大陆 · fanmingming",
       "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
-      "latency_ms": 268.38,
+      "latency_ms": 173.14,
       "channels_est": 82
     }
   ]

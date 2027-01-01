@@ -1,45 +1,45 @@
 {
-  "timestamp": "2027-01-01 14:47:57",
+  "timestamp": "2027-01-01 16:06:45",
   "overview": {
     "total": 228,
-    "alive": 185,
-    "offline": 43,
-    "onlineRate": 81.1,
-    "apiAlive": 104,
-    "apiOffline": 124,
-    "apiOnlineRate": 45.6,
-    "subscriptionCount": 104,
-    "searchableCount": 87,
+    "alive": 188,
+    "offline": 40,
+    "onlineRate": 82.5,
+    "apiAlive": 105,
+    "apiOffline": 123,
+    "apiOnlineRate": 46.1,
+    "subscriptionCount": 105,
+    "searchableCount": 90,
     "note": "apiOnlineRate=本轮探测池命中率；subscriptionCount=去重可用接口"
   },
   "responseTime": {
-    "avg": 927.6,
-    "min": 34.86,
-    "max": 16056.15,
-    "median": 510.39
+    "avg": 614.6,
+    "min": 38.0,
+    "max": 15607.01,
+    "median": 371.13
   },
   "apiResponseTime": {
-    "avg": 350.7,
-    "min": 24.37,
-    "max": 2567.61,
-    "median": 200.66
+    "avg": 311.2,
+    "min": 13.54,
+    "max": 2199.54,
+    "median": 163.78
   },
   "ratingDistribution": {
     "4.5-5.0": 103,
     "4.0-4.5": 1,
-    "3.5-4.0": 1,
-    "3.0-3.5": 1,
+    "3.5-4.0": 0,
+    "3.0-3.5": 2,
     "below-3.0": 3,
     "unscored": 119
   },
   "speedDistribution": {
-    "unknown": 161,
-    "-": 67
+    "unknown": 188,
+    "-": 40
   },
   "playerCompatibility": {
-    "maccms": 176,
-    "libretv": 176,
-    "moontvplus": 176,
-    "unknown": 52
+    "maccms": 173,
+    "libretv": 173,
+    "moontvplus": 173,
+    "unknown": 55
   }
 }
