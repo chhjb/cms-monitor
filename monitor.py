@@ -684,21 +684,30 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
       - tvbox-sites.json            TVBox 风格 sites（名称同样带标注）
       - sources-array.json          纯数组（部分壳兼容）
     """
-    # 成人关键词：站名 / 标签 / 域名片段
+    # 成人关键词（禁止单独「色」，避免「角色」误伤）
     adult_re = re.compile(
-        r"色|成人|黄[色片]?|黑料|奶香|辣椒|细胞|鲨鱼|桃花|玉兔|老色|大[xX]|jkun|精品[xX]|"
+        r"成人|黄色|黄片|黑料|奶香|老色|色猫|色窝|大[xX]子|jkun|精品[xX]|"
         r"新极品|极品资源|黄色仓库|jipin|mdzy|madou|avzy|91porn|sezy|"
-        r"番号|无码|有码|中出|人妻|女优|里番|伦理|情色|18禁|R18|"
-        r"dvaj|snis|ssni|ipx|midv|jav|pornhub|越南.*[黄黄]|黄片",
+        r"无码|有码|中出|人妻|女优|里番|伦理片|情色|18禁|R18|"
+        r"dvaj|snis|ssni|ipx-|midv|pornhub|xvideos|黄av|"
+        r"麻豆资源|番号资源|杏吧|湿乐园|搜av",
         re.I,
     )
-    # 已知偏成人站名（即使没关键词也标黄）
     adult_name_hints = {
-        "新极品", "极品资源", "黄色仓库", "麻豆", "番号", "杏吧", "湿乐园",
-        "搜av", "白嫖", "美少女", "香x", "香X", "水机", "老色", "精品x",
-        "精品X", "细胞", "鲨鱼", "桃花", "玉兔", "森林", "百花", "乐播",
-        "奥斯卡", "奶香", "辣椒", "黑料", "色猫", "黄av", "大x", "jkun",
-        "黄果", "禁果", "野果", "jp98", "AI短剧", "ai短剧",
+        "新极品", "极品资源", "黄色仓库", "麻豆", "番号资源", "杏吧", "湿乐园",
+        "搜av", "老色", "精品x", "精品X", "鲨鱼资源", "桃花资源", "玉兔",
+        "辣椒资源", "黑料", "色猫", "黄av", "大x", "jkun", "JKUN",
+        "黄果", "禁果", "野果", "奶香", "森林资源", "百花资源",
+        "乐播资源", "155资源", "滴滴资源", "豆豆资源", "ckzy", "老色X",
+        "大X子", "精品X资源",
+    }
+    # 知名综合站：站名不含成人词时强制【绿】
+    clean_name_whitelist = {
+        "电影天堂", "非凡", "量子", "无尽", "红牛", "紅牛", "光速", "暴风",
+        "卧龙", "索尼", "最大", "虎牙", "金鹰", "U酷", "华为吧", "黑木耳",
+        "樱花", "飞速", "快车", "如意", "飘零", "豪华", "新浪", "爱坤",
+        "速播", "360资源", "wujin", "无尽资源", "魔都动漫", "优质资源",
+        "hongniu", "guangsu", "bfzy", "lziapi", "ffzy",
     }
 
     sources = []
@@ -720,16 +729,30 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         desc = str(item.get("description") or "")
         blob = f"{raw_name} {tags_blob} {desc} {api}"
 
-        is_adult = bool(adult_re.search(blob))
+        name_l = raw_name.lower()
+        # 1) 站名强特征
+        is_adult = any(h.lower() in name_l for h in adult_name_hints)
         if not is_adult:
-            is_adult = any(h.lower() in raw_name.lower() for h in adult_name_hints)
-        # 列表抽样标题判定（解决「站名干净但内容全是成人」）
+            is_adult = bool(adult_re.search(raw_name))
+        if not is_adult:
+            is_adult = bool(re.search(
+                r"mdzy|madou|avzy|91porn|sezy|jipin|jkun|huangse|sexzy|sezy",
+                api.lower(),
+            ))
+        # 2) 列表抽样：需命中比例够高（综合站夹带几部不算黄）
         if not is_adult and api_h.get("content_adult"):
             is_adult = True
         if not is_adult:
-            samples = " ".join(api_h.get("sample_titles") or [])
-            if samples and adult_re.search(samples):
-                is_adult = True
+            samples = list(api_h.get("sample_titles") or [])
+            if samples:
+                hits = sum(1 for t in samples if adult_re.search(t) or CONTENT_ADULT_RE.search(t))
+                if hits >= 3 and hits / max(1, len(samples)) >= 0.35:
+                    is_adult = True
+        # 3) 绿名单：知名综合站强制绿（站名无成人词时）
+        if is_adult and not any(h.lower() in name_l for h in adult_name_hints):
+            if any(w.lower() in name_l for w in clean_name_whitelist):
+                if not adult_re.search(raw_name):
+                    is_adult = False
 
         # 名称后自动标注：【黄】成人 / 【绿】综合
         # 去掉已有标注避免重复
@@ -1435,11 +1458,11 @@ def response_looks_like_catalog(text: str) -> bool:
 
 
 CONTENT_ADULT_RE = re.compile(
-    r"色情|成人|无码|有码|中出|潮吹|颜射|口交|自慰|乱伦|人妻|熟女|女优|"
-    r"av\b|jav|pornhub|xvideos|91porn|麻豆|探花|黑料|约炮|修车|裸聊|"
-    r"射精|フェラ|中出し|セックス|エロ|リノベーション|"  # 常见日文成人向
-    r"伦理片|情色|三级|限制级|18禁|R18|里番|"
-    r"dvaj|snis|ssni|stard|ipx-|midv|pred-|cawd|start-\d",
+    r"色情|成人视频|成人电影|无码|有码|中出|潮吹|颜射|口交|自慰|乱伦|人妻|熟女|女优|"
+    r"\bjav\b|pornhub|xvideos|91porn|麻豆传媒|探花|黑料不打烊|约炮|修车|裸聊|"
+    r"射精|フェラ|中出し|セックス|エロ|"
+    r"伦理片|情色片|三级片|限制级|18禁|R18|里番|"
+    r"dvaj|snis|ssni|stard-|ipx-|midv|pred-|cawd|start-\d",
     re.I,
 )
 
@@ -1511,8 +1534,10 @@ def extract_catalog_signals(text: str) -> dict:
             if len(sample_titles) >= 40:
                 break
     joined = " ".join(sample_titles)
-    content_adult = adult_hits >= 2 or (adult_hits >= 1 and item_count <= 5)
-    if not content_adult and CONTENT_ADULT_RE.search(joined):
+    # 需标题命中比例，避免综合站首页偶发一部伦理片就整站标黄
+    n_titles = max(1, len(sample_titles))
+    content_adult = adult_hits >= 3 and (adult_hits / n_titles) >= 0.35
+    if not content_adult and adult_hits >= 5:
         content_adult = True
     short_hits = sum(1 for t in sample_titles if SHORT_RE.search(t))
     content_short = short_hits >= 3 and short_hits / max(1, len(sample_titles)) >= 0.5
