@@ -6,16 +6,6 @@
       "type": 0
     },
     {
-      "name": "ChinaIPTV 自动更新",
-      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
-      "type": 0
-    },
-    {
-      "name": "Collect-IPTV 优选",
-      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
-      "type": 0
-    },
-    {
       "name": "港澳台及海外 · YueChan",
       "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
       "type": 0
@@ -31,8 +21,18 @@
       "type": 0
     },
     {
+      "name": "Collect-IPTV 优选",
+      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
+      "type": 0
+    },
+    {
       "name": "DailyIPTV 完整校验",
       "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
+      "type": 0
+    },
+    {
+      "name": "ChinaIPTV 自动更新",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
       "type": 0
     },
     {
