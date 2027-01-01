@@ -1,92 +1,92 @@
 {
   "name": "直播源",
-  "updated": "2027-01-01 04:12:11",
+  "updated": "2027-01-01 14:01:31",
   "total": 14,
   "liveSources": [
     {
       "name": "IPTV-org 中国大陆",
       "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
-      "latency_ms": 19.89,
+      "latency_ms": 23.75,
       "channels_est": 130
     },
     {
       "name": "Collect-IPTV 优选",
       "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
-      "latency_ms": 21.77,
-      "channels_est": 84
+      "latency_ms": 29.95,
+      "channels_est": 83
     },
     {
-      "name": "ChinaIPTV 自动更新",
-      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
-      "latency_ms": 26.89,
-      "channels_est": 61
+      "name": "IPTV-ORG 新闻台",
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "latency_ms": 30.15,
+      "channels_est": 67
     },
     {
       "name": "DailyIPTV A级",
       "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/tier_a.m3u",
-      "latency_ms": 40.06,
+      "latency_ms": 34.58,
       "channels_est": 63
     },
     {
       "name": "DailyIPTV 完整校验",
       "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
-      "latency_ms": 41.31,
+      "latency_ms": 35.08,
       "channels_est": 71
-    },
-    {
-      "name": "IPTV-ORG 新闻台",
-      "url": "https://iptv-org.github.io/iptv/categories/news.m3u",
-      "latency_ms": 42.52,
-      "channels_est": 67
-    },
-    {
-      "name": "国产直播 (xykt)",
-      "url": "https://xykt-fix.github.io/unf.m3u",
-      "latency_ms": 56.72,
-      "channels_est": 60
-    },
-    {
-      "name": "IPTV-ORG 中文台",
-      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
-      "latency_ms": 59.34,
-      "channels_est": 85,
-      "epg": "https://epg.pw/xmltv/epg_CN.xml"
-    },
-    {
-      "name": "港澳台及海外 · YueChan",
-      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
-      "latency_ms": 60.69,
-      "channels_est": 82
-    },
-    {
-      "name": "中国大陆 · fanmingming",
-      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
-      "latency_ms": 87.06,
-      "channels_est": 48
-    },
-    {
-      "name": "聚合全部",
-      "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
-      "latency_ms": 87.14,
-      "channels_est": 94,
-      "epg": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/epg/e.xml"
     },
     {
       "name": "IPTV-org Global",
       "url": "https://iptv-org.github.io/iptv/index.m3u",
-      "latency_ms": 112.61,
+      "latency_ms": 38.84,
       "channels_est": 82
+    },
+    {
+      "name": "ChinaIPTV 自动更新",
+      "url": "https://cdn.jsdelivr.net/gh/hujingguang/ChinaIPTV@main/cnTV_AutoUpdate.m3u8",
+      "latency_ms": 43.61,
+      "channels_est": 60
+    },
+    {
+      "name": "港澳台及海外 · YueChan",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
+      "latency_ms": 82.13,
+      "channels_est": 82
+    },
+    {
+      "name": "IPTV-ORG 中文台",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "latency_ms": 106.22,
+      "channels_est": 85,
+      "epg": "https://epg.pw/xmltv/epg_CN.xml"
     },
     {
       "name": "国内电视 · IPTV-org",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
-      "latency_ms": 186.7,
+      "latency_ms": 109.12,
       "channels_est": 85
+    },
+    {
+      "name": "国产直播 (xykt)",
+      "url": "https://xykt-fix.github.io/unf.m3u",
+      "latency_ms": 124.46,
+      "channels_est": 60
+    },
+    {
+      "name": "聚合全部",
+      "url": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/ipv4/result.m3u",
+      "latency_ms": 149.81,
+      "channels_est": 94,
+      "epg": "https://raw.githubusercontent.com/xuy132/m3u-epg-validator/main/output/epg/e.xml"
+    },
+    {
+      "name": "中国大陆 · fanmingming",
+      "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+      "latency_ms": 159.49,
+      "channels_est": 48
     },
     {
       "name": "zhi35 IPTV",
       "url": "https://live.zhi35.com/iptv.m3u",
-      "latency_ms": 291.17,
+      "latency_ms": 403.08,
       "channels_est": 52
     }
   ]
