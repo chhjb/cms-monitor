@@ -1,14 +1,14 @@
 {
-  "timestamp": "2027-01-01 14:01:31",
+  "timestamp": "2027-01-01 14:47:57",
   "total": 87,
-  "clean": 51,
-  "adult": 36,
-  "live": 14,
+  "clean": 43,
+  "adult": 44,
+  "live": 8,
   "tags": {
-    "short": 53,
-    "anime": 1,
-    "adult": 36,
-    "vod": 34
+    "short": 54,
+    "anime": 2,
+    "adult": 44,
+    "vod": 33
   },
   "feeds": {
     "endpoints": "data/endpoints.json",
@@ -19,9 +19,11 @@
     "live": "data/live.json",
     "array": "data/sources-array.json",
     "libretv": "data/libretv-sources.json",
+    "libretv_vod": "data/libretv-vod.json",
     "libretv_clean": "data/libretv-sources-clean.json",
     "tvbox": "data/tvbox-sites.json",
-    "tvbox_clean": "data/tvbox-sites-clean.json"
+    "tvbox_clean": "data/tvbox-sites-clean.json",
+    "tvbox_lives": "data/tvbox-lives.json"
   },
   "note": "core=endpoints.*; libretv/tvbox are optional adapters"
 }
