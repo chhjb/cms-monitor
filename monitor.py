@@ -443,7 +443,26 @@ def normalize_api(url: str) -> str:
     return u.rstrip("/")
 
 
+def player_api(url: str) -> str:
+    """导出给播放器的接口：provide/vod 等统一尾斜杠，减少壳子解析失败。"""
+    u = (url or "").strip()
+    if not u:
+        return ""
+    base = u.split("?", 1)[0].rstrip("/")
+    low = base.lower()
+    if (
+        "provide/vod" in low
+        or low.endswith("api.php")
+        or "/inc/api" in low
+        or low.endswith("apijson.php")
+        or "api_mac" in low
+    ):
+        return base + "/"
+    return base
+
+
 def host_key(url: str) -> str:
+
     """同站多镜像去重用的主机键。"""
     try:
         from urllib.parse import urlsplit
@@ -527,11 +546,48 @@ def fetch_community_catalog() -> tuple[list[dict], list[dict]]:
 
 
 def probe_live_m3u(url: str) -> dict:
-    """轻量探测 M3U：能拉到 #EXTM3U 即视为可用。"""
-    result = {"url": url or "", "is_alive": False, "response_time_ms": None, "error": None, "channels_est": 0}
+    """探测 M3U：需有清单头，频道数达标，且含 http 流地址。"""
+    result = {
+        "url": url or "", "is_alive": False, "response_time_ms": None,
+        "error": None, "channels_est": 0, "has_http_stream": False,
+    }
     if not (url or "").startswith("http"):
         result["error"] = "No URL"
         return result
+    try:
+        start = time.time()
+        resp = http_get(url, timeout=12, stream=True, retries=1)
+        chunks = []
+        size = 0
+        for chunk in resp.iter_content(2048):
+            if not chunk:
+                continue
+            chunks.append(chunk)
+            size += len(chunk)
+            if size >= 48000:
+                break
+        text = b"".join(chunks).decode("utf-8", "replace")
+        result["response_time_ms"] = round((time.time() - start) * 1000, 2)
+        result["status_code"] = resp.status_code
+        if resp.status_code >= 400:
+            result["error"] = f"HTTP {resp.status_code}"
+            return result
+        if "#EXTM3U" not in text and "#EXTINF" not in text:
+            result["error"] = "not-m3u"
+            return result
+        channels = text.count("#EXTINF")
+        result["channels_est"] = channels
+        result["has_http_stream"] = bool(re.search(r"https?://[^\s]+", text))
+        if channels < 8:
+            result["error"] = f"channels_too_few({channels})"
+            return result
+        if not result["has_http_stream"]:
+            result["error"] = "no_stream_url"
+            return result
+        result["is_alive"] = True
+    except Exception as e:
+        result["error"] = str(e)[:120]
+    return result
     try:
         start = time.time()
         resp = http_get(url, timeout=12, stream=True, retries=1)
@@ -602,8 +658,19 @@ def collect_live_sources() -> list[dict]:
                 if it.get("epg"):
                     entry["epg"] = it["epg"]
                 alive.append(entry)
-    alive.sort(key=lambda x: (x.get("latency_ms") or 99999, -(x.get("channels_est") or 0)))
-    log(f"[INFO] 直播可用 {len(alive)}")
+    def _live_rank(x):
+        name = (x.get("name") or "") + " " + (x.get("url") or "")
+        cn = 0 if re.search(
+            r"中国|国内|cn\.|zho|xykt|China|fanmingming|zhi35|港澳|GNTV|DailyIPTV|Collect-IPTV",
+            name, re.I,
+        ) else 1
+        globalish = 1 if re.search(r"Global|index\.m3u|news\.m3u|iptv-org\.github", name, re.I) else 0
+        return (cn, globalish, x.get("latency_ms") or 99999, -(x.get("channels_est") or 0))
+    alive.sort(key=_live_rank)
+    max_live = int(os.environ.get("MAX_LIVE", "8") or 8)
+    if len(alive) > max_live:
+        alive = alive[:max_live]
+    log(f"[INFO] 直播可用 {len(alive)}（已排序/限量）")
     return alive
 
 
@@ -739,46 +806,67 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
     live_list = live_list or []
     export_adapters = EXPORT_ADAPTERS
 
+    def _clean_name(n: str, fallback: str = "") -> str:
+        n = re.sub(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF]+\s*", "", (n or "").strip())
+        n = re.sub(r"[【\[]\s*[黄绿红]\s*[】\]]", "", n).strip()
+        return n or fallback
+
     def _for_libretv(src_list):
-        """LibreTV/MoonTV+ 只认 name/url/detail/isAdult，去掉 tags 等扩展字段。"""
-        return [
-            {
-                "name": s.get("name"),
-                "url": s.get("url"),
+        """LibreTV/MoonTV+：url 统一尾斜杠；去掉易干扰扩展字段。"""
+        out = []
+        for s in src_list:
+            api = player_api(s.get("url") or "")
+            out.append({
+                "name": _clean_name(s.get("name"), api),
+                "url": api,
                 "detail": s.get("detail") or "",
                 "isAdult": bool(s.get("isAdult")),
-            }
-            for s in src_list
-        ]
+            })
+        return out
 
     clean = [s for s in sources if not s["isAdult"]]
+    live_slim = [{"name": x.get("name"), "url": x.get("url")} for x in (live_list or [])]
+    # 默认点播包不塞 liveSources，避免部分壳整包识别成直播
+    include_live_in_vod = os.environ.get("LIVE_IN_VOD", "0").strip() in ("1", "true", "True", "yes")
 
-    # LibreTV 完整（可选适配器）
-    export_adapters and _write("libretv-sources.json", {
-        "name": "在线可用源",
-        "version": 2,
-        "updated": timestamp,
-        "sources": _for_libretv(sources),
-        "liveSources": live_list,
-    })
+    if export_adapters:
+        lib_full = {
+            "name": "在线可用源",
+            "version": 2,
+            "updated": timestamp,
+            "sources": _for_libretv(sources),
+        }
+        lib_clean = {
+            "name": "净版可用源",
+            "version": 2,
+            "updated": timestamp,
+            "sources": _for_libretv(clean),
+        }
+        if include_live_in_vod and live_slim:
+            lib_full["liveSources"] = live_slim
+            lib_clean["liveSources"] = live_slim
+        _write("libretv-sources.json", lib_full)
+        _write("libretv-sources-clean.json", lib_clean)
+        _write("libretv-vod.json", {
+            "name": "点播源（无直播）",
+            "version": 2,
+            "updated": timestamp,
+            "sources": _for_libretv(sources),
+        })
+        _write("libretv-vod-clean.json", {
+            "name": "点播净版（无直播）",
+            "version": 2,
+            "updated": timestamp,
+            "sources": _for_libretv(clean),
+        })
 
-    # 净版
-    export_adapters and _write("libretv-sources-clean.json", {
-        "name": "净版可用源",
-        "version": 2,
-        "updated": timestamp,
-        "sources": _for_libretv(clean),
-        "liveSources": live_list,
-    })
-
-    # TVBox 完整
     def to_tvbox(src_list, prefix="zy"):
         return [
             {
                 "key": f"{prefix}_{i+1}",
-                "name": s["name"],
+                "name": _clean_name(s["name"], s.get("url") or ""),
                 "type": 1,
-                "api": s["url"],
+                "api": player_api(s["url"]),
                 "searchable": 1,
                 "quickSearch": 1,
                 "filterable": 1,
@@ -786,29 +874,36 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             for i, s in enumerate(src_list)
         ]
 
-    tv_lives = [{"name": x["name"], "url": x["url"], "type": 0} for x in live_list]
+    if export_adapters:
+        _write("tvbox-sites.json", {
+            "sites": to_tvbox(sources),
+            "lives": [],
+            "parses": [],
+            "flags": [],
+            "ijk": [],
+            "ads": [],
+        }, count_key="sites")
+        _write("tvbox-sites-clean.json", {
+            "sites": to_tvbox(clean, prefix="zyc"),
+            "lives": [],
+            "parses": [],
+            "flags": [],
+            "ijk": [],
+            "ads": [],
+        }, count_key="sites")
+        if live_slim:
+            _write("tvbox-lives.json", {
+                "lives": [{"name": x["name"], "url": x["url"], "type": 0} for x in live_slim],
+            }, count_key="lives")
 
-    export_adapters and _write("tvbox-sites.json", {
-        "sites": to_tvbox(sources),
-        "lives": tv_lives,
-        "parses": [],
-        "flags": [],
-        "ijk": [],
-        "ads": [],
-    }, count_key="sites")
-
-    # TVBox 净版
-    export_adapters and _write("tvbox-sites-clean.json", {
-        "sites": to_tvbox(clean, prefix="zyc"),
-        "lives": tv_lives,
-        "parses": [],
-        "flags": [],
-        "ijk": [],
-        "ads": [],
-    }, count_key="sites")
-
-    # 纯数组（兼容旧字段名）
-    _write("sources-array.json", [{"name": s["name"], "url": s["url"]} for s in sources])
+    _write("sources-array.json", [
+        {
+            "name": _clean_name(s["name"], s.get("url") or ""),
+            "url": player_api(s["url"]),
+            "api": player_api(s["url"]),
+        }
+        for s in sources
+    ])
 
     # —— 通用核心产物（不绑定任何播放器）——
     endpoints = []
@@ -819,9 +914,10 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             rating_show = round(1.0 + min(1.0, sr) * 4.0, 2)
         else:
             rating_show = s.get("_rating") or 0
+        ep_name = re.sub(r"^[\U0001F300-\U0001FAFF\u2600-\u27BF]+\s*", "", clean_name or "").strip() or clean_name
         endpoints.append({
-            "name": clean_name,
-            "api": s.get("url"),
+            "name": ep_name,
+            "api": player_api(s.get("url") or ""),
             "detail": s.get("detail") or "",
             "adult": bool(s.get("isAdult")),
             "tags": list(s.get("tags") or ["vod"]),
@@ -832,12 +928,12 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "rating": rating_show,
         })
     core_doc = {
-        "schema": "cms-monitor.endpoints.v1.1",
+        "schema": "cms-monitor.endpoints.v1.2",
+        "kind": "vod",
         "updated": timestamp,
         "project": PROJECT_NAME,
         "count": len(endpoints),
         "endpoints": endpoints,
-        "lives": live_list or [],
     }
     _write("endpoints.json", core_doc)
     # 按标签切片，方便壳子只订短剧/成人/净版
@@ -850,7 +946,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "updatedAt": timestamp,
         "count": len(short_eps),
         "endpoints": short_eps,
-        "lives": core_doc.get("lives") or [],
+        "lives": [],
     })
     _write("endpoints-adult.json", {
         "schema": "cms-monitor.endpoints.v1.1",
@@ -866,7 +962,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "updatedAt": timestamp,
         "count": len(clean_eps),
         "endpoints": clean_eps,
-        "lives": core_doc.get("lives") or [],
+        "lives": [],
     })
 
     searchable_eps = [e for e in endpoints if e.get("searchable") is True]
@@ -876,7 +972,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "updatedAt": timestamp,
         "count": len(searchable_eps),
         "endpoints": searchable_eps,
-        "lives": core_doc.get("lives") or [],
+        "lives": [],
     })
     # 独立直播清单（对齐社区 live.json 习惯）
     _write("live.json", {
@@ -916,9 +1012,11 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
             "live": "data/live.json",
             "array": "data/sources-array.json",
             "libretv": "data/libretv-sources.json",
+            "libretv_vod": "data/libretv-vod.json",
             "libretv_clean": "data/libretv-sources-clean.json",
             "tvbox": "data/tvbox-sites.json",
             "tvbox_clean": "data/tvbox-sites-clean.json",
+            "tvbox_lives": "data/tvbox-lives.json",
         },
         "note": "core=endpoints.*; libretv/tvbox are optional adapters",
     })

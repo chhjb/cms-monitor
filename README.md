@@ -31,3 +31,16 @@ python monitor.py
 ## 许可
 
 MIT
+
+## 导入说明（重要）
+
+- **点播推荐**：`libretv-vod.json` / `endpoints.json` / `tvbox-sites.json`（**不含直播**）
+- **直播单独订**：`live.json` 或 `tvbox-lives.json`
+- 以前把 `liveSources` 和点播写在同一文件，部分壳子会整包认成直播或导入后播不了
+- 接口 URL 已统一为 `.../provide/vod/` 尾斜杠
+
+| 用途 | 地址 |
+|------|------|
+| LibreTV 点播-only | https://chhjb.github.io/cms-monitor/data/libretv-vod.json |
+| TVBox 点播 | https://chhjb.github.io/cms-monitor/data/tvbox-sites.json |
+| 直播 | https://chhjb.github.io/cms-monitor/data/live.json |
