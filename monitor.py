@@ -444,7 +444,7 @@ def normalize_api(url: str) -> str:
 
 
 def player_api(url: str) -> str:
-    """导出给播放器的接口：provide/vod 等统一尾斜杠，减少壳子解析失败。"""
+    """导出给播放器的接口：provide/vod 统一尾斜杠；http 源尽量保持原样（由同主机 https 优选负责）。"""
     u = (url or "").strip()
     if not u:
         return ""
@@ -706,7 +706,7 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         "电影天堂", "非凡", "量子", "无尽", "红牛", "紅牛", "光速", "暴风",
         "卧龙", "索尼", "最大", "虎牙", "金鹰", "U酷", "华为吧", "黑木耳",
         "樱花", "飞速", "快车", "如意", "飘零", "豪华", "新浪", "爱坤",
-        "速播", "360资源", "wujin", "无尽资源", "魔都动漫", "优质资源",
+        "速播", "360资源", "wujin", "无尽资源", "魔都动漫", "魔都资源", "优质资源", "大地资源",
         "hongniu", "guangsu", "bfzy", "lziapi", "ffzy",
     }
 
@@ -735,8 +735,9 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
         if not is_adult:
             is_adult = bool(adult_re.search(raw_name))
         if not is_adult:
+            # 注意：mdzyapi.com 是「魔都」综合站，不是麻豆
             is_adult = bool(re.search(
-                r"mdzy|madou|avzy|91porn|sezy|jipin|jkun|huangse|sexzy|sezy",
+                r"madou|ma-?dou|avzy|91porn|jipin|jkun|huangse|sexzy|(?<![a-z])sezy(?![a-z])",
                 api.lower(),
             ))
         # 2) 列表抽样：需命中比例够高（综合站夹带几部不算黄）
@@ -1540,7 +1541,7 @@ def extract_catalog_signals(text: str) -> dict:
     if not content_adult and adult_hits >= 5:
         content_adult = True
     short_hits = sum(1 for t in sample_titles if SHORT_RE.search(t))
-    content_short = short_hits >= 3 and short_hits / max(1, len(sample_titles)) >= 0.5
+    content_short = short_hits >= 3 and short_hits / max(1, len(sample_titles)) >= 0.45
     return {
         "item_count_est": item_count,
         "adult_title_hits": adult_hits,
