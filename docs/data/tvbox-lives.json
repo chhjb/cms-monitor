@@ -1,13 +1,13 @@
 {
   "lives": [
     {
-      "name": "IPTV-org 中国大陆",
-      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
+      "name": "港澳台及海外 · YueChan",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
       "type": 0
     },
     {
-      "name": "Collect-IPTV 优选",
-      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
+      "name": "IPTV-org 中国大陆",
+      "url": "https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u",
       "type": 0
     },
     {
@@ -16,13 +16,13 @@
       "type": 0
     },
     {
-      "name": "港澳台及海外 · YueChan",
-      "url": "https://raw.githubusercontent.com/YueChan/Live/main/GNTV.m3u",
+      "name": "Collect-IPTV 优选",
+      "url": "https://cdn.jsdelivr.net/gh/zilong7728/Collect-IPTV@main/best_sorted.m3u",
       "type": 0
     },
     {
-      "name": "DailyIPTV 完整校验",
-      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
+      "name": "国产直播 (xykt)",
+      "url": "https://xykt-fix.github.io/unf.m3u",
       "type": 0
     },
     {
@@ -31,8 +31,8 @@
       "type": 0
     },
     {
-      "name": "国产直播 (xykt)",
-      "url": "https://xykt-fix.github.io/unf.m3u",
+      "name": "DailyIPTV 完整校验",
+      "url": "https://cdn.jsdelivr.net/gh/mymsnn/DailyIPTV@main/outputs/full_validated.m3u",
       "type": 0
     },
     {
