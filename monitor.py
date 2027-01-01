@@ -781,6 +781,29 @@ def generate_subscription_feeds(online_list: list, timestamp: str, data_dir: str
 
     # 排序：绿优先 → 历史成功率降序 → 延迟升序 → 评分降序
     sources.sort(key=lambda s: (1 if s["isAdult"] else 0, 0 if s.get("_searchable") else 1, -s["_success_rate"], s["_latency"], -s["_rating"]))
+    # 同主机优先 https，丢掉 http 镜像，减少壳子混用失败
+    preferred = {}
+    for s in sources:
+        from urllib.parse import urlsplit
+        try:
+            h = (urlsplit(s.get("url") or "").hostname or "").lower()
+        except Exception:
+            h = s.get("url") or ""
+        if h.startswith("www."):
+            h = h[4:]
+        prev = preferred.get(h)
+        if not prev:
+            preferred[h] = s
+            continue
+        prev_https = (prev.get("url") or "").startswith("https://")
+        cur_https = (s.get("url") or "").startswith("https://")
+        if cur_https and not prev_https:
+            preferred[h] = s
+        elif cur_https == prev_https and (s.get("_latency") or 99999) < (prev.get("_latency") or 99999):
+            preferred[h] = s
+    sources = list(preferred.values())
+    sources.sort(key=lambda s: (1 if s["isAdult"] else 0, 0 if s.get("_searchable") else 1, -s["_success_rate"], s["_latency"], -s["_rating"]))
+
     if STRICT_SEARCH:
         # 仅保留实测可搜索的接口（社区「能搜到结果」标准）
         sources = [s for s in sources if s.get("_searchable") is True]
@@ -1492,7 +1515,7 @@ def extract_catalog_signals(text: str) -> dict:
     if not content_adult and CONTENT_ADULT_RE.search(joined):
         content_adult = True
     short_hits = sum(1 for t in sample_titles if SHORT_RE.search(t))
-    content_short = short_hits >= 2 and short_hits / max(1, len(sample_titles)) >= 0.35
+    content_short = short_hits >= 3 and short_hits / max(1, len(sample_titles)) >= 0.5
     return {
         "item_count_est": item_count,
         "adult_title_hits": adult_hits,
@@ -1569,27 +1592,6 @@ def probe_api(api: str) -> dict:
             from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
             parts = urlsplit(target)
             base_q = dict(parse_qsl(parts.query, keep_blank_values=True))
-            # 短剧标签：仅靠「搜短剧有结果」会把几乎所有站标成 short（误标）
-            # 需要：首页抽样标题命中，或搜索结果标题命中率够高
-            if not result.get("content_short"):
-                try:
-                    q = dict(base_q)
-                    q["ac"] = q.get("ac") or "list"
-                    q["wd"] = "短剧"
-                    q["pg"] = "1"
-                    short_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(q), ""))
-                    sr = http_get(short_url, timeout=6, retries=0,
-                                  headers={"Accept": "application/json, application/xml, text/xml, */*"})
-                    st = (sr.text or "")[:16000]
-                    sig = extract_catalog_signals(st)
-                    titles = sig.get("sample_titles") or []
-                    if titles:
-                        hit = sum(1 for t in titles if SHORT_RE.search(t))
-                        # 至少 40% 标题像短剧，且不少于 2 条
-                        if hit >= 2 and hit / max(1, len(titles)) >= 0.4:
-                            result["content_short"] = True
-                except Exception:
-                    pass
             try:
                 q = dict(base_q)
                 q["ac"] = q.get("ac") or "list"
@@ -1762,6 +1764,14 @@ def generate_html(data: dict, output_path: str):
   <div class="stat-card online"><div class="number">{sub_count}</div><div class="label">订阅接口(去重)</div></div>
   <div class="stat-card offline"><div class="number">{total - api_alive}</div><div class="label">本轮探测失败</div></div>
   <div class="stat-card rate"><div class="number">{rate}%</div><div class="label">本轮探测池可用率</div></div>
+  <div class="stat-card" style="grid-column:1/-1;text-align:left;padding:12px 16px;font-size:13px;line-height:1.6">
+    <b>推荐订阅</b>（点播与直播已拆开）<br>
+    点播 LibreTV：<code>…/data/libretv-vod.json</code> ·
+    通用：<code>…/data/endpoints.json</code> ·
+    TVBox：<code>…/data/tvbox-sites.json</code><br>
+    直播：<code>…/data/live.json</code>
+  </div>
+
 </div>
 <div class="toolbar">
   <input id="q" type="search" placeholder="搜索名称、接口、标签" aria-label="搜索">
