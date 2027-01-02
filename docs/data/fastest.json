@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02 03:47:22",
+  "timestamp": "2027-01-02 12:43:03",
   "total": 20,
   "data": [
     {
@@ -30,14 +30,14 @@
       "health": {
         "url": "https://api.vnzyz.com",
         "status_code": 200,
-        "response_time_ms": 202.8,
+        "response_time_ms": 129.05,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.vnzyz.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 31.74,
+        "response_time_ms": 10.23,
         "is_alive": true,
         "error": null,
         "content_adult": false,
@@ -55,13 +55,13 @@
           "h_244sama00680 若妻不倫温泉 36"
         ]
       },
-      "_success_rate": 0.9773
+      "_success_rate": 0.9775
     },
     {
-      "name": "🎬电影天堂",
-      "link": "http://caiji.dyttzyapi.com",
-      "source_url": "http://caiji.dyttzyapi.com",
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "name": "金鹰资源",
+      "link": "https://jyzyapi.com",
+      "source_url": "https://jyzyapi.com",
+      "api": "https://jyzyapi.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -81,36 +81,91 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_30",
+      "id": "alive_43",
       "health": {
-        "url": "http://caiji.dyttzyapi.com",
+        "url": "https://jyzyapi.com",
         "status_code": 200,
-        "response_time_ms": 550.85,
+        "response_time_ms": 46.72,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+        "url": "https://jyzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 38.28,
+        "response_time_ms": 15.63,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 85972,
+        "item_count_est": 122521,
         "sample_titles": [
-          "我独自生活",
-          "顶级气运，悄悄修练千年动态漫画",
-          "掌门低调点动态漫画第3季",
-          "借命灯",
-          "原来我早就无敌了动态漫",
-          "明朝败家子动态漫",
-          "动态漫·死灵法师！我即是天灾",
-          "霹雳英雄战纪之塗附世界"
+          "傀戏",
+          "新聊斋",
+          "妈妈发疯了",
+          "情人与黑帮",
+          "武动乾坤第七季",
+          "芳名三九",
+          "明日乐园",
+          "士兵荣耀"
         ]
       },
-      "_success_rate": 0.9886
+      "_success_rate": 1.0
+    },
+    {
+      "name": "光速资源",
+      "link": "https://api.guangsuapi.com",
+      "source_url": "https://api.guangsuapi.com",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "alive",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "alive"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "alive_7",
+      "health": {
+        "url": "https://api.guangsuapi.com",
+        "status_code": 200,
+        "response_time_ms": 179.44,
+        "is_alive": true,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://api.guangsuapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 15.68,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "content_short": false,
+        "searchable": true,
+        "item_count_est": 122538,
+        "sample_titles": [
+          "傀戏",
+          "妈妈发疯了",
+          "我独自生活",
+          "新聊斋",
+          "情人与黑帮",
+          "武动乾坤第七季",
+          "芳名三九",
+          "明日乐园"
+        ]
+      },
+      "_success_rate": 1.0
     },
     {
       "name": "金鹰资源",
@@ -140,29 +195,84 @@
       "health": {
         "url": "https://jyzyapi.com",
         "status_code": 200,
-        "response_time_ms": 95.33,
+        "response_time_ms": 102.7,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://jyzyapi.com/provide/vod",
         "status_code": 200,
-        "response_time_ms": 52.01,
+        "response_time_ms": 17.13,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122460,
+        "item_count_est": 122521,
         "sample_titles": [
-          "极乐幻奇谭",
+          "妈妈发疯了",
+          "新聊斋",
+          "傀戏",
+          "情人与黑帮",
+          "武动乾坤第七季",
+          "芳名三九",
           "明日乐园",
-          "道诡异仙：坐忘",
-          "穹顶之上",
-          "修仙归来当大佬第二季",
-          "师尊：这个冲师逆徒才不是圣子 动态漫画",
-          "最强仙尊陈北玄 第四季·动态漫",
-          "原来我早就无敌了 动态漫画"
+          "士兵荣耀"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "无尽资源备用",
+      "link": "https://api.wujinapi.me",
+      "source_url": "https://api.wujinapi.me",
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "alive",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "alive"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "alive_10",
+      "health": {
+        "url": "https://api.wujinapi.me",
+        "status_code": 403,
+        "response_time_ms": 145.17,
+        "is_alive": true,
+        "error": "HTTP 403 (在线但受限)"
+      },
+      "api_health": {
+        "url": "https://api.wujinapi.me/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 17.52,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "content_short": false,
+        "searchable": true,
+        "item_count_est": 128723,
+        "sample_titles": [
+          "地狱之家",
+          "帝心难藏",
+          "新生2026",
+          "猎心计划",
+          "LoveLive! 莲之空女学院学园偶像俱乐部 Bloom Garden Party",
+          "新聊斋",
+          "樱笋",
+          "芳名三九"
         ]
       },
       "_success_rate": 1.0
@@ -202,31 +312,31 @@
       "api_health": {
         "url": "http://jyzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 52.6,
+        "response_time_ms": 18.62,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122460,
+        "item_count_est": 122521,
         "sample_titles": [
-          "光阴之外",
-          "深渊之上",
-          "无常录",
-          "搜神",
-          "亡灵天灾：我抬手百万骨海 动态漫",
-          "极乐幻奇谭",
+          "情人与黑帮",
+          "妈妈发疯了",
+          "芳名三九",
           "明日乐园",
-          "道诡异仙：坐忘"
+          "士兵荣耀",
+          "美顺与长生",
+          "不羡鸳鸯只羡仙",
+          "LoveLive! 莲之空女学院学园偶像俱乐部"
         ]
       },
       "_success_rate": 1.0
     },
     {
-      "name": "光速资源",
-      "link": "https://api.guangsuapi.com",
-      "source_url": "https://api.guangsuapi.com",
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "name": "JKUN资源站",
+      "link": "https://jkunzyapi.com",
+      "source_url": "https://jkunzyapi.com",
+      "api": "https://jkunzyapi.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -246,42 +356,42 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_7",
+      "id": "alive_53",
       "health": {
-        "url": "https://api.guangsuapi.com",
+        "url": "https://jkunzyapi.com",
         "status_code": 200,
-        "response_time_ms": 806.59,
+        "response_time_ms": 430.63,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "https://api.guangsuapi.com/api.php/provide/vod",
+        "url": "https://jkunzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 54.17,
+        "response_time_ms": 24.39,
         "is_alive": true,
         "error": null,
-        "content_adult": false,
+        "content_adult": true,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122479,
+        "item_count_est": 137993,
         "sample_titles": [
-          "光阴之外",
-          "太玄胎珠传",
-          "逆天至尊",
-          "万界独尊",
-          "凡人修仙传",
-          "拾妖",
-          "绝世武神第九季",
-          "开局签到荒古圣体 动态漫画"
+          "辛尤里OL装地铁勾引最后的乘客",
+          "辛尤里埃及骚御服侍主人口爆自慰乳交巨根后入猛操颜射浓精",
+          "辛尤里芭比女神究极梦幻粉乳被虐边做爱着最后被口爆颜射满满的脸",
+          "辛尤里按摩店的风俗女郎勾引顾客口技服务肉棒被后入内射",
+          "辛尤里埃及艳后与她的狼女守护神",
+          "水果派雨天和偷情最配哦MEYD-828",
+          "水果派雨夜湿身可三次巨乳OL操到死SSIS-719",
+          "水果派欲女潮吹灭火记SSIS-423"
         ]
       },
       "_success_rate": 1.0
     },
     {
-      "name": "金鹰资源",
-      "link": "https://jyzyapi.com",
-      "source_url": "https://jyzyapi.com",
-      "api": "https://jyzyapi.com/api.php/provide/vod",
+      "name": "最大资源",
+      "link": "https://api.zuidapi.com",
+      "source_url": "https://api.zuidapi.com",
+      "api": "https://api.zuidapi.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -301,91 +411,36 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_43",
+      "id": "alive_11",
       "health": {
-        "url": "https://jyzyapi.com",
+        "url": "https://api.zuidapi.com",
         "status_code": 200,
-        "response_time_ms": 43.16,
+        "response_time_ms": 122.03,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "https://jyzyapi.com/api.php/provide/vod",
+        "url": "https://api.zuidapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 56.41,
+        "response_time_ms": 25.07,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122458,
+        "item_count_est": 127893,
         "sample_titles": [
-          "恶魔纹章",
-          "孤独的美食家2027新春特别篇",
-          "弗里斯科之王",
-          "5秒生成完美犯罪的方法",
-          "复仇者联盟5普通话版",
-          "重返你的球场",
-          "黄蜂第四季",
-          "一日危机"
+          "我独自生活",
+          "芳名三九",
+          "美顺与长生",
+          "01月02日 26-27赛季NBA常规赛 76人VS雄鹿",
+          "01月02日 26-27赛季NBA常规赛 凯尔特人VS爵士",
+          "01月02日 26-27赛季NBA常规赛 独行侠VS火箭",
+          "01月02日 26-27赛季NBA常规赛 马刺VS奇才",
+          "01月2日 26-27赛季英超第19轮 利兹联VS埃弗顿"
         ]
       },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "无尽资源备用",
-      "link": "https://api.wujinapi.me",
-      "source_url": "https://api.wujinapi.me",
-      "api": "https://api.wujinapi.me/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "alive",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "alive"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "alive_10",
-      "health": {
-        "url": "https://api.wujinapi.me",
-        "status_code": 403,
-        "response_time_ms": 138.76,
-        "is_alive": true,
-        "error": "HTTP 403 (在线但受限)"
-      },
-      "api_health": {
-        "url": "https://api.wujinapi.me/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 58.19,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "content_short": false,
-        "searchable": true,
-        "item_count_est": 128674,
-        "sample_titles": [
-          "告别天团",
-          "爱情谎言2027",
-          "凡人修仙传",
-          "炼气十万年",
-          "万界独尊",
-          "汪汪队立大功 第十二季",
-          "穹顶之上",
-          "全民诡异：开局掌握零元购·动态漫画"
-        ]
-      },
-      "_success_rate": 1.0
+      "_success_rate": 0.9775
     },
     {
       "name": "金鹰资源",
@@ -414,30 +469,30 @@
       "id": "alive_37",
       "health": {
         "url": "https://www.ziyuanzu.com/source/jinyingziyuan",
-        "status_code": 200,
-        "response_time_ms": 109.16,
-        "is_alive": true,
+        "status_code": 500,
+        "response_time_ms": 76.98,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
         "url": "http://jyzyapi.com/provide/vod",
         "status_code": 200,
-        "response_time_ms": 58.29,
+        "response_time_ms": 27.3,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122458,
+        "item_count_est": 122521,
         "sample_titles": [
-          "恶魔纹章",
-          "孤独的美食家2027新春特别篇",
-          "弗里斯科之王",
-          "5秒生成完美犯罪的方法",
-          "复仇者联盟5普通话版",
-          "重返你的球场",
-          "黄蜂第四季",
-          "一日危机"
+          "妈妈发疯了",
+          "新聊斋",
+          "傀戏",
+          "情人与黑帮",
+          "武动乾坤第七季",
+          "芳名三九",
+          "明日乐园",
+          "士兵荣耀"
         ]
       },
       "_success_rate": 1.0
@@ -470,38 +525,38 @@
       "health": {
         "url": "https://api.ukuapi88.com",
         "status_code": 200,
-        "response_time_ms": 187.03,
+        "response_time_ms": 108.28,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.ukuapi88.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 58.32,
+        "response_time_ms": 28.28,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 63105,
+        "item_count_est": 63143,
         "sample_titles": [
-          "凡人修仙传",
-          "大宋少年行",
-          "高危禁药 我却越喝越强",
-          "绝世武神 第九季",
-          "开心锤锤世界",
-          "末世孤雄",
-          "择日飞升",
-          "纸道长生"
+          "初步举证",
+          "不羡鸳鸯只羡仙",
+          "美顺与长生",
+          "新聊斋",
+          "速通高武：我直接拉满",
+          "送外卖送成国之柱石了",
+          "逃不脱的宿命羁绊",
+          "武动乾坤 第七季"
         ]
       },
       "_success_rate": 1.0
     },
     {
-      "name": "紅牛資源",
-      "link": "https://www.ziyuanzu.com/source/hongniuziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/hongniuziyuan",
-      "api": "http://hongniuzy2.com/api.php/provide/vod",
+      "name": "🎬电影天堂",
+      "link": "http://caiji.dyttzyapi.com",
+      "source_url": "http://caiji.dyttzyapi.com",
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -521,42 +576,42 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_35",
+      "id": "alive_30",
       "health": {
-        "url": "https://www.ziyuanzu.com/source/hongniuziyuan",
+        "url": "http://caiji.dyttzyapi.com",
         "status_code": 200,
-        "response_time_ms": 161.06,
+        "response_time_ms": 728.64,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "http://hongniuzy2.com/api.php/provide/vod",
+        "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 59.55,
+        "response_time_ms": 31.86,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 121883,
+        "item_count_est": 85994,
         "sample_titles": [
-          "太玄胎珠传",
-          "逆天至尊",
-          "万界独尊",
-          "炼气十万年",
-          "凡人修仙传",
-          "开心锤锤Story：高塔登神",
-          "无限回档，小师叔被我逼疯了",
-          "拾妖"
+          "你好星期六",
+          "新聊斋",
+          "我的名字2026",
+          "似母迷局",
+          "太空见习生",
+          "哈桑·明哈杰VS钱信伊：唇枪笑战",
+          "5秒生成完美犯罪的方法",
+          "孤独的美食家2026除夕特别篇"
         ]
       },
-      "_success_rate": 1.0
+      "_success_rate": 0.9888
     },
     {
-      "name": "光速资源",
-      "link": "https://www.ziyuanzu.com/source/guangsuziyuan",
-      "source_url": "https://www.ziyuanzu.com/source/guangsuziyuan",
-      "api": "http://api.guangsuapi.com/api.php/provide/vod",
+      "name": "155资源站",
+      "link": "https://155api.com",
+      "source_url": "https://155api.com",
+      "api": "https://155api.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -576,33 +631,88 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_38",
+      "id": "alive_61",
       "health": {
-        "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+        "url": "https://155api.com",
         "status_code": 200,
-        "response_time_ms": 77.48,
+        "response_time_ms": 99.55,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "http://api.guangsuapi.com/api.php/provide/vod",
+        "url": "https://155api.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 67.98,
+        "response_time_ms": 32.97,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 122479,
+        "item_count_est": 197394,
         "sample_titles": [
-          "光阴之外",
-          "太玄胎珠传",
-          "逆天至尊",
-          "万界独尊",
-          "凡人修仙传",
-          "拾妖",
-          "绝世武神第九季",
-          "开局签到荒古圣体 动态漫画"
+          "真实把妹 精选 PART.19 未知演员  THU THU-019 PRESTIGE",
+          "反差萌氣質正妹在床上可騷的直喊我還要舔",
+          "月夜的滴酒 ～人妻在醉酒老公身旁被同事睡走～ 真人版 椎名由奈  URE URE-113 玛丹娜",
+          "爸爸不在家",
+          "把早恋的事交代清楚",
+          "反差学妹武汉某艺术学院李若晴不雅视频曝光全程完美露脸清纯女大学生精通各种技巧性瘾肉便器",
+          "CAWD_697_C AIがバグるほどぶっ壊れる 人工知能研究者志願の最年少女子の、超絶頂覚醒オーガズム",
+          "暧昧海滩"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "索尼资源",
+      "link": "https://suoniapi.com",
+      "source_url": "https://suoniapi.com",
+      "api": "https://suoniapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "alive",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "alive"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "alive_14",
+      "health": {
+        "url": "https://suoniapi.com",
+        "status_code": 500,
+        "response_time_ms": 225.49,
+        "is_alive": false,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://suoniapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 34.28,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "content_short": false,
+        "searchable": false,
+        "item_count_est": 152589,
+        "sample_titles": [
+          "帝心难藏",
+          "猎心计划",
+          "新生2026",
+          "LoveLive! 莲之空女学院学园偶像俱乐部 Bloom Garden Party",
+          "新聊斋",
+          "樱笋",
+          "芳名三九",
+          "士兵荣耀"
         ]
       },
       "_success_rate": 1.0
@@ -642,80 +752,25 @@
       "api_health": {
         "url": "http://ffzy.tv/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 74.85,
+        "response_time_ms": 55.39,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 100013,
+        "item_count_est": 100017,
         "sample_titles": [
-          "黄眼鬼",
-          "核战边缘",
-          "行走之人",
-          "峰回尸转",
-          "分娩监禁",
-          "超级冰冰Show",
-          "Talk Talk秀台语第三季",
-          "凡人修仙传"
+          "你好星期六",
+          "黑雪第三季",
+          "新聊斋",
+          "武动乾坤第七季",
+          "只是异性朋友",
+          "新生2026",
+          "樱笋",
+          "猎心计划"
         ]
       },
-      "_success_rate": 0.88
-    },
-    {
-      "name": "极速资源",
-      "link": "https://jszyapi.com",
-      "source_url": "https://jszyapi.com",
-      "api": "https://jszyapi.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "alive",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "alive"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "alive_16",
-      "health": {
-        "url": "https://jszyapi.com",
-        "status_code": 200,
-        "response_time_ms": 276.08,
-        "is_alive": true,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://jszyapi.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 75.51,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "content_short": false,
-        "searchable": true,
-        "item_count_est": 120808,
-        "sample_titles": [
-          "炼气十万年",
-          "光阴之外",
-          "凡人修仙传",
-          "万界独尊",
-          "逆天至尊",
-          "太玄胎珠传",
-          "开心锤锤Story：高塔登神",
-          "无限回档，小师叔被我逼疯了"
-        ]
-      },
-      "_success_rate": 1.0
+      "_success_rate": 0.8846
     },
     {
       "name": "黄色仓库资源",
@@ -745,32 +800,32 @@
       "health": {
         "url": "https://hsckzy888.com",
         "status_code": 200,
-        "response_time_ms": 354.51,
+        "response_time_ms": 158.64,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://hsckzy888.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 84.16,
+        "response_time_ms": 56.27,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 73806,
+        "item_count_est": 73876,
         "sample_titles": [
-          "【夏日回忆-贰】夏威夷特辑VLOG 第二部分",
-          "玩偶姐姐 被强力插入还哀求继续",
-          "小女仆柚子猫服侍主人被内射",
-          "旅行者，甘雨的黑丝被涂满了润滑油呢",
-          "甜美游戏陪玩3 痴情宅男富二代掏心掏肺 陪玩少女露太妹真面目却另有目的？",
-          "家庭教师2-黑丝长腿丝袜的调教课程",
-          "性爱秘密之3人行",
-          "在淋浴中玩得开心，最后颜射做个面部护理"
+          "勇闯校园漫展会-9",
+          "勇闯校园漫展会-8",
+          "勇闯校园漫展会-7",
+          "勇闯校园漫展会-6",
+          "勇闯校园漫展会-5",
+          "勇闯校园漫展会-4",
+          "勇闯校园漫展会-3",
+          "勇闯校园漫展会-2"
         ]
       },
-      "_success_rate": 0.9318
+      "_success_rate": 0.9326
     },
     {
       "name": "U酷资源",
@@ -800,38 +855,38 @@
       "health": {
         "url": "https://api.ukuapi.com",
         "status_code": 200,
-        "response_time_ms": 267.02,
+        "response_time_ms": 188.61,
         "is_alive": true,
         "error": null
       },
       "api_health": {
         "url": "https://api.ukuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 87.87,
+        "response_time_ms": 56.35,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 63105,
+        "item_count_est": 63143,
         "sample_titles": [
-          "凡人修仙传",
-          "大宋少年行",
-          "高危禁药 我却越喝越强",
-          "绝世武神 第九季",
-          "开心锤锤世界",
-          "末世孤雄",
-          "择日飞升",
-          "纸道长生"
+          "初步举证",
+          "不羡鸳鸯只羡仙",
+          "美顺与长生",
+          "新聊斋",
+          "速通高武：我直接拉满",
+          "送外卖送成国之柱石了",
+          "逃不脱的宿命羁绊",
+          "武动乾坤 第七季"
         ]
       },
       "_success_rate": 1.0
     },
     {
-      "name": "JKUN资源站",
-      "link": "https://jkunzyapi.com",
-      "source_url": "https://jkunzyapi.com",
-      "api": "https://jkunzyapi.com/api.php/provide/vod",
+      "name": "麻豆资源站",
+      "link": "https://91md.me",
+      "source_url": "https://91md.me",
+      "api": "https://91md.me/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -851,42 +906,152 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_53",
+      "id": "alive_69",
       "health": {
-        "url": "https://jkunzyapi.com",
+        "url": "https://91md.me",
         "status_code": 200,
-        "response_time_ms": 893.65,
+        "response_time_ms": 301.15,
         "is_alive": true,
         "error": null
       },
       "api_health": {
-        "url": "https://jkunzyapi.com/api.php/provide/vod",
+        "url": "https://91md.me/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 89.26,
+        "response_time_ms": 57.91,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "content_short": false,
+        "searchable": true,
+        "item_count_est": 43133,
+        "sample_titles": [
+          "糖心Vlog.给糖还是给肉棒-小春玲",
+          "糖心Vlog.重生之我穿越到了淫乱家庭2性瘾妹妹饥渴求插-兔美酱",
+          "糖心Vlog.反差学妹的课堂挑逗-菠萝啤",
+          "糖心Vlog.催情按摩店-桥本玲奈",
+          "杏吧.今天约了个身材颜值很好的妹子-棒哥",
+          "杏吧.今天约了一个萝莉型妹妹-虚竹",
+          "15万人民币线下约女主播-只cao顶美网红",
+          "和金主爸爸酒店开房疯狂打桩啪啪-天使Azra"
+        ]
+      },
+      "_success_rate": 1.0
+    },
+    {
+      "name": "玉兔资源站",
+      "link": "https://apiyutu.com",
+      "source_url": "https://apiyutu.com",
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "alive",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "alive"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "alive_67",
+      "health": {
+        "url": "https://apiyutu.com",
+        "status_code": 200,
+        "response_time_ms": 457.65,
+        "is_alive": true,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://apiyutu.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 59.72,
         "is_alive": true,
         "error": null,
         "content_adult": true,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 137928,
+        "item_count_est": 234860,
         "sample_titles": [
-          "辛尤里cos修女忏悔吧",
-          "辛尤里2025新年开运女体油压",
-          "辛尤里3P美乳老师上课湿鲍又失身老师的鲍鱼也很甜",
-          "小欣奈王者荣耀姬小满肉穴陪玩清纯学妹化身姬小满上门陪玩猛骑肉棒被中出",
-          "小欣奈原神启动见过这么骚的妹妹吗蜜汁穴妹妹COS希格雯足交骑乘榨精中出内射",
-          "水果派与美女同事小南的一夜情IPX-666",
-          "水果派与口嫌体直的继母乱伦DASD-778",
-          "水果派与前男友再见面后的危险一夜JUY-809"
+          "漂亮韵味少妇为钱被草喊着把我操到高潮了好爽.",
+          "平时的女朋友做一次就上瘾射了还想要.",
+          "漂亮淫蕩主播被操骚叫男主爽晕快受不住.",
+          "丈夫毫不知情及时被中出五次也不愿意停下来的人妻レアルワークスドクジー葵百合香XRW-513-C",
+          "母子乱伦人前暴露忍不住直接在山上把老妈给内射了.",
+          "漂亮少妇女仆装扮勾引帅气同事操他淫荡叫声配上丰富标签同事受.不了",
+          "母子乱伦母子乱伦刺激视频调教对白中出让你撸两次.",
+          "母子乱伦前两天趁着家里没人嘿嘿终于让我找到机会把憋着的欲火.发泄出来拉着妈妈操了一次妈妈好像也憋了很久完全的放开完全的配合着我"
+        ]
+      },
+      "_success_rate": 0.9888
+    },
+    {
+      "name": "爱坤资源",
+      "link": "https://ikunzyapi.com",
+      "source_url": "https://ikunzyapi.com",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
+      "api_type": "provide/vod",
+      "family": "maccms",
+      "players": [
+        "maccms",
+        "libretv",
+        "moontvplus"
+      ],
+      "description": "alive",
+      "status": "未知",
+      "uptime": "-",
+      "resource_count": "-",
+      "rating": 0,
+      "tags": [
+        "alive"
+      ],
+      "speed": "unknown",
+      "responseTime": "-",
+      "todayUpdates": 0,
+      "update_frequency": "",
+      "id": "alive_23",
+      "health": {
+        "url": "https://ikunzyapi.com",
+        "status_code": 200,
+        "response_time_ms": 442.03,
+        "is_alive": true,
+        "error": null
+      },
+      "api_health": {
+        "url": "https://ikunzyapi.com/api.php/provide/vod",
+        "status_code": 200,
+        "response_time_ms": 62.99,
+        "is_alive": true,
+        "error": null,
+        "content_adult": false,
+        "content_short": false,
+        "searchable": true,
+        "item_count_est": 68332,
+        "sample_titles": [
+          "新聊斋",
+          "武动乾坤第七季",
+          "新生2026",
+          "猎心计划",
+          "樱笋",
+          "我独自生活2022",
+          "不羡鸳鸯只羡仙",
+          "士兵荣耀"
         ]
       },
       "_success_rate": 1.0
     },
     {
-      "name": "非凡资源备用",
-      "link": "https://api.ffzyapi.com",
-      "source_url": "https://api.ffzyapi.com",
-      "api": "https://api.ffzyapi.com/api.php/provide/vod",
+      "name": "光速资源",
+      "link": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "source_url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+      "api": "http://api.guangsuapi.com/api.php/provide/vod",
       "api_type": "provide/vod",
       "family": "maccms",
       "players": [
@@ -906,201 +1071,36 @@
       "responseTime": "-",
       "todayUpdates": 0,
       "update_frequency": "",
-      "id": "alive_3",
+      "id": "alive_38",
       "health": {
-        "url": "https://api.ffzyapi.com",
-        "status_code": 200,
-        "response_time_ms": 2052.83,
-        "is_alive": true,
+        "url": "https://www.ziyuanzu.com/source/guangsuziyuan",
+        "status_code": 500,
+        "response_time_ms": 79.08,
+        "is_alive": false,
         "error": null
       },
       "api_health": {
-        "url": "https://api.ffzyapi.com/api.php/provide/vod",
+        "url": "http://api.guangsuapi.com/api.php/provide/vod",
         "status_code": 200,
-        "response_time_ms": 95.85,
+        "response_time_ms": 63.13,
         "is_alive": true,
         "error": null,
         "content_adult": false,
         "content_short": false,
         "searchable": true,
-        "item_count_est": 100013,
+        "item_count_est": 122538,
         "sample_titles": [
-          "黄眼鬼",
-          "核战边缘",
-          "行走之人",
-          "峰回尸转",
-          "分娩监禁",
-          "超级冰冰Show",
-          "Talk Talk秀台语第三季",
-          "凡人修仙传"
-        ]
-      },
-      "_success_rate": 1.0
-    },
-    {
-      "name": "非凡资源",
-      "link": "https://cj.ffzyapi.com",
-      "source_url": "https://cj.ffzyapi.com",
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "alive",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "alive"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "alive_2",
-      "health": {
-        "url": "https://cj.ffzyapi.com",
-        "status_code": 200,
-        "response_time_ms": 1952.49,
-        "is_alive": true,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://cj.ffzyapi.com/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 98.03,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "content_short": false,
-        "searchable": true,
-        "item_count_est": 100013,
-        "sample_titles": [
-          "黄眼鬼",
-          "核战边缘",
-          "行走之人",
-          "峰回尸转",
-          "分娩监禁",
-          "超级冰冰Show",
-          "Talk Talk秀台语第三季",
-          "凡人修仙传"
-        ]
-      },
-      "_success_rate": 0.9886
-    },
-    {
-      "name": "最大资源备用",
-      "link": "https://zuidazy.me",
-      "source_url": "https://zuidazy.me",
-      "api": "https://zuidazy.me/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "alive",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "alive"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "alive_104",
-      "health": {
-        "url": "https://zuidazy.me",
-        "status_code": 200,
-        "response_time_ms": 169.32,
-        "is_alive": true,
-        "error": null
-      },
-      "api_health": {
-        "url": "https://zuidazy.me/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 99.37,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "content_short": false,
-        "searchable": true,
-        "item_count_est": 127878,
-        "sample_titles": [
-          "在遍地都是丧尸的世界里唯独我不被袭击",
+          "傀戏",
           "妈妈发疯了",
-          "欲望的陷阱",
-          "逆天至尊",
-          "时光深处的他",
-          "替嫁农村，神M老公与我婚后生Q",
-          "相亲对象是迟来的心动第二季",
-          "相亲节目上，我遇到真爱"
+          "我独自生活",
+          "新聊斋",
+          "情人与黑帮",
+          "武动乾坤第七季",
+          "芳名三九",
+          "明日乐园"
         ]
       },
       "_success_rate": 1.0
-    },
-    {
-      "name": "最大资源备用",
-      "link": "http://zuidazy.me",
-      "source_url": "http://zuidazy.me",
-      "api": "http://zuidazy.me/api.php/provide/vod",
-      "api_type": "provide/vod",
-      "family": "maccms",
-      "players": [
-        "maccms",
-        "libretv",
-        "moontvplus"
-      ],
-      "description": "alive",
-      "status": "未知",
-      "uptime": "-",
-      "resource_count": "-",
-      "rating": 0,
-      "tags": [
-        "alive"
-      ],
-      "speed": "unknown",
-      "responseTime": "-",
-      "todayUpdates": 0,
-      "update_frequency": "",
-      "id": "alive_12",
-      "health": {
-        "url": "http://zuidazy.me",
-        "status_code": 200,
-        "response_time_ms": 387.28,
-        "is_alive": true,
-        "error": null
-      },
-      "api_health": {
-        "url": "http://zuidazy.me/api.php/provide/vod",
-        "status_code": 200,
-        "response_time_ms": 99.49,
-        "is_alive": true,
-        "error": null,
-        "content_adult": false,
-        "content_short": false,
-        "searchable": true,
-        "item_count_est": 127878,
-        "sample_titles": [
-          "在遍地都是丧尸的世界里唯独我不被袭击",
-          "妈妈发疯了",
-          "欲望的陷阱",
-          "逆天至尊",
-          "时光深处的他",
-          "替嫁农村，神M老公与我婚后生Q",
-          "相亲对象是迟来的心动第二季",
-          "相亲节目上，我遇到真爱"
-        ]
-      },
-      "_success_rate": 0.9773
     }
   ]
 }

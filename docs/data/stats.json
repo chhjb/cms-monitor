@@ -1,28 +1,28 @@
 {
-  "timestamp": "2027-01-02 03:47:22",
+  "timestamp": "2027-01-02 12:43:03",
   "overview": {
     "total": 225,
-    "alive": 191,
-    "offline": 34,
-    "onlineRate": 84.9,
-    "apiAlive": 103,
-    "apiOffline": 122,
-    "apiOnlineRate": 45.8,
-    "subscriptionCount": 103,
-    "searchableCount": 87,
+    "alive": 180,
+    "offline": 45,
+    "onlineRate": 80.0,
+    "apiAlive": 104,
+    "apiOffline": 121,
+    "apiOnlineRate": 46.2,
+    "subscriptionCount": 104,
+    "searchableCount": 88,
     "note": "apiOnlineRate=本轮探测池命中率；subscriptionCount=去重可用接口"
   },
   "responseTime": {
-    "avg": 676.2,
-    "min": 22.68,
-    "max": 15790.99,
-    "median": 412.01
+    "avg": 645.7,
+    "min": 19.52,
+    "max": 15736.22,
+    "median": 342.78
   },
   "apiResponseTime": {
-    "avg": 278.6,
-    "min": 26.18,
-    "max": 2195.46,
-    "median": 151.12
+    "avg": 283.2,
+    "min": 10.23,
+    "max": 2369.95,
+    "median": 141.7
   },
   "ratingDistribution": {
     "4.5-5.0": 104,
@@ -33,8 +33,8 @@
     "unscored": 116
   },
   "speedDistribution": {
-    "unknown": 158,
-    "-": 67
+    "unknown": 185,
+    "-": 40
   },
   "playerCompatibility": {
     "maccms": 172,

@@ -1,11 +1,11 @@
 {
   "name": "净版可用源",
   "version": 2,
-  "updated": "2027-01-02 03:47:22",
+  "updated": "2027-01-02 12:43:03",
   "sources": [
     {
       "name": "金鹰资源",
-      "url": "https://jyzyapi.com/provide/vod/",
+      "url": "https://jyzyapi.com/api.php/provide/vod/",
       "detail": "https://jyzyapi.com",
       "isAdult": false
     },
@@ -28,39 +28,9 @@
       "isAdult": false
     },
     {
-      "name": "紅牛資源",
-      "url": "http://hongniuzy2.com/api.php/provide/vod/",
-      "detail": "https://www.ziyuanzu.com/source/hongniuziyuan",
-      "isAdult": false
-    },
-    {
-      "name": "极速资源",
-      "url": "https://jszyapi.com/api.php/provide/vod/",
-      "detail": "https://jszyapi.com",
-      "isAdult": false
-    },
-    {
       "name": "U酷资源",
       "url": "https://api.ukuapi.com/api.php/provide/vod/",
       "detail": "https://api.ukuapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "非凡资源备用",
-      "url": "https://api.ffzyapi.com/api.php/provide/vod/",
-      "detail": "https://api.ffzyapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "最大资源备用",
-      "url": "https://zuidazy.me/api.php/provide/vod/",
-      "detail": "https://zuidazy.me",
-      "isAdult": false
-    },
-    {
-      "name": "虎牙资源站",
-      "url": "https://huyazy.net/api.php/provide/vod/",
-      "detail": "https://huyazy.net",
       "isAdult": false
     },
     {
@@ -70,9 +40,21 @@
       "isAdult": false
     },
     {
+      "name": "紅牛資源",
+      "url": "http://hongniuzy2.com/api.php/provide/vod/",
+      "detail": "https://www.ziyuanzu.com/source/hongniuziyuan",
+      "isAdult": false
+    },
+    {
       "name": "无尽资源",
       "url": "https://api.wujinapi.com/api.php/provide/vod/",
       "detail": "https://api.wujinapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "虎牙资源站",
+      "url": "https://huyazy.net/api.php/provide/vod/",
+      "detail": "https://huyazy.net",
       "isAdult": false
     },
     {
@@ -82,27 +64,21 @@
       "isAdult": false
     },
     {
-      "name": "新浪资源",
-      "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
-      "detail": "https://api.xinlangapi.com",
-      "isAdult": false
-    },
-    {
-      "name": "豪华资源备用",
-      "url": "https://hhzyapi.com/api.php/provide/vod/",
-      "detail": "https://hhzyapi.com",
-      "isAdult": false
-    },
-    {
       "name": "hongniu3",
       "url": "https://hongniuzy3.com/api.php/provide/vod/",
       "detail": "",
       "isAdult": false
     },
     {
-      "name": "360 资源",
-      "url": "https://360zyzz.com/api.php/provide/vod/",
-      "detail": "https://360zy.com",
+      "name": "极速资源",
+      "url": "https://jszyapi.com/api.php/provide/vod/",
+      "detail": "https://jszyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "无广1线 (非凡)",
+      "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod/",
+      "detail": "https://yonghu.ffzyapi8.com",
       "isAdult": false
     },
     {
@@ -112,14 +88,50 @@
       "isAdult": false
     },
     {
+      "name": "豪华资源备用",
+      "url": "https://hhzyapi.com/api.php/provide/vod/",
+      "detail": "https://hhzyapi.com",
+      "isAdult": false
+    },
+    {
       "name": "豪华资源站",
       "url": "https://haohuazy.com/api.php/provide/vod/",
       "detail": "https://haohuazy.com",
       "isAdult": false
     },
     {
-      "name": "麻花资源",
-      "url": "https://api.1080zyku.com/inc/api_mac10.php/",
+      "name": "暴风资源",
+      "url": "https://bfzy2.tv/api.php/provide/vod/",
+      "detail": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
+      "isAdult": false
+    },
+    {
+      "name": "1080资源库",
+      "url": "https://api.1080zyku.com/inc/apijson.php/",
+      "detail": "https://api.1080zyku.com",
+      "isAdult": false
+    },
+    {
+      "name": "itv_04",
+      "url": "https://lzizy8.com/api.php/provide/vod/",
+      "detail": "",
+      "isAdult": false
+    },
+    {
+      "name": "暴风资源",
+      "url": "https://bfzyapi.com/api.php/provide/vod/",
+      "detail": "https://bfzy.tv",
+      "isAdult": false
+    },
+    {
+      "name": "360 资源",
+      "url": "https://360zyzz.com/api.php/provide/vod/",
+      "detail": "https://360zy.com",
+      "isAdult": false
+    },
+    {
+      "name": "itv_06",
+      "url": "http://jisuziyuan.com/api.php/provide/vod/",
       "detail": "",
       "isAdult": false
     },
@@ -130,69 +142,9 @@
       "isAdult": false
     },
     {
-      "name": "itv_06",
-      "url": "http://jisuziyuan.com/api.php/provide/vod/",
-      "detail": "",
-      "isAdult": false
-    },
-    {
-      "name": "暴风资源",
-      "url": "https://bfzy2.tv/api.php/provide/vod/",
-      "detail": "https://www.ziyuanzu.com/source/🎬baofengziyuan",
-      "isAdult": false
-    },
-    {
-      "name": "量子資源",
-      "url": "http://cj.lziapi.com/api.php/provide/vod/",
-      "detail": "https://www.ziyuanzu.com/source/liangziziyuan",
-      "isAdult": false
-    },
-    {
-      "name": "暴风资源",
-      "url": "https://bfzyapi.com/api.php/provide/vod/",
-      "detail": "https://bfzy.tv",
-      "isAdult": false
-    },
-    {
-      "name": "itv_04",
-      "url": "https://lzizy8.com/api.php/provide/vod/",
-      "detail": "",
-      "isAdult": false
-    },
-    {
-      "name": "魔都动漫",
-      "url": "https://caiji.moduapi.cc/api.php/provide/vod/",
-      "detail": "https://caiji.moduapi.cc",
-      "isAdult": false
-    },
-    {
-      "name": "优质资源",
-      "url": "https://api.yyzy-tv.vip/inc/api_mac10.php/",
-      "detail": "https://api.yyzy-tv.vip",
-      "isAdult": false
-    },
-    {
-      "name": "优质资源",
-      "url": "https://api.yzzy-api.com/inc/api_mac10.php/",
-      "detail": "https://api.yzzy-api.com",
-      "isAdult": false
-    },
-    {
-      "name": "无广1线 (非凡)",
-      "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod/",
-      "detail": "https://yonghu.ffzyapi8.com",
-      "isAdult": false
-    },
-    {
-      "name": "巨量",
-      "url": "https://api.juliang.live/api/provide/vod/",
-      "detail": "https://api.juliang.live",
-      "isAdult": false
-    },
-    {
-      "name": "速播资源站",
-      "url": "https://suboziyuan.net/api.php/provide/vod/",
-      "detail": "https://www.suboziyuan.net",
+      "name": "新浪资源",
+      "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+      "detail": "https://api.xinlangapi.com",
       "isAdult": false
     },
     {
@@ -202,9 +154,33 @@
       "isAdult": false
     },
     {
-      "name": "360",
-      "url": "https://360zy.com/api.php/provide/vod/",
-      "detail": "https://www.ziyuanzu.com/source/360",
+      "name": "量子資源",
+      "url": "http://cj.lziapi.com/api.php/provide/vod/",
+      "detail": "https://www.ziyuanzu.com/source/liangziziyuan",
+      "isAdult": false
+    },
+    {
+      "name": "优质资源",
+      "url": "https://api.yzzy-api.com/inc/api_mac10.php/",
+      "detail": "https://api.yzzy-api.com",
+      "isAdult": false
+    },
+    {
+      "name": "非凡资源备用",
+      "url": "https://api.ffzyapi.com/api.php/provide/vod/",
+      "detail": "https://api.ffzyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "速播资源站",
+      "url": "https://suboziyuan.net/api.php/provide/vod/",
+      "detail": "https://www.suboziyuan.net",
+      "isAdult": false
+    },
+    {
+      "name": "魔都动漫",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod/",
+      "detail": "https://caiji.moduapi.cc",
       "isAdult": false
     },
     {
@@ -214,9 +190,27 @@
       "isAdult": false
     },
     {
+      "name": "360资源",
+      "url": "https://360zy.com/api.php/seaxml/vod",
+      "detail": "",
+      "isAdult": false
+    },
+    {
       "name": "大地资源网络",
       "url": "https://dadiapi.com/api.php/provide/vod/",
       "detail": "https://dadiapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "itv_08",
+      "url": "http://dyttzy5.tv/api.php/provide/vod/",
+      "detail": "",
+      "isAdult": false
+    },
+    {
+      "name": "番茄资源站",
+      "url": "https://fqzy.me/api.php/provide/vod/",
+      "detail": "https://fqzy.me",
       "isAdult": false
     },
     {
@@ -232,26 +226,26 @@
       "isAdult": false
     },
     {
+      "name": "巨量",
+      "url": "https://api.juliang.live/api/provide/vod/",
+      "detail": "https://api.juliang.live",
+      "isAdult": false
+    },
+    {
       "name": "母鸡资源(镜像)",
       "url": "https://mujiziyuan01.com/api.php/provide/vod/",
       "detail": "",
       "isAdult": false
     },
     {
-      "name": "itv_09",
-      "url": "https://dd.jzcbed.xyz/api.php/provide/vod/",
-      "detail": "",
-      "isAdult": false
-    },
-    {
-      "name": "itv_08",
-      "url": "http://dyttzy5.tv/api.php/provide/vod/",
-      "detail": "",
-      "isAdult": false
-    },
-    {
       "name": "itv_05",
       "url": "http://caiji.jjzyapi.com/api.php/provide/vod/",
+      "detail": "",
+      "isAdult": false
+    },
+    {
+      "name": "itv_09",
+      "url": "https://dd.jzcbed.xyz/api.php/provide/vod/",
       "detail": "",
       "isAdult": false
     },
@@ -265,6 +259,12 @@
       "name": "电影天堂",
       "url": "http://caiji.dyttzyapi.com/api.php/provide/vod/",
       "detail": "http://caiji.dyttzyapi.com",
+      "isAdult": false
+    },
+    {
+      "name": "优质资源",
+      "url": "https://api.yyzy-tv.vip/inc/apijson.php/",
+      "detail": "https://www.ziyuanzu.com/source/youzhiziyuan",
       "isAdult": false
     },
     {
@@ -298,9 +298,9 @@
       "isAdult": false
     },
     {
-      "name": "百度资源",
-      "url": "https://api.apibdzy.com/api.php/provide/vod/",
-      "detail": "https://api.apibdzy.com",
+      "name": "最大资源备用",
+      "url": "http://zuidazy.me/api.php/provide/vod/",
+      "detail": "http://zuidazy.me",
       "isAdult": false
     },
     {
@@ -310,21 +310,15 @@
       "isAdult": false
     },
     {
-      "name": "小鸡资源站",
-      "url": "https://api.xiaojizy.live/provide/vod/",
-      "detail": "https://api.xiaojizy.live",
-      "isAdult": false
-    },
-    {
       "name": "猫眼资源",
       "url": "https://api.maoyanapi.top/api.php/provide/vod/",
       "detail": "https://api.maoyanapi.top",
       "isAdult": false
     },
     {
-      "name": "快车资源org",
-      "url": "https://caiji.kuaichezy.org/api.php/provide/vod/",
-      "detail": "https://caiji.kuaichezy.org",
+      "name": "索尼资源",
+      "url": "https://suoniapi.com/api.php/provide/vod/",
+      "detail": "https://suoniapi.com",
       "isAdult": false
     },
     {
@@ -334,15 +328,15 @@
       "isAdult": false
     },
     {
-      "name": "牛牛资源",
-      "url": "https://api.niuniuzy.me/api.php/provide/vod/",
-      "detail": "https://api.niuniuzy.me",
+      "name": "快车资源org",
+      "url": "https://caiji.kuaichezy.org/api.php/provide/vod/",
+      "detail": "https://caiji.kuaichezy.org",
       "isAdult": false
     },
     {
-      "name": "闪电资源",
-      "url": "https://sdzyapi.com/api.php/provide/vod/",
-      "detail": "",
+      "name": "牛牛资源",
+      "url": "https://api.niuniuzy.me/api.php/provide/vod/",
+      "detail": "https://api.niuniuzy.me",
       "isAdult": false
     },
     {
@@ -352,9 +346,9 @@
       "isAdult": false
     },
     {
-      "name": "索尼资源",
-      "url": "https://suoniapi.com/api.php/provide/vod/",
-      "detail": "https://suoniapi.com",
+      "name": "闪电资源",
+      "url": "http://sdzyapi.com/api.php/provide/vod/",
+      "detail": "",
       "isAdult": false
     },
     {
@@ -370,15 +364,15 @@
       "isAdult": false
     },
     {
-      "name": "樱花资源站",
-      "url": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
-      "detail": "https://m3u8.apiyhzy.com",
-      "isAdult": false
-    },
-    {
       "name": "鸭鸭资源站",
       "url": "https://cj.yayazy.net/api.php/provide/vod/",
       "detail": "https://cj.yayazy.net",
+      "isAdult": false
+    },
+    {
+      "name": "樱花资源站",
+      "url": "https://m3u8.apiyhzy.com/api.php/provide/vod/",
+      "detail": "https://m3u8.apiyhzy.com",
       "isAdult": false
     },
     {
