@@ -1,32 +1,32 @@
 {
-  "timestamp": "2027-01-01 22:57:58",
+  "timestamp": "2027-01-02 03:47:22",
   "overview": {
     "total": 225,
-    "alive": 185,
-    "offline": 40,
-    "onlineRate": 82.2,
-    "apiAlive": 105,
-    "apiOffline": 120,
-    "apiOnlineRate": 46.7,
-    "subscriptionCount": 105,
-    "searchableCount": 90,
+    "alive": 191,
+    "offline": 34,
+    "onlineRate": 84.9,
+    "apiAlive": 103,
+    "apiOffline": 122,
+    "apiOnlineRate": 45.8,
+    "subscriptionCount": 103,
+    "searchableCount": 87,
     "note": "apiOnlineRate=本轮探测池命中率；subscriptionCount=去重可用接口"
   },
   "responseTime": {
-    "avg": 589.6,
-    "min": 26.46,
-    "max": 3225.13,
-    "median": 482.36
+    "avg": 676.2,
+    "min": 22.68,
+    "max": 15790.99,
+    "median": 412.01
   },
   "apiResponseTime": {
-    "avg": 346.3,
-    "min": 17.29,
-    "max": 2517.42,
-    "median": 209.53
+    "avg": 278.6,
+    "min": 26.18,
+    "max": 2195.46,
+    "median": 151.12
   },
   "ratingDistribution": {
-    "4.5-5.0": 103,
-    "4.0-4.5": 1,
+    "4.5-5.0": 104,
+    "4.0-4.5": 0,
     "3.5-4.0": 0,
     "3.0-3.5": 2,
     "below-3.0": 3,
